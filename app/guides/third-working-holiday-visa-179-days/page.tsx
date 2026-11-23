@@ -72,7 +72,7 @@ a: 'No. You can spread the work over the stay of your second visa and over sever
       <GuideSection title="The requirement">
         <Callout>
           <B>Change announced on 17 November 2026:</B> the third visa still needs six months of specified work, but from
-          1 March 2027 applicants (except UK citizens) will also need an invitation, the Next Year Regional Work
+          1 March 2027 applicants (except UK passport holders) will also need an invitation, the Next Year Regional Work
           Guarantee. See <In href="/guides/next-year-regional-work-guarantee">what is confirmed so far</In>.
         </Callout>
         <p>

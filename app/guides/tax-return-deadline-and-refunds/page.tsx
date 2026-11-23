@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { GuideBreadcrumbLd, GuideShare } from '@/components/GuideExtras';
 
 export const metadata: Metadata = {
@@ -234,9 +235,67 @@ With 31 October close, a few minutes of preparation usually saves a second attem
               they need in time. Even so, don&rsquo;t rely on leniency: a late return delays any refund,
               and a late return with a bill can add interest.
             </p>
-            <p className="border-l-4 border-blue-400 bg-blue-50 dark:bg-blue-950/40 pl-4 py-3 rounded-r">
-              If you know you&rsquo;ll miss 31 October and you don&rsquo;t have an agent, arrange one
-              before the deadline rather than after.
+            <p>
+              Because a part of a 28-day period counts as a full one, the base penalty steps up like this. The
+              table applies the ATO&rsquo;s formula to the $364 unit value; it is an illustration, not an ATO
+              table, and the ATO decides whether a penalty applies in your case.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-200 dark:border-slate-700 text-left">
+                    <th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">Time overdue</th>
+                    <th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">Penalty units</th>
+                    <th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">Base penalty</th>
+                  </tr>
+                </thead>
+                <tbody className="tabular-nums">
+                  {[
+                    ['Up to 28 days', '1', '$364'],
+                    ['29 to 56 days', '2', '$728'],
+                    ['57 to 84 days', '3', '$1,092'],
+                    ['85 to 112 days', '4', '$1,456'],
+                    ['113 days or more', '5 (maximum)', '$1,820'],
+                  ].map(([t, u, d]) => (
+                    <tr key={t} className="border-b border-slate-100 dark:border-slate-800">
+                      <td className="px-3 py-2">{t}</td>
+                      <td className="px-3 py-2">{u}</td>
+                      <td className="px-3 py-2">{d}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>
+              For a return that was due on Monday 2 November 2026, that means one unit until 30 November, two
+              units from 1 December, and so on, if the ATO decides to apply the penalty.
+            </p>
+            <h3 className="font-semibold text-slate-900 dark:text-white text-[16px]">Asking the ATO to remove the penalty</h3>
+            <p>
+              You can ask the ATO to remit all or part of a failure to lodge on time penalty. The ATO says it expects
+              you to lodge the overdue return first, and it looks at each request on its merits. Its examples of
+              reasons that may be accepted include a severe illness and a disaster such as fire or flood that stopped you lodging;
+              being on holiday, being busy, or not receiving a reminder are examples it gives of reasons that
+              are unlikely to be accepted. If you used a registered agent and gave them all the information they
+              needed in time, the ATO describes a safe harbour that may mean the penalty does not apply.
+            </p>
+            <h3 className="font-semibold text-slate-900 dark:text-white text-[16px]">If you&rsquo;ve already missed the date</h3>
+            <ul className="list-disc pl-5 space-y-2">
+              <li>Lodge as soon as you can: the penalty grows in 28-day steps and lodging stops it growing.</li>
+              <li>
+                Check whether you are likely to owe or get money back with the{' '}
+                <Link href="/" className="text-blue-600 dark:text-blue-400 hover:underline">tax calculator</Link>; the ATO generally doesn&rsquo;t issue a
+                penalty notice when a late return gives a refund or nil result.
+              </li>
+              <li>Pay any amount owing by the date on your notice of assessment to limit interest.</li>
+              <li>Ask for remission only after you have lodged, and only if your reason fits the ATO&rsquo;s examples.</li>
+            </ul>
+            <p className="text-xs text-slate-400">
+              Sources:{' '}
+              <a href="https://www.ato.gov.au/individuals-and-families/paying-the-ato/interest-and-penalties/penalties/failure-to-lodge-on-time-penalty" className="text-blue-600 dark:text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">ATO, failure to lodge on time penalty</a>{' '}
+              and{' '}
+              <a href="https://www.ato.gov.au/individuals-and-families/paying-the-ato/interest-and-penalties/penalties/penalty-units" className="text-blue-600 dark:text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">ATO, penalty units</a>{' '}
+              (checked November 2026).
             </p>
           </div>
         </section>
@@ -272,7 +331,7 @@ With 31 October close, a few minutes of preparation usually saves a second attem
               <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">
                 Compare the tax withheld on your income statement with the tax on your taxable income
                 for the year. The{' '}
-                <a href="/" className="text-blue-600 dark:text-blue-400 hover:underline">calculator</a>{' '}
+                <Link href="/" className="text-blue-600 dark:text-blue-400 hover:underline">calculator</Link>{' '}
                 shows the tax on any salary. The gap, plus the value of any deductions, is roughly your
                 refund. Note the calculator is built for 2026-27 rates, which differ slightly from
                 2025-26.
@@ -299,7 +358,7 @@ With 31 October close, a few minutes of preparation usually saves a second attem
           <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-300 mb-4">Related reading</h2>
           <div className="flex flex-wrap gap-2">
             <a href="/guides/working-holiday-tax-residency" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">Working holiday tax residency</a>
-            <a href="/" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">Take-home pay calculator</a>
+            <Link href="/" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">Take-home pay calculator</Link>
             <a href="/guides/tax-deductions-for-employees" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">Tax deductions for employees</a>
             <a href="/guides/tax-on-a-second-job" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">Tax on a second job</a>
             <a href="/guides/how-to-read-your-payslip" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">How to read your payslip</a>

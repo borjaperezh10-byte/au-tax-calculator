@@ -11,6 +11,16 @@ export const metadata: Metadata = {
 
 const ENTRIES = [
   {
+    date: '23 November 2026',
+    version: '2.7',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'Next Year Regional Work Guarantee guide updated with the Home Affairs details: the second visa needs 120 days of specified work from 1 March 2027 (88 until then), and the process covers both the 417 and 462 visas. The 88 days tracker and guides now say the same.',
+      'Tax return deadline guide: new table of late lodgement penalties by 28-day period, how to ask the ATO to remove a penalty, and what to do if you have missed the date.',
+    ],
+  },
+  {
     date: '18 November 2026',
     version: '2.6',
     label: 'Update',

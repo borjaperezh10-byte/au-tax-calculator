@@ -4,15 +4,14 @@ import GuideArticle, { B, Callout, Ext, GuideSection, In, SimpleTable } from '@/
 const PATH = '/guides/next-year-regional-work-guarantee';
 const TITLE = 'Next Year Regional Work Guarantee: 2nd and 3rd Working Holiday Visa Changes';
 const DESC =
-  'From 1 March 2027 a second or third working holiday visa needs an invitation (the Next Year Regional Work Guarantee). Key dates, the 28 February 2027 deadline and what is still unknown.';
+  'From 1 March 2027 a second or third working holiday visa (417 or 462) needs an invitation, and the second visa needs 120 days of specified work. Key dates and the 28 February 2027 deadline.';
 
 const MINISTER =
   'https://minister.homeaffairs.gov.au/TonyBurke/Pages/a-fairer-and-more-sustainable-working-holiday-maker-program.aspx';
 const HA_NEWS = 'https://immi.homeaffairs.gov.au/what-we-do/whm-program/latest-news';
 const HA_417_2ND =
   'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/second-working-holiday-417';
-const PRESS =
-  'https://www.tonyburke.com.au/speechestranscripts/joint-press-conference-working-holiday-makers-tuesday-17-november-2026';
+const HA_ARTICLE = 'https://immi.homeaffairs.gov.au/news-media/archive/article?itemId=1464';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -30,21 +29,21 @@ export default function Page() {
       headline={TITLE}
       description={DESC}
       badge="Guide · Working holiday"
-      subtitle="The Government announced on 17 November 2026 that second and third working holiday visas will need an invitation from 1 March 2027. Here is what is confirmed, what the 28 February 2027 deadline means, and what has not been published yet."
+      subtitle="From 1 March 2027 second and third working holiday visas (subclasses 417 and 462) need an invitation, and the second visa needs 120 days of specified work. Here is what Home Affairs has confirmed, what the 28 February 2027 deadline means, and what is still open."
       updated="November 2026"
-      quick="From 1 March 2027, people applying for a second or third Working Holiday Maker visa (except UK citizens) will need to be invited to apply. The invitation is called the Next Year Regional Work Guarantee. Registration opens on 1 December 2026. If you complete your specified work and lodge a valid visa application by 28 February 2027, you can apply under the current process without registering. The second visa work requirement rises from three to four months from 1 March 2027."
+      quick="From 1 March 2027, people applying for a second or third Working Holiday Maker visa (except UK citizens) will need to be invited to apply. The invitation is called the Next Year Regional Work Guarantee. Registration opens on 1 December 2026. If you complete your specified work and lodge a valid visa application by 28 February 2027, you can apply under the current process without registering. From 1 March 2027 the second visa needs 120 days of specified work instead of 88."
       keyFacts={[
         'Registration of interest opens 1 December 2026; the first monthly invitation round is expected in mid-January 2027.',
         'Until 28 February 2027 you can still apply directly, if your specified work is complete and you lodge a valid application by that date.',
-        'From 1 March 2027 second and third visa applicants need an invitation, except UK citizens.',
+        'From 1 March 2027 second and third visa applicants (subclasses 417 and 462) need an invitation, except UK passport holders.',
         'Places in 2026-27: 45,000 for second visas and 25,000 for third visas, according to the Minister.',
-        'Second visa specified work goes from three to four months from 1 March 2027; work done before then counts. The exact number of days has not been published.',
+        'Second visa specified work rises from 88 to 120 days from 1 March 2027; eligible work done before then counts. The third visa requirement does not change.',
       ]}
-      source={{ href: HA_NEWS, label: 'Home Affairs, Working Holiday Maker program latest news' }}
+      source={{ href: HA_ARTICLE, label: 'Home Affairs, Working Holiday Maker visa application rules are changing (17 November 2026)' }}
       faqs={[
         {
           q: 'What is the Next Year Regional Work Guarantee?',
-          a: 'It is the invitation you will need, from 1 March 2027, to apply for a second or third Working Holiday Maker visa. You register your interest and, if invited, you can apply. UK citizens are excepted.',
+          a: 'It is the invitation you will need, from 1 March 2027, to apply for a second or third Working Holiday Maker visa. You register your interest and, if invited, you can apply. UK passport holders are exempt.',
         },
         {
           q: 'When can I register?',
@@ -56,7 +55,15 @@ export default function Page() {
         },
         {
           q: 'Is the 88 days requirement changing to 120 days?',
-          a: 'The Minister’s media release says the second visa requirement increases from three months to four months from 1 March 2027, and that work done before then counts. The number 120 days was mentioned at the press conference, but the written release uses months and Home Affairs had not published a day count when we checked on 17 November 2026.',
+          a: 'Yes, for the second visa. Home Affairs says that from 1 March 2027 the specified work requirement for a second Working Holiday Maker visa increases from 88 days to 120 days, and that eligible specified work completed before that date still counts. The third visa requirement is not changing.',
+        },
+        {
+          q: 'Does it apply to the 462 visa as well as the 417?',
+          a: 'Yes. Home Affairs says the registration and invitation process is for second and third Working Holiday Maker visa applications, subclasses 417 and 462. UK passport holders are exempt.',
+        },
+        {
+          q: 'Does registering guarantee me a visa?',
+          a: 'No. Home Affairs says registering does not guarantee selection, and an invitation does not guarantee a visa grant or extend your current visa. If you are not selected, you must leave Australia before your current visa expires.',
         },
         {
           q: 'Do I need to finish my regional work before I register?',
@@ -78,9 +85,9 @@ export default function Page() {
       disclaimer={
         <p>
           This guide is general information based on the Minister for Home Affairs&rsquo; media release of 17 November
-          2026 and the Home Affairs news page updated the same day. It is not migration, tax or legal advice. Many details
+          2026 and the Home Affairs news article published the same day (checked 23 November 2026). It is not migration, tax or legal advice. Many details
           have not been published and the rules may change. Check{' '}
-          <Ext href={HA_NEWS}>Home Affairs</Ext> or ask a registered migration agent before you make decisions. See our{' '}
+          <Ext href={HA_ARTICLE}>Home Affairs</Ext> or ask a registered migration agent before you make decisions. See our{' '}
           <a href="/methodology" className="text-blue-500 hover:underline">methodology</a> and{' '}
           <a href="/tax-disclaimer" className="text-blue-500 hover:underline">full disclaimer</a>.
         </p>
@@ -91,7 +98,7 @@ export default function Page() {
           On 17 November 2026 the Minister for Home Affairs announced a new process for second and third Working Holiday
           Maker visas. From <B>1 March 2027</B>, people seeking a second or third visa will need to hold a{' '}
           <B>Next Year Regional Work Guarantee</B>. In practice that means registering your interest and then being
-          invited to apply. UK citizens are excepted.
+          invited to apply. UK passport holders are exempt.
         </p>
         <p>
           The Department of Home Affairs published the same process on its{' '}
@@ -112,14 +119,14 @@ export default function Page() {
             ['1 December 2026', 'Registration and invitation process opens'],
             ['Mid-January 2027 (expected)', 'First invitation round, then monthly rounds'],
             ['28 February 2027', 'Last day to apply directly: specified work completed and a valid application lodged'],
-            ['1 March 2027', 'Second and third visa applicants need an invitation (except UK citizens); second visa work rises from three to four months'],
+            ['1 March 2027', 'Second and third visa applicants need an invitation (except UK passport holders); second visa work rises from 88 to 120 days'],
             ['30 June 2027', 'Registrations remain valid until this date'],
           ]}
         />
         <p className="text-xs text-slate-400">
           Sources: <Ext href={MINISTER}>Minister for Home Affairs media release</Ext> and{' '}
-          <Ext href={HA_NEWS}>Home Affairs news page</Ext>, both 17 November 2026. An invitation is valid for 12 months,
-          according to the media release.
+          <Ext href={HA_ARTICLE}>Home Affairs news article</Ext>, both 17 November 2026 (checked 23 November 2026). If
+          you are invited, you have 12 months to lodge your visa application.
         </p>
       </GuideSection>
 
@@ -138,18 +145,21 @@ export default function Page() {
         </p>
       </GuideSection>
 
-      <GuideSection title="What changes for the second visa">
+      <GuideSection title="What changes for the second visa: 120 days">
         <p>
           Today a second visa generally needs 88 days of specified work, which our guide on{' '}
-          <In href="/guides/how-88-days-are-counted">how the 88 days are counted</In> explains. The media release says
-          the requirement &ldquo;will increase from three months to four months&rdquo; from 1 March 2027, and that work
-          completed before 1 March 2027 counts towards it.
+          <In href="/guides/how-88-days-are-counted">how the 88 days are counted</In> explains. Home Affairs says that
+          from <B>1 March 2027</B> the requirement for a second Working Holiday Maker visa increases from{' '}
+          <B>88 days to 120 days</B>, and that eligible specified work completed before that date continues to count
+          towards it (<Ext href={HA_ARTICLE}>Home Affairs, 17 November 2026</Ext>).
         </p>
         <p>
-          The written release does not give a number of days for four months. The figure of 120 days was mentioned at
-          the <Ext href={PRESS}>press conference</Ext>, but Home Affairs had not published a day count, and its{' '}
-          <Ext href={HA_417_2ND}>second 417 visa page</Ext> still described the current rule when we checked. We will
-          update this guide and the tracker when the Department publishes the count.
+          The Minister&rsquo;s media release described the same change as &ldquo;three months to four months&rdquo;; the
+          Department&rsquo;s article gives the number of days. Home Affairs has not said whether the way days are
+          counted changes, so we assume the current counting rules (calendar days, part-time work pro rata) still
+          apply until it says otherwise. Its <Ext href={HA_417_2ND}>second 417 visa page</Ext> still described the
+          88-day rule when we checked on 23 November 2026, which is expected because the 88 days apply until
+          28 February 2027.
         </p>
       </GuideSection>
 
@@ -157,15 +167,16 @@ export default function Page() {
         <p>
           The third visa still needs six months of specified work, as explained in{' '}
           <In href="/guides/third-working-holiday-visa-179-days">third visa: the 179 days</In>. From 1 March 2027 you will
-          also need an invitation. The Minister says there will be 25,000 third visa places in 2026-27, up from the
-          5,000 floated in September.
+          also need an invitation. Home Affairs says the third visa requirement is not changing. The Minister says there
+          will be 25,000 third visa places in 2026-27, up from the 5,000 floated in September.
         </p>
       </GuideSection>
 
       <GuideSection title="Places, and who is excepted">
         <p>
-          The media release sets <B>45,000 second visa places</B> and <B>25,000 third visa places</B> for 2026-27. UK
-          citizens are excepted from the invitation requirement; the Minister said a separate arrangement with the UK is
+          The media release sets <B>45,000 second visa places</B> and <B>25,000 third visa places</B> for 2026-27. Home
+          Affairs says the process covers both <B>subclass 417 and subclass 462</B>, and that UK passport holders are
+          exempt from it; the Minister said a separate arrangement with the UK is
           still being negotiated. Our guide on{' '}
           <In href="/guides/uk-working-holiday-specified-work-exemption">UK citizens and specified work</In> covers the
           current position.
@@ -173,12 +184,11 @@ export default function Page() {
       </GuideSection>
 
       <GuideSection title="What has not been published yet">
-        <p>As of 17 November 2026 the official pages did not say:</p>
+        <p>As of 23 November 2026 the official pages did not say:</p>
         <ul className="list-disc pl-5 space-y-2">
           <li>how invitations are selected, or how many are issued each month;</li>
           <li>whether there is a registration fee;</li>
-          <li>whether the process covers both subclass 417 and subclass 462, and how places are shared between them and between countries;</li>
-          <li>how many days the four-month second visa requirement means;</li>
+          <li>how places are shared between subclass 417 and subclass 462, and between countries;</li>
           <li>the legal instrument that makes the change.</li>
         </ul>
         <p>
@@ -200,7 +210,8 @@ export default function Page() {
             says you can register before finishing your specified work.
           </li>
           <li>
-            <B>Watch your current visa expiry.</B> Registering does not extend your current visa.
+            <B>Watch your current visa expiry.</B> Registering or being invited does not extend your current visa, and
+            Home Affairs says that if you are not selected you must leave Australia before it expires.
           </li>
         </ol>
         <p className="text-xs text-slate-400">These steps are general suggestions, not advice for your situation.</p>
