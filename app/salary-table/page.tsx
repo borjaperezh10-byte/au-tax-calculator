@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { socialMeta } from '@/lib/site';
-import { calculate, fmtAUD, SALARY_PAGES, SALARY_PAGES_INDEXED } from '@/lib/tax';
+import { calculate, fmtAUD, SALARY_PAGES, SALARY_PAGES_INDEXED, SALARY_TABLE_AMOUNTS } from '@/lib/tax';
 import CopyTableButton from '@/components/CopyTableButton';
 
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function SalaryTablePage() {
-  const rows = SALARY_PAGES.map(salary => {
+  const rows = SALARY_TABLE_AMOUNTS.map(salary => {
     const r = calculate(salary, true, false, true);
     return {
       salary,
@@ -98,9 +98,13 @@ export default function SalaryTablePage() {
               {rows.map(row => (
                 <tr key={row.salary} className="border-b border-slate-100 dark:border-slate-700/50 last:border-0">
                   <td className="px-4 py-2.5 font-sans font-semibold text-slate-900 dark:text-white">
-                    <a href={`/salary/${row.salary}`} className="hover:text-blue-600 dark:hover:text-blue-400 hover:underline">
-                      {fmtAUD(row.salary).replace('.00', '')}
-                    </a>
+                    {SALARY_PAGES.includes(row.salary) ? (
+                      <a href={`/salary/${row.salary}`} className="hover:text-blue-600 dark:hover:text-blue-400 hover:underline">
+                        {fmtAUD(row.salary).replace('.00', '')}
+                      </a>
+                    ) : (
+                      fmtAUD(row.salary).replace('.00', '')
+                    )}
                   </td>
                   <td className="px-4 py-2.5 text-right text-slate-600 dark:text-slate-400">{fmtAUD(row.tax)}</td>
                   <td className="px-4 py-2.5 text-right text-slate-600 dark:text-slate-400">{fmtAUD(row.medicare)}</td>

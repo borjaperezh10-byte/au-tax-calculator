@@ -16,6 +16,8 @@ const ENTRIES = [
     label: 'Update',
     labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
     changes: [
+      'Salary pages: the 17 pages that only repeated the same template with different figures (for example $45,000 or $200,000) have been retired and now redirect to the salary table, which still lists every amount from $30,000 to $300,000. The eight salary pages with worked examples stay.',
+      'About page: new section on how each page is checked (one calculation file, sources linked on every guide, changes recorded here, no paid links).',
       'Tax brackets page: new table of weekly, fortnightly and monthly tax for common salaries in 2026-27, with why a payslip can differ slightly (the ATO withholding tables) and links to the ATO fortnightly tax table and tax withheld calculator.',
     ],
   },

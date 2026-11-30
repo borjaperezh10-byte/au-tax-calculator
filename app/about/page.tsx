@@ -95,6 +95,17 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* How pages are checked */}
+        <section>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">How each page is checked</h2>
+          <ul className="list-disc pl-5 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed">
+            <li>The calculator, the salary pages, the salary table and the tax brackets examples all use one calculation file that applies the 2026-27 ATO rates, so a rate change flows through to all of them at once.</li>
+            <li>Each guide shows when it was last updated and links to the ATO or Home Affairs page it relies on, so you can check the source yourself.</li>
+            <li>When the ATO or Home Affairs announces a change, I update the pages it affects and record what changed in the <a href="/changelog" className="text-blue-500 hover:underline">changelog</a>. For example, the working holiday guides were updated within days of the Home Affairs announcement on the second visa rules in November 2026.</li>
+            <li>The site has no sponsored content and no paid links. Any advertising is kept separate from the calculator results and the guides.</li>
+          </ul>
+        </section>
+
         {/* What it is not */}
         <section>
           <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">What this calculator is not</h2>

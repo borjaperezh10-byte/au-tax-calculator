@@ -241,19 +241,25 @@ export function forPeriod(annual: number, period: Period): number {
   return annual / PERIOD_DIVISORS[period];
 }
 
-/** Common salary amounts for programmatic pages */
-export const SALARY_PAGES = [
+/** Salaries shown as rows in the salary table (/salary-table). */
+export const SALARY_TABLE_AMOUNTS = [
   30000, 35000, 40000, 45000, 50000, 55000, 60000, 65000, 70000,
   75000, 80000, 85000, 90000, 95000, 100000, 110000, 120000,
   130000, 140000, 150000, 160000, 180000, 200000, 250000, 300000,
 ];
 
 /**
- * Salary pages that stay indexable. The rest remain reachable (linked from the
- * salary table) but carry noindex and are left out of the sitemap, because they
- * differ from their neighbours only by the figures.
+ * Salaries that have their own page (/salary/NNNN). On 30 Nov 2026 the other
+ * 17 pages were retired and now redirect to /salary-table (see next.config.ts),
+ * because they differed from their neighbours only by the figures.
  */
-export const SALARY_PAGES_INDEXED = [50000, 60000, 70000, 80000, 90000, 100000, 120000, 150000]
+export const SALARY_PAGES = [50000, 60000, 70000, 80000, 90000, 100000, 120000, 150000];
+
+/** Kept for existing imports: every salary page is now indexable. */
+export const SALARY_PAGES_INDEXED = SALARY_PAGES;
+
+/** Salary amounts whose pages were retired; each redirects to the salary table. */
+export const RETIRED_SALARY_PAGES = SALARY_TABLE_AMOUNTS.filter(s => !SALARY_PAGES.includes(s));
 
 /** 2026-27 resident bracket summary (for display) */
 export const RESIDENT_BRACKETS_2627 = [

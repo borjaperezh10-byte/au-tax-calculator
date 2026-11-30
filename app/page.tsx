@@ -236,7 +236,7 @@ export default function HomePage() {
         <section className="mt-10">
           <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-300 mb-4">Common salary calculations</h2>
           <div className="flex flex-wrap gap-2">
-            {[50000,60000,70000,80000,90000,100000,120000,150000,200000].map(s => (
+            {[50000,60000,70000,80000,90000,100000,120000,150000].map(s => (
               <a
                 key={s}
                 href={`/salary/${s}`}

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { socialMeta } from '@/lib/site';
-import { calculate, fmtAUD } from '@/lib/tax';
+import { calculate, fmtAUD, SALARY_PAGES } from '@/lib/tax';
 
 export const metadata: Metadata = {
   title: 'Australia Tax Brackets 2026-27',
@@ -195,9 +195,13 @@ export default function TaxBracketsPage() {
                 {EXAMPLES.map(ex => (
                   <tr key={ex.salary} className="hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
                     <td className="px-4 py-3">
-                      <a href={`/salary/${ex.salary}`} className="font-mono font-semibold text-blue-600 dark:text-blue-400 hover:underline">
-                        {fmtAUD(ex.salary)}
-                      </a>
+                      {SALARY_PAGES.includes(ex.salary) ? (
+                        <a href={`/salary/${ex.salary}`} className="font-mono font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+                          {fmtAUD(ex.salary)}
+                        </a>
+                      ) : (
+                        <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">{fmtAUD(ex.salary)}</span>
+                      )}
                     </td>
                     <td className="px-4 py-3 text-right font-mono text-red-600 dark:text-red-400">{fmtAUD(ex.incomeTax)}</td>
                     <td className="px-4 py-3 text-right font-mono text-blue-600 dark:text-blue-400">{fmtAUD(ex.medicare)}</td>
