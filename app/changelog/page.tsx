@@ -16,6 +16,7 @@ const ENTRIES = [
     label: 'Update',
     labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
     changes: [
+      'New guide: lodging your tax return before you leave Australia. Who can lodge early on paper, who must wait until July (including anyone with a HELP debt), the part-year tax-free threshold for residents who leave, refunds for working holiday makers and a checklist before you fly.',
       'Marginal vs effective tax rate guide: the marginal rate at every income level from $0, and what it means for a bonus, a HELP debt, a deduction and the Medicare levy surcharge threshold.',
       'Tax on a second job guide: a worked example with a HELP debt ($85,000 job plus a $15,000 casual job), a checklist before you start and common mistakes.',
       'Medicare levy and surcharge guide: surcharge examples by income tier, Lifetime Health Cover loading and common mistakes.',

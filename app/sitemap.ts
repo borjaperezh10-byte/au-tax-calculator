@@ -100,6 +100,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${BASE_URL}/guides/lodge-tax-return-before-leaving-australia`,
+      lastModified: new Date('2026-11-30T00:00:00Z'),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    },
+    {
       url: `${BASE_URL}/guides/minimum-wage-after-tax`,
       lastModified: new Date('2026-11-18T00:00:00Z'),
       changeFrequency: 'monthly' as const,

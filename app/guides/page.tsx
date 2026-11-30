@@ -86,6 +86,11 @@ const GROUPS: Group[] = [
         blurb: 'The 31 October deadline, how long refunds take and what happens if you lodge late.',
       },
       {
+        href: '/guides/lodge-tax-return-before-leaving-australia',
+        title: 'Lodging Your Tax Return Before You Leave Australia',
+        blurb: 'Who can lodge early, who must wait until July, the part-year tax-free threshold and a checklist before you fly.',
+      },
+      {
         href: '/guides/instant-1000-work-deduction',
         title: 'The $1,000 Instant Work Deduction',
         blurb: 'The new standard deduction from 2026-27: who gets it, how your own claims reduce it, and when you still need receipts.',

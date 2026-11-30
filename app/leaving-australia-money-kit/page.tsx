@@ -66,6 +66,7 @@ export default function Page() {
       related={[
         { href: '/guides/working-holiday-maker-tax', label: 'Working holiday maker tax rates' },
         { href: '/guides/departing-australia-super-dasp', label: 'Claim your super (DASP) when you leave' },
+        { href: '/guides/lodge-tax-return-before-leaving-australia', label: 'Lodging your tax return before you leave' },
 { href: '/guides/tax-return-deadline-and-refunds', label: 'Tax return deadline and refunds' },
         { href: '/88-days-calculator', label: '88-day regional work calculator' },
       ]}
