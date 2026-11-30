@@ -5,8 +5,8 @@ import { calculate, fmtAUD } from '@/lib/tax';
 export const metadata: Metadata = {
   title: 'Australia Tax Brackets 2026-27',
   description:
-    'Australian income tax brackets and rates for 2026-27, resident and non-resident, with the new 15% bracket explained and worked examples.',
-  ...socialMeta('Australia Tax Brackets 2026-27', 'Australian income tax brackets and rates for 2026-27, resident and non-resident, with the new 15% bracket explained and worked examples.', '/tax-brackets'),
+    'Australian income tax brackets and rates for 2026-27, resident and non-resident, with the new 15% bracket explained, worked examples and weekly, fortnightly and monthly tax.',
+  ...socialMeta('Australia Tax Brackets 2026-27', 'Australian income tax brackets and rates for 2026-27, resident and non-resident, with the new 15% bracket explained, worked examples and weekly, fortnightly and monthly tax.', '/tax-brackets'),
   alternates: { canonical: 'https://www.auincometax.com/tax-brackets' },
 };
 
@@ -209,6 +209,47 @@ export default function TaxBracketsPage() {
               </tbody>
             </table>
           </div>
+        </section>
+
+        {/* Per pay period */}
+        <section>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Weekly, fortnightly and monthly tax in 2026-27</h2>
+          <p className="text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+            The brackets apply to your whole year, so the tax on each pay is roughly the annual figure divided by 52 (weekly), 26 (fortnightly) or 12 (monthly).
+            The table spreads the worked examples above across pay periods: income tax after LITO plus the Medicare levy, for an Australian resident who claims the tax-free threshold, has private hospital cover and no HELP debt.
+          </p>
+          <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
+                  <th className="text-left px-4 py-3 font-semibold text-slate-600 dark:text-slate-400">Salary</th>
+                  <th className="text-right px-4 py-3 font-semibold text-slate-600 dark:text-slate-400">Tax per week</th>
+                  <th className="text-right px-4 py-3 font-semibold text-slate-600 dark:text-slate-400">Tax per fortnight</th>
+                  <th className="text-right px-4 py-3 font-semibold text-slate-600 dark:text-slate-400">Tax per month</th>
+                  <th className="text-right px-4 py-3 font-semibold text-slate-600 dark:text-slate-400">Take-home per fortnight</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-700 bg-white dark:bg-slate-900">
+                {EXAMPLES.map(ex => (
+                  <tr key={ex.salary}>
+                    <td className="px-4 py-3 font-mono font-semibold text-slate-700 dark:text-slate-300">{fmtAUD(ex.salary)}</td>
+                    <td className="px-4 py-3 text-right font-mono text-slate-600 dark:text-slate-400">{fmtAUD(Math.round(ex.total / 52))}</td>
+                    <td className="px-4 py-3 text-right font-mono text-slate-600 dark:text-slate-400">{fmtAUD(Math.round(ex.total / 26))}</td>
+                    <td className="px-4 py-3 text-right font-mono text-slate-600 dark:text-slate-400">{fmtAUD(Math.round(ex.total / 12))}</td>
+                    <td className="px-4 py-3 text-right font-mono font-bold text-emerald-700 dark:text-emerald-300">{fmtAUD(Math.round(ex.net / 26))}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-slate-600 dark:text-slate-300 mt-4 leading-relaxed">
+            Your payslip can differ from these figures by a few dollars. Employers withhold tax using the ATO&apos;s own tables, such as the{' '}
+            <a href="https://www.ato.gov.au/tax-rates-and-codes/tax-table-fortnightly" className="text-blue-500 hover:underline" target="_blank" rel="noopener noreferrer">fortnightly tax table</a>,
+            which round each pay and spread the Medicare levy and offsets in their own way. Any difference is settled when you lodge your tax return.
+            To check a single pay, use the ATO&apos;s{' '}
+            <a href="https://www.ato.gov.au/calculators-and-tools/tax-withheld-calculator" className="text-blue-500 hover:underline" target="_blank" rel="noopener noreferrer">tax withheld calculator</a>.
+            For more salaries, see the <a href="/salary-table" className="text-blue-500 hover:underline">salary table</a>, and to understand each line of a pay slip, read <a href="/guides/how-to-read-your-payslip" className="text-blue-500 hover:underline">how to read your payslip</a>.
+          </p>
         </section>
 
         {/* How brackets work */}

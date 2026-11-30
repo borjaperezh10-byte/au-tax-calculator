@@ -11,6 +11,15 @@ export const metadata: Metadata = {
 
 const ENTRIES = [
   {
+    date: '30 November 2026',
+    version: '2.8',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'Tax brackets page: new table of weekly, fortnightly and monthly tax for common salaries in 2026-27, with why a payslip can differ slightly (the ATO withholding tables) and links to the ATO fortnightly tax table and tax withheld calculator.',
+    ],
+  },
+  {
     date: '23 November 2026',
     version: '2.7',
     label: 'Update',
