@@ -82,7 +82,7 @@ export default function MedicareGuidePage() {
             hospital cover actually saves you money in 2026-27.
           </p>
           <p className="text-xs text-slate-400 mt-3">
-            By <a href="/about" className="text-blue-500 hover:underline">Borja Pérez</a> · Updated October 2026 · Figures are FY 2026-27
+            By <a href="/about" className="text-blue-500 hover:underline">Borja Pérez</a> · Updated November 2026 · Figures are FY 2026-27
           </p>
         </div>
       </div>
@@ -228,6 +228,32 @@ Source: <a href="https://www.ato.gov.au/individuals-and-families/medicare-and-pr
               is general information, not personal advice; whether a policy suits you depends on more
               than the tax.
             </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">Surcharge examples for a single person (2026-27)</h2>
+          <div className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">
+            <p>Without appropriate private hospital cover for the whole year. The surcharge is a percentage of your whole income for surcharge purposes, not only the part above the threshold.</p><div className="overflow-x-auto">
+              <table className="w-full text-sm border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+                <thead><tr className="bg-slate-50 dark:bg-slate-800 text-left"><th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">Income for MLS purposes</th><th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">Tier</th><th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">Surcharge</th><th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">Medicare levy (2%)</th></tr></thead>
+                <tbody className="tabular-nums text-slate-700 dark:text-slate-300 text-[13px]"><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">$100,000</td><td className="px-3 py-2">Base</td><td className="px-3 py-2">$0</td><td className="px-3 py-2">$2,000</td></tr><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">$110,000</td><td className="px-3 py-2">Tier 1 (1%)</td><td className="px-3 py-2">$1,100</td><td className="px-3 py-2">$2,200</td></tr><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">$130,000</td><td className="px-3 py-2">Tier 2 (1.25%)</td><td className="px-3 py-2">$1,625</td><td className="px-3 py-2">$2,600</td></tr><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">$170,000</td><td className="px-3 py-2">Tier 3 (1.5%)</td><td className="px-3 py-2">$2,550</td><td className="px-3 py-2">$3,400</td></tr></tbody>
+              </table>
+            </div><p>Because the rate applies to the whole income, crossing $105,000 by one dollar adds about $1,050. If you were only without cover for part of the year, the surcharge is charged only for the days you were not covered.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">Lifetime Health Cover loading: the other reason timing matters</h2>
+          <div className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">
+            <p>The Medicare levy surcharge is a tax. Lifetime Health Cover loading is a separate cost on the insurance itself. If you take out hospital cover after 1 July following your 31st birthday, insurers add 2% to your hospital premium for each year you are over 30, up to 70%. The loading is removed after you have held hospital cover for 10 continuous years.</p><p>So for someone in their thirties earning above the surcharge threshold, buying basic hospital cover can avoid the surcharge now and limit the loading later. Compare the premium with the surcharge you would pay before deciding.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">Common mistakes</h2>
+          <div className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">
+            <ul className="list-disc pl-5 space-y-2"><li>Thinking extras-only cover avoids the surcharge. It does not: you need hospital cover.</li><li>Looking only at salary. Reportable fringe benefits, reportable super contributions and net investment losses are added to income for surcharge purposes.</li><li>Forgetting the family test. If you have a spouse, the family threshold applies to your combined income, and you need cover for yourself and your dependants.</li><li>Confusing the Medicare levy with the surcharge. Almost every resident pays the 2% levy; private cover does not remove it.</li></ul>
           </div>
         </section>
 

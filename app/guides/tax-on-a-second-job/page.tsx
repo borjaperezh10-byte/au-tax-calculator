@@ -88,7 +88,7 @@ export default function SecondJobGuidePage() {
             small, and what the extra income actually adds to your year.
           </p>
           <p className="text-xs text-slate-400 mt-3">
-            By <a href="/about" className="text-blue-500 hover:underline">Borja Pérez</a> · Updated October 2026 · Figures are FY 2026-27
+            By <a href="/about" className="text-blue-500 hover:underline">Borja Pérez</a> · Updated November 2026 · Figures are FY 2026-27
           </p>
         </div>
       </div>
@@ -250,6 +250,32 @@ Source: the ATO&rsquo;s{' '}
                 need to set aside money yourself.
               </li>
             </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">A second worked example: a casual job on top of $85,000, with a HELP debt</h2>
+          <div className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">
+            <p>Say your main job pays $85,000 and you add a casual job paying $15,000 a year. Your total is $100,000.</p><div className="overflow-x-auto">
+              <table className="w-full text-sm border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+                <thead><tr className="bg-slate-50 dark:bg-slate-800 text-left"><th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300"></th><th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">No HELP debt</th><th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">With a HELP debt</th></tr></thead>
+                <tbody className="tabular-nums text-slate-700 dark:text-slate-300 text-[13px]"><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">Extra tax and Medicare on the $15,000</td><td className="px-3 py-2">$4,800</td><td className="px-3 py-2">$4,800</td></tr><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">Extra HELP repayment</td><td className="px-3 py-2">$0</td><td className="px-3 py-2">$2,250</td></tr><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">What you keep from the $15,000</td><td className="px-3 py-2">$10,200</td><td className="px-3 py-2">$7,950</td></tr><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">Share of the second job you keep</td><td className="px-3 py-2">68%</td><td className="px-3 py-2">53%</td></tr></tbody>
+              </table>
+            </div><p>The HELP repayment is worked out on your total income for the year, not job by job. If you tell only your main employer about the debt, too little is withheld and the shortfall appears as a bill when you lodge. Answer yes to the study loan question on the declaration for every job.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">Checklist before you start a second job</h2>
+          <div className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">
+            <ul className="list-disc pl-5 space-y-2"><li><strong className="text-slate-900 dark:text-white">Tax-free threshold.</strong> Claim it on the job that pays the most and say no on the declaration for the other one.</li><li><strong className="text-slate-900 dark:text-white">Study loans.</strong> If you have a HELP or other study loan, say yes on every declaration so each employer withholds for it.</li><li><strong className="text-slate-900 dark:text-white">Super.</strong> Each employer must pay 12% super on your ordinary time earnings. From 1 July 2026 it is due with each pay; see <a href="/guides/payday-super" className="text-blue-600 dark:text-blue-400 hover:underline">Payday Super</a>.</li><li><strong className="text-slate-900 dark:text-white">Payslips.</strong> Keep them. At the end of the year, check that both jobs appear in your income statement in myGov before you lodge.</li><li><strong className="text-slate-900 dark:text-white">ABN work.</strong> If the second income is under an ABN, nobody withholds tax for you. Setting aside about a third of it covers most people on a 30% bracket plus Medicare.</li></ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">Common mistakes</h2>
+          <div className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">
+            <ul className="list-disc pl-5 space-y-2"><li>Believing there is a special, higher tax rate for second jobs. There is not: the same brackets apply to your total income. Only the withholding differs.</li><li>Claiming the tax-free threshold on both jobs, which usually leads to a tax bill.</li><li>Forgetting the HELP debt on the second job, which has the same effect.</li><li>Assuming a small second job cannot change anything. Even $15,000 can push total income over the Medicare levy surcharge threshold if you do not have hospital cover.</li></ul>
           </div>
         </section>
 

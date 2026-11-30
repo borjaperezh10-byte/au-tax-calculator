@@ -94,7 +94,7 @@ export default function MarginalVsEffectiveGuidePage() {
             all of them. Here are both for 2026-27, and how much of a pay rise you really keep.
           </p>
           <p className="text-xs text-slate-400 mt-3">
-            By <a href="/about" className="text-blue-500 hover:underline">Borja Pérez</a> · Updated October 2026 · Figures are FY 2026-27
+            By <a href="/about" className="text-blue-500 hover:underline">Borja Pérez</a> · Updated November 2026 · Figures are FY 2026-27
           </p>
         </div>
       </div>
@@ -230,6 +230,32 @@ Source: <a href="https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian
               of each extra dollar arrives in your pocket. Deductions are worth the same rate in
               reverse: a $1,000 deduction saves roughly $320.
             </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">Your marginal rate at every income level (2026-27)</h2>
+          <div className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">
+            <p>Residents with private hospital cover and no study loan. The rate combines the bracket, the low income tax offset and the Medicare levy, so it is what you actually lose from each extra dollar.</p><div className="overflow-x-auto">
+              <table className="w-full text-sm border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+                <thead><tr className="bg-slate-50 dark:bg-slate-800 text-left"><th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">Taxable income</th><th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">Marginal rate</th><th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">Why</th></tr></thead>
+                <tbody className="tabular-nums text-slate-700 dark:text-slate-300 text-[13px]"><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">Up to $22,870</td><td className="px-3 py-2">0%</td><td className="px-3 py-2">Tax-free threshold, then the full $700 low income tax offset</td></tr><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">$22,871 to $28,011</td><td className="px-3 py-2">15%</td><td className="px-3 py-2">15% bracket, no Medicare levy yet</td></tr><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">$28,012 to $35,014</td><td className="px-3 py-2">25%</td><td className="px-3 py-2">15% plus the Medicare levy phasing in at 10c per dollar</td></tr><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">$35,015 to $37,500</td><td className="px-3 py-2">17%</td><td className="px-3 py-2">15% plus the full 2% Medicare levy</td></tr><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">$37,501 to $45,000</td><td className="px-3 py-2">22%</td><td className="px-3 py-2">17% plus the offset falling by 5c per dollar</td></tr><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">$45,001 to $66,667</td><td className="px-3 py-2">33.5%</td><td className="px-3 py-2">30% plus 2% Medicare plus the offset falling by 1.5c</td></tr><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">$66,668 to $135,000</td><td className="px-3 py-2">32%</td><td className="px-3 py-2">30% plus 2% Medicare</td></tr><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">$135,001 to $190,000</td><td className="px-3 py-2">39%</td><td className="px-3 py-2">37% plus 2% Medicare</td></tr><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">$190,001 and over</td><td className="px-3 py-2">47%</td><td className="px-3 py-2">45% plus 2% Medicare</td></tr></tbody>
+              </table>
+            </div><p>The Medicare levy low-income range ($28,011 to $35,014) uses the estimated 2026-27 thresholds for a single person; the ATO confirms them each year.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">What the marginal rate means for real decisions</h2>
+          <div className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">
+            <ul className="list-disc pl-5 space-y-2"><li><strong className="text-slate-900 dark:text-white">A $5,000 bonus.</strong> On $80,000 you keep about $3,400 of it; on $140,000, about $3,050. The payslip with the bonus may show more tax withheld than this, but any difference comes back when you lodge your return.</li><li><strong className="text-slate-900 dark:text-white">A HELP debt.</strong> Repayments are not tax, but they come out of the same pay. Between about $70,000 and $130,000 they add 15 cents per extra dollar, so a person on $90,000 with a HELP debt keeps about $530 of an extra $1,000, not $680. See the <a href="/hecs-help-repayment" className="text-blue-600 dark:text-blue-400 hover:underline">HECS-HELP repayment calculator</a>.</li><li><strong className="text-slate-900 dark:text-white">A deduction.</strong> A deduction is worth your marginal rate. On $60,000 a $2,000 deduction saves about $670, because the 33.5% rate applies there.</li><li><strong className="text-slate-900 dark:text-white">The one real cliff.</strong> Without private hospital cover, the Medicare levy surcharge applies to your whole income once it passes $105,000. Going from $105,000 to $105,001 costs about $1,050. This is the surcharge, not a tax bracket. See <a href="/guides/medicare-levy-and-surcharge" className="text-blue-600 dark:text-blue-400 hover:underline">Medicare levy and surcharge</a>.</li></ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">Common mistakes</h2>
+          <div className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">
+            <ul className="list-disc pl-5 space-y-2"><li>Applying the bracket rate to the whole salary. On $90,000 the tax is about 21.5% of income, not 30%.</li><li>Judging a bonus or overtime by the tax withheld from that one payslip. Withholding is an estimate; the return settles the real figure.</li><li>Leaving out the 2% Medicare levy and any HELP repayment when working out what a raise is worth.</li><li>Comparing job offers by marginal rate. Compare take-home pay instead, for example with the <a href="/" className="text-blue-600 dark:text-blue-400 hover:underline">calculator</a>.</li></ul>
           </div>
         </section>
 

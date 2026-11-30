@@ -4,7 +4,7 @@ import { GuideBreadcrumbLd, GuideShare } from '@/components/GuideExtras';
 export const metadata: Metadata = {
   title: 'Employee Tax Deductions Australia (2026-27)',
   description:
-    'Work-related tax deductions for Australian employees in 2026-27: the three golden rules, what you can claim, work-from-home rates and the $300 records rule.',
+    'Work-related tax deductions for Australian employees in 2026-27: the three golden rules, what you can claim, work-from-home rates and the record-keeping changes from 1 July 2026.',
   alternates: { canonical: '/guides/tax-deductions-for-employees' },
   openGraph: {
     images: ['/opengraph-image'],
@@ -47,7 +47,7 @@ const faqLd = {
       name: 'Can I claim expenses without receipts?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'If your total work-related expense claims are $300 or less, you can claim without written evidence, though you must still have actually spent the money and be able to explain the claim. Above $300 in total, you need records such as receipts for the whole amount.',
+        text: 'For 2026-27 and later years you need written evidence, such as a receipt, for every work-related expense you claim; the old $300 no-receipt allowance ended on 1 July 2026. If you do not want to keep receipts, the $1,000 standard deduction applies without them.',
       },
     },
     {
@@ -82,7 +82,7 @@ export default function DeductionsGuidePage() {
             much a deduction is really worth.
           </p>
           <p className="text-xs text-slate-400 mt-3">
-            By <a href="/about" className="text-blue-500 hover:underline">Borja Pérez</a> · Updated October 2026 · Figures are FY 2026-27
+            By <a href="/about" className="text-blue-500 hover:underline">Borja Pérez</a> · Updated November 2026 · Figures are FY 2026-27
           </p>
         </div>
       </div>
@@ -212,28 +212,45 @@ Source: <a href="https://www.ato.gov.au/individuals-and-families/income-deductio
 
         {/* 5. Records */}
         <section>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">The $300 rule and keeping records</h2>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">Keeping records: what changes from 2026-27</h2>
           <div className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">
             <p>
-              If your <strong className="text-slate-900 dark:text-white">total</strong> work-related
-              claims come to <strong className="text-slate-900 dark:text-white">$300 or less</strong>,
-              you don&rsquo;t need written receipts — but you must genuinely have spent the money and be
-              able to explain how you worked out the claim. Once your total goes over $300, you need
-              proper records (receipts, invoices, logbooks) for the <em>whole</em> amount, not just the
-              part above $300.
+              Up to the 2025-26 return, total work-related claims of <strong className="text-slate-900 dark:text-white">$300 or less</strong> did
+              not need written receipts. From 1 July 2026 that exception ends, together with the $150 laundry
+              limit and the award transport exemption, for everyone. For the 2026-27 and later years you need
+              written evidence, such as a receipt, for every work-related expense you claim.
             </p>
             <p>
-              From 1 July 2026 there is also a simple option that needs no receipts: the{" "}
+              Laundry of work clothing can still be worked out with the ATO&rsquo;s fixed amounts: $1 per load
+              of work clothes only, or 50c per load that mixes in other washing.
+            </p>
+            <p>
+              If you would rather not keep receipts, the{" "}
               <a href="/guides/instant-1000-work-deduction" className="text-blue-500 hover:underline">
-                $1,000 instant work deduction
-              </a>
-              . Read how it works before you start itemising your claims.
+                $1,000 standard deduction
+              </a>{" "}
+              applies from 2026-27 without them. The ATO&rsquo;s myDeductions tool in the ATO app lets you
+              photograph receipts and log trips through the year if you do want to claim more.
             </p>
-            <p>
-              The easiest way to stay ready is to keep records as you go. The ATO&rsquo;s myDeductions
-              tool in the ATO app lets you photograph receipts and log trips through the year, so
-              nothing&rsquo;s scrambled together at tax time.
-            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">Standard deduction or your own claims? Three examples (2026-27)</h2>
+          <div className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">
+            <p>All three earn $85,000, so each extra dollar of deduction saves 32 cents (30% plus the Medicare levy). The $1,000 standard deduction is reduced dollar for dollar by the work-related expenses you claim yourself, but some deductions, such as union fees, do not reduce it.</p><div className="overflow-x-auto">
+              <table className="w-full text-sm border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+                <thead><tr className="bg-slate-50 dark:bg-slate-800 text-left"><th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">Situation</th><th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">Total deduction</th><th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">Tax saved</th></tr></thead>
+                <tbody className="tabular-nums text-slate-700 dark:text-slate-300 text-[13px]"><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">$650 of work expenses, no receipts kept</td><td className="px-3 py-2">$1,000 (standard deduction)</td><td className="px-3 py-2">About $320</td></tr><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">$2,400 of work expenses, with receipts</td><td className="px-3 py-2">$2,400 (standard deduction falls to nil)</td><td className="px-3 py-2">About $770</td></tr><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">$400 union fees, nothing else</td><td className="px-3 py-2">$1,400 ($1,000 standard plus union fees)</td><td className="px-3 py-2">About $450</td></tr></tbody>
+              </table>
+            </div><p>If your work expenses are under $1,000, claiming them gains nothing over the standard deduction. Itemise only when you have receipts for more than $1,000. Source: <a href="https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/standard-deduction-for-work-related-expenses" className="text-blue-600 dark:text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">ATO, standard deduction for work-related expenses</a>.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">Common mistakes</h2>
+          <div className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">
+            <ul className="list-disc pl-5 space-y-2"><li>Claiming the drive from home to your usual workplace. It is private travel, even if you live far away.</li><li>Claiming the whole phone or internet bill. Only the work-related share counts.</li><li>Claiming something your employer paid back.</li><li>Relying on the old $300 no-receipt allowance for 2026-27. It no longer applies from 1 July 2026.</li><li>Forgetting deductions that sit outside work expenses, such as donations to registered charities and the cost of a tax agent.</li></ul>
           </div>
         </section>
 
@@ -251,8 +268,9 @@ Source: <a href="https://www.ato.gov.au/individuals-and-families/income-deductio
             <div>
               <h3 className="font-semibold text-slate-900 dark:text-white mb-1 text-[15px]">Do I need receipts for everything?</h3>
               <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">
-                Only once your total work-related claims exceed $300. Below that you can claim without
-                written evidence, but you still must have spent the money and be able to justify it.
+                For 2026-27 and later, yes: every work-related expense you claim needs written evidence,
+                because the $300 no-receipt allowance ended on 1 July 2026. If you would rather not keep
+                receipts, the $1,000 standard deduction applies without them.
               </p>
             </div>
             <div>

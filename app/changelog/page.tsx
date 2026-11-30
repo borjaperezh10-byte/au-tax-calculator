@@ -12,6 +12,18 @@ export const metadata: Metadata = {
 const ENTRIES = [
   {
     date: '30 November 2026',
+    version: '2.9',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'Marginal vs effective tax rate guide: the marginal rate at every income level from $0, and what it means for a bonus, a HELP debt, a deduction and the Medicare levy surcharge threshold.',
+      'Tax on a second job guide: a worked example with a HELP debt ($85,000 job plus a $15,000 casual job), a checklist before you start and common mistakes.',
+      'Medicare levy and surcharge guide: surcharge examples by income tier, Lifetime Health Cover loading and common mistakes.',
+      'Tax deductions for employees guide: the 2026-27 record-keeping changes (the $300 no-receipt allowance, the $150 laundry limit and the award transport exemption end on 1 July 2026), three examples comparing the $1,000 standard deduction with itemised claims, and common mistakes.',
+    ],
+  },
+  {
+    date: '30 November 2026',
     version: '2.8',
     label: 'Update',
     labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
