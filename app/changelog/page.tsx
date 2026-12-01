@@ -11,6 +11,15 @@ export const metadata: Metadata = {
 
 const ENTRIES = [
   {
+    date: '1 December 2026',
+    version: '2.10',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'Next Year Regional Work Guarantee guide: registration opened on 1 December 2026. Added how to register in ImmiAccount (four forms, AUD 25 non-refundable fee, one registration per category), random monthly selections from 18 January 2027, the 23:59 AEDT deadline on 28 February 2027, and what happens if your first visa expires before 120 days.',
+    ],
+  },
+  {
     date: '30 November 2026',
     version: '2.9',
     label: 'Update',

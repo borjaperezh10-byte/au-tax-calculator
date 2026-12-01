@@ -95,7 +95,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/guides/next-year-regional-work-guarantee`,
-      lastModified: new Date('2026-11-18T00:00:00Z'),
+      lastModified: new Date('2026-12-01T00:00:00Z'),
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     },
