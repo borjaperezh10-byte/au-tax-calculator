@@ -16,6 +16,7 @@ const ENTRIES = [
     label: 'Update',
     labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
     changes: [
+      'New guide: tax on a bonus. Why there is no special bonus rate, how employers withhold on a bonus under ATO Schedule 5 (Method A and the 47% cap), the ATO worked example, and how much of a $5,000 bonus you keep at different salaries in 2026-27.',
       'Next Year Regional Work Guarantee guide: registration opened on 1 December 2026. Added how to register in ImmiAccount (four forms, AUD 25 non-refundable fee, one registration per category), random monthly selections from 18 January 2027, the 23:59 AEDT deadline on 28 February 2027, and what happens if your first visa expires before 120 days.',
     ],
   },
