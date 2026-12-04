@@ -6,12 +6,16 @@ description: Planificar, redactar y programar guías, tablas y calculadoras nuev
 # auincometax.com: contenido SEO semanal
 
 Esta skill define cómo se investiga, se redacta, se revisa y se publica el contenido de
-auincometax.com. Tiene tres modos:
+auincometax.com. Funciona sin aprobación manual: Borja delegó la publicación por completo
+(4/12/2026). Las salvaguardas son automáticas: verificación de cifras, checklist de calidad,
+lint, tests, build y despliegue de Vercel en verde. Tiene cuatro modos:
 
 - **Modo lunes (planificar y redactar):** investigación semanal, elección de 2 a 4 piezas,
   redacción completa y un PR por pieza con su fecha de publicación.
-- **Modo publicación (martes a sábado):** fusionar en `main` solo las piezas del día que
-  Borja ha aprobado.
+- **Modo publicación (martes a sábado):** fusionar en `main` las piezas del día que pasan
+  todas las comprobaciones.
+- **Modo difusión (cada día):** promocionar en X y Pinterest las páginas publicadas que aún
+  no se han difundido.
 - **Modo manual:** cuando Borja pide una guía o mejora concreta, aplica las mismas reglas
   de los apartados 3 a 7.
 
@@ -35,9 +39,10 @@ cambios respecto a lo que conoces, y su documentación está en `node_modules/ne
 4. **No es asesoramiento fiscal.** Borja no es agente fiscal registrado (Tax Practitioners
    Board). El contenido es información general: nunca «te hacemos o revisamos la
    declaración», nunca recomendaciones personalizadas y nunca «experto fiscal».
-5. **Producción intocable.** Nunca hagas push directo a `main`. Todo va en rama y PR, con
-   build, lint y tests en verde. Solo se fusiona en el modo publicación, con la etiqueta
-   `ok-borja`.
+5. **Nada roto llega a producción.** El código del sitio (`app/`, `components/`, `lib/`) nunca
+   se sube directo a `main`: va en rama y PR, y solo se fusiona en el modo publicación con
+   lint, tests, build y el estado «Vercel» en verde. Los archivos de `editorial/` (Markdown que
+   no se publica) sí se pueden subir directamente a `main`.
 
 ---
 
@@ -221,7 +226,7 @@ Una pieza solo se programa si cumple todo esto:
 - **Título del PR:** `[Publicar AAAA-MM-DD] <tipo>: <título>`, donde el tipo es
   `Guía nueva`, `Actualización`, `Herramienta` o `Tabla`.
 - **Etiquetas:** `publicar-AAAA-MM-DD`, más `contenido-semanal`. Crea las etiquetas si no
-  existen.
+  existen. No hace falta ninguna etiqueta de aprobación.
 - **Cuerpo del PR:**
   - qué es y para qué búsqueda;
   - fuentes oficiales consultadas, con fecha;
@@ -241,36 +246,62 @@ Una pieza solo se programa si cumple todo esto:
 - `editorial/semanas/AAAA-Www.md` (semana ISO): investigación de la semana (novedades con
   enlace y fecha), piezas elegidas y descartadas con el motivo, y calendario con día, pieza,
   rama, PR y estado.
-- `editorial/registro.md`: una línea por pieza publicada (fecha, URL, PR y tipo), la más
-  reciente arriba. La línea se añade **dentro del propio PR de la pieza** justo antes de
-  fusionarlo, así el registro llega a `main` junto con la pieza.
-- El archivo de la semana se sube en un PR propio (rama `editorial/AAAA-Www`, etiqueta
-  `contenido-semanal`). El modo publicación lo fusiona junto con la primera pieza aprobada
-  de la semana; solo contiene Markdown fuera de `app/`, así que no cambia nada visible en la
-  web. Si no se aprueba ninguna pieza, se queda abierto como constancia.
+- `editorial/registro.md`: una línea por pieza publicada (fecha, URL, PR, tipo y estado de
+  difusión en X y Pinterest), la más reciente arriba. La línea se añade **dentro del propio
+  PR de la pieza** justo antes de fusionarlo, con difusión «pendiente».
+- El archivo de la semana se sube directamente a `main` (solo es Markdown fuera de `app/`) y
+  se actualiza con el estado de cada pieza.
 
 ### Modo publicación (cada día, de martes a sábado)
 
-1. Busca los PRs abiertos con la etiqueta `publicar-<hoy>`.
-2. Para cada uno:
-   - **Sin la etiqueta `ok-borja`:** no lo fusiones. Apúntalo como «pendiente de OK» y
-     déjalo para el día siguiente.
-   - **Con `ok-borja`:**
-     1. Actualiza la rama con `main` y resuelve los conflictos de listas (guías, sitemap y
-        changelog) conservando las dos entradas.
-     2. Pon las fechas de la pieza en la de hoy si se ha retrasado.
-     3. Ejecuta `npm ci`, `npm run lint`, `npm test` y `npm run build`.
-     4. Espera a que el estado «Vercel» del commit esté en `success`.
-     5. Fusiona con squash.
-     6. Comprueba que la URL responde con 200 en `https://www.auincometax.com/<ruta>` y que
-        aparece en `/sitemap.xml`.
-   - **Si algo falla:** no fusiones, deja un comentario en el PR con el error y pásalo al
-     día siguiente.
-   Antes de fusionar cada pieza, añade su línea a `editorial/registro.md` en la propia rama.
-3. Si hay un PR `editorial/AAAA-Www` abierto de esta semana, actualiza el estado del
-   calendario en él (publicado o pendiente) y fusiónalo después de la primera pieza.
-4. Deja anotado para la rutina diaria qué guías nuevas hay que difundir en X y Pinterest y
-   cuáles hay que pedir indexar en Search Console.
+1. Busca los PRs abiertos con la etiqueta `publicar-<hoy>` y los de días anteriores que sigan
+   abiertos (retrasados).
+2. Para cada uno, por orden de fecha:
+   1. Actualiza la rama con `main` y resuelve los conflictos de listas (guías, sitemap y
+      changelog) conservando todas las entradas.
+   2. Pon las fechas de la pieza en la de hoy si se ha retrasado.
+   3. Repasa la checklist del apartado 6 y vuelve a comprobar en la fuente oficial las
+      cifras clave. Si una cifra ha cambiado, corrígela antes de publicar.
+   4. Ejecuta `npm ci`, `npm run lint`, `npm test` y `npm run build`.
+   5. Añade su línea a `editorial/registro.md` en la propia rama, con difusión «pendiente».
+   6. Haz push y espera a que el estado «Vercel» del commit esté en `success`.
+   7. Fusiona con squash por la API REST de GitHub.
+   8. Comprueba que la URL responde con 200 en `https://www.auincometax.com/<ruta>` y que
+      aparece en `/sitemap.xml`.
+   - **Si algo falla y no lo puedes arreglar con seguridad:** no fusiones, comenta el error
+     en el PR y pásalo al día siguiente. Si falla tres días seguidos, ciérralo y explica por
+     qué en el archivo de la semana.
+3. Actualiza el archivo de la semana en `main` (publicado, retrasado o descartado).
+4. Si después de publicar la web da error (URL con 5xx o una página existente rota),
+   revierte el commit con un PR de reversión, fusiónalo con las mismas comprobaciones y
+   avisa en el informe.
+
+### Modo difusión (cada día)
+
+1. Lee `editorial/registro.md` en `main` y localiza las piezas con difusión «pendiente».
+   Comprueba que su URL responde con 200 antes de promocionarla.
+2. Para cada pieza, con Claude in Chrome en el navegador de Borja (sesiones ya iniciadas en
+   X y Pinterest):
+   - **X (@auincometax_au):** un post en inglés australiano, de un máximo de 260 caracteres,
+     con el dato más útil de la guía, una pregunta o gancho y la URL. Entre 1 y 2 hashtags
+     relevantes como máximo (#WorkingHoliday, #AusTax, #TaxTime…). Programa el post con la
+     función de programar de X para el siguiente día laborable entre las 02:00 y las 03:00 de
+     Madrid (horario laboral australiano). Si programar no funciona, publícalo al momento.
+   - **Pinterest (auincometax):** un pin publicado al momento en el tablero más adecuado
+     (créalo si no existe), con la imagen de la guía (`/opengraph-image` o una imagen
+     vertical de 1000×1500 generada con el título y el dato clave), un título de hasta 100
+     caracteres, una descripción de 2 o 3 frases con palabras clave naturales y el enlace a
+     la guía.
+3. Reglas de los textos: información general, sin promesas («get a bigger refund»,
+   «avoid ATO fines»), sin consejo personalizado, sin «tax expert», sin mencionar el
+   producto de pago salvo que la propia pieza sea sobre él. Cifras idénticas a las de la
+   guía.
+4. Después de cada publicación, comprueba que el post o pin aparece en el perfil (o en
+   «Programados» de X) y anota la fecha y el enlace en `editorial/registro.md` (difusión
+   «X: hecho, Pinterest: hecho»). Sube el cambio directamente a `main`.
+5. Si el navegador de Borja no está conectado o una red pide iniciar sesión, no insistas:
+   deja la difusión en «pendiente» y se hará en la siguiente ejecución. Nunca introduzcas
+   contraseñas ni códigos.
 
 ---
 
@@ -280,22 +311,25 @@ Una pieza solo se programa si cumple todo esto:
   `components/ConsentBanner.tsx`, `public/ads.txt`, `app/layout.tsx` (scripts, AdSense y
   verificación), `next.config.ts` (redirecciones), `package.json` y `package-lock.json`
   (dependencias), `app/privacy-policy`, `app/terms-of-use` y `app/tax-disclaimer`.
-- Si una pieza necesita cambiar alguno de ellos, no lo hagas: propónlo en el registro
-  semanal para que Borja decida.
+- Si una pieza necesita cambiar alguno de ellos, no lo hagas: propónlo en el archivo de la
+  semana para que Borja decida.
 - No borres ni redirijas páginas existentes sin el OK explícito de Borja.
 
 ---
 
 ## 10. Informe final de cada ejecución
 
-Termina con un resumen breve, en español y en viñetas, para Borja:
+Termina con un resumen breve, en español y en viñetas, para Borja. No pidas su OK para
+nada de lo que cubre esta skill.
 
 - **Lunes:**
   - las novedades relevantes;
-  - las piezas programadas con día, título y enlace al PR;
-  - las piezas descartadas y el motivo;
-  - lo que necesita su OK: añadir la etiqueta `ok-borja` a cada PR que apruebe.
+  - las piezas programadas, con día, título y enlace al PR;
+  - las piezas descartadas y el motivo.
 - **Publicación:**
   - lo publicado, con su URL;
-  - lo pendiente de OK;
-  - cualquier fallo.
+  - lo retrasado y el motivo;
+  - las URLs nuevas que hay que pedir indexar en Search Console.
+- **Difusión:**
+  - los posts de X y pins publicados o programados, con su enlace;
+  - lo que ha quedado pendiente y el motivo.
