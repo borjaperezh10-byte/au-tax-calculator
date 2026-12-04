@@ -280,28 +280,36 @@ Una pieza solo se programa si cumple todo esto:
 
 1. Lee `editorial/registro.md` en `main` y localiza las piezas con difusión «pendiente».
    Comprueba que su URL responde con 200 antes de promocionarla.
-2. Para cada pieza, con Claude in Chrome en el navegador de Borja (sesiones ya iniciadas en
-   X y Pinterest):
-   - **X (@auincometax_au):** un post en inglés australiano, de un máximo de 260 caracteres,
-     con el dato más útil de la guía, una pregunta o gancho y la URL. Entre 1 y 2 hashtags
-     relevantes como máximo (#WorkingHoliday, #AusTax, #TaxTime…). Programa el post con la
-     función de programar de X para el siguiente día laborable entre las 02:00 y las 03:00 de
-     Madrid (horario laboral australiano). Si programar no funciona, publícalo al momento.
-   - **Pinterest (auincometax):** un pin publicado al momento en el tablero más adecuado
-     (créalo si no existe), con la imagen de la guía (`/opengraph-image` o una imagen
-     vertical de 1000×1500 generada con el título y el dato clave), un título de hasta 100
-     caracteres, una descripción de 2 o 3 frases con palabras clave naturales y el enlace a
-     la guía.
+2. Publica a través del conector **Buffer** (organización «My organization»), que funciona
+   desde la nube sin el navegador de Borja:
+   - `get_account` da la hora actual en Europe/Madrid; `list_channels` da los canales. Usa
+     solo los IDs que devuelve, nunca los inventes.
+   - **X (@auincometax_au, servicio `twitter`):** un post en inglés australiano, de un máximo
+     de 260 caracteres, con el dato más útil de la guía, una pregunta o gancho y la URL. Entre
+     1 y 2 hashtags relevantes como máximo (#WorkingHoliday, #AusTax, #TaxTime…). Créalo con
+     `create_post`, `schedulingType: automatic`, `mode: customScheduled` y `dueAt` en el
+     siguiente día laborable a una hora al azar entre las 02:00 y las 03:00 de Madrid
+     (horario laboral australiano), con el desfase horario correcto.
+   - **Pinterest (servicio `pinterest`):** un pin con `mode: shareNow`, una imagen pública
+     (`https://www.auincometax.com/opengraph-image` u otra imagen de la guía con URL pública),
+     `metadata.pinterest.title` de hasta 100 caracteres, `metadata.pinterest.url` con la URL
+     de la guía, `boardServiceId` del tablero más adecuado (de `get_channel`) y un texto de 2
+     o 3 frases con palabras clave naturales.
+   - El plan gratuito de Buffer admite 10 publicaciones programadas por organización: si se
+     llega al límite, publica el post de X con `shareNow` en vez de programarlo.
+   - **Alternativa sin Buffer:** si Buffer no responde o falta un canal, usa Claude in Chrome
+     en el navegador de Borja, con X y Pinterest ya iniciados. Si tampoco está disponible,
+     deja la difusión en «pendiente» para la siguiente ejecución.
 3. Reglas de los textos: información general, sin promesas («get a bigger refund»,
    «avoid ATO fines»), sin consejo personalizado, sin «tax expert», sin mencionar el
    producto de pago salvo que la propia pieza sea sobre él. Cifras idénticas a las de la
    guía.
-4. Después de cada publicación, comprueba que el post o pin aparece en el perfil (o en
-   «Programados» de X) y anota la fecha y el enlace en `editorial/registro.md` (difusión
+4. Después de cada publicación, comprueba con `get_post` que el estado es `scheduled` o
+   `sent` (sin `error`) y anota la fecha y el enlace en `editorial/registro.md` (difusión
    «X: hecho, Pinterest: hecho»). Sube el cambio directamente a `main`.
-5. Si el navegador de Borja no está conectado o una red pide iniciar sesión, no insistas:
-   deja la difusión en «pendiente» y se hará en la siguiente ejecución. Nunca introduzcas
-   contraseñas ni códigos.
+5. Si una publicación da error, no insistas más de una vez: deja la difusión en «pendiente»
+   con el motivo y se reintentará en la siguiente ejecución. Nunca introduzcas contraseñas
+   ni códigos.
 
 ---
 

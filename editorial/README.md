@@ -17,5 +17,5 @@ Las reglas completas están en `.claude/skills/auincometax-seo-content/SKILL.md`
    `publicar-AAAA-MM-DD`.
 2. **De martes a sábado:** «Publicación diaria» fusiona en `main` las piezas del día que pasan
    lint, tests, build y Vercel. Vercel despliega automáticamente.
-3. **Cada día:** «Difusión en redes» promociona en X y Pinterest las piezas con difusión
-   «pendiente» en `registro.md`.
+3. **Cada día:** «Difusión en redes» promociona en X y Pinterest (a través de Buffer) las piezas
+   con difusión «pendiente» en `registro.md`.
