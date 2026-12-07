@@ -6,8 +6,6 @@ const TITLE = 'Next Year Regional Work Guarantee: 2nd and 3rd Working Holiday Vi
 const DESC =
   'Registration for second and third working holiday visas opened on 1 December 2026 in ImmiAccount (AUD 25, random selection). From 1 March 2027 you need an invitation, and the second visa needs 120 days of specified work.';
 
-const MINISTER =
-  'https://minister.homeaffairs.gov.au/TonyBurke/Pages/a-fairer-and-more-sustainable-working-holiday-maker-program.aspx';
 const HA_NEWS = 'https://immi.homeaffairs.gov.au/what-we-do/whm-program/latest-news';
 const HA_417_2ND =
   'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/second-working-holiday-417';
