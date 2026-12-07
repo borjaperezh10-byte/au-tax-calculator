@@ -70,6 +70,11 @@ const GROUPS: Group[] = [
         blurb: 'No special bonus rate: how the ATO withholds on a bonus, why 47% is only a cap, and how much of a $5,000 bonus you keep in 2026-27.',
       },
       {
+        href: '/guides/tax-on-unused-annual-leave',
+        title: 'Tax on Unused Annual Leave',
+        blurb: 'Leave paid out when you resign is taxed at your marginal rate. When 32% applies, how Schedule 7 withholds it and examples for 2026-27.',
+      },
+      {
         href: '/guides/minimum-wage-after-tax',
         title: 'Minimum Wage After Tax 2026-27',
         blurb: 'The $1,004.90 a week national minimum wage leaves about $869.80 after tax and Medicare, with part-time, casual and working holiday examples.',

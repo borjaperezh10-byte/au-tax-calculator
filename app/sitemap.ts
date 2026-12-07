@@ -100,6 +100,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${BASE_URL}/guides/tax-on-unused-annual-leave`,
+      lastModified: new Date('2026-12-10T00:00:00Z'),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    },
+    {
       url: `${BASE_URL}/guides/tax-on-a-bonus`,
       lastModified: new Date('2026-12-01T00:00:00Z'),
       changeFrequency: 'monthly' as const,

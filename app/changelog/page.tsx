@@ -11,6 +11,15 @@ export const metadata: Metadata = {
 
 const ENTRIES = [
   {
+    date: '10 December 2026',
+    version: '2.12',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'New guide: tax on unused annual leave when you leave a job. Why the payout is taxed at your marginal rate after a resignation, when 32% applies (genuine redundancy, invalidity, early retirement and leave accrued before 18 August 1993), how ATO Schedule 7 works out the withholding, two examples of withholding against final tax for 2026-27, and working holiday makers (Schedule 15).',
+    ],
+  },
+  {
     date: '1 December 2026',
     version: '2.10',
     label: 'Update',

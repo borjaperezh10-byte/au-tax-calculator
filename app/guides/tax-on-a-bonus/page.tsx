@@ -186,6 +186,10 @@ export default function Page() {
             mean the final figure can still differ by a little.
           </li>
           <li>
+            <B>Leave paid out when you leave a job</B> is not a bonus. It is withheld under a different schedule; see{' '}
+            <In href="/guides/tax-on-unused-annual-leave">tax on unused annual leave</In>.
+          </li>
+          <li>
             <B>The 47% figure</B> appears in payroll systems as a limit. Seeing it does not mean the bonus was taxed at 47%.
           </li>
         </ul>
