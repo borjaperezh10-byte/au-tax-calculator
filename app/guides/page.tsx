@@ -34,6 +34,11 @@ const GROUPS: Group[] = [
         blurb: 'Why a pay rise never drops your take-home pay, with the real rate on each extra dollar from $40k to $200k.',
       },
       {
+        href: '/guides/working-australians-tax-offset',
+        title: 'Working Australians Tax Offset & the 14% Rate (2027-28)',
+        blurb: 'From 1 July 2027 the 15% rate falls to 14% and a $250 offset starts for residents with work income: who gets it and how much you save.',
+      },
+      {
         href: '/guides/medicare-levy-and-surcharge',
         title: 'Medicare Levy & Surcharge',
         blurb: 'The 2% levy, the low-income thresholds, who pays the surcharge and how private hospital cover can save you money.',

@@ -114,6 +114,10 @@ export default function TaxBracketsPage() {
             Every resident taxpayer earning above $45,000 saves up to <strong>$268 per year</strong> compared to 2025-26 rates. (The 16% rate itself replaced 19% on 1 July 2024 under the Stage 3 cuts.)
             The tax-free threshold and all other brackets remain unchanged.
           </p>
+          <p className="text-sm text-amber-800 dark:text-amber-300 mt-2">
+            <strong>Next:</strong> from 1 July 2027 the rate falls again to 14% and a new offset of up to $250 starts for residents with work income. See{' '}
+            <a href="/guides/working-australians-tax-offset" className="underline">the Working Australians tax offset and the 14% rate</a>.
+          </p>
         </div>
 
         {/* Resident brackets */}

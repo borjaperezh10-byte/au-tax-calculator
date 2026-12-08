@@ -20,6 +20,15 @@ const ENTRIES = [
     ],
   },
   {
+    date: '8 December 2026',
+    version: '2.11',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'New guide: the Working Australians tax offset and the 14% rate. From 1 July 2027 the rate on $18,201 to $45,000 falls from 15% to 14% and residents with work income get a new offset of up to $250. Both are law. Includes how much less tax you pay in 2027-28 at each income, who misses out (most working holiday makers) and the negative gearing and capital gains tax changes that also start on 1 July 2027.',
+    ],
+  },
+  {
     date: '1 December 2026',
     version: '2.10',
     label: 'Update',
