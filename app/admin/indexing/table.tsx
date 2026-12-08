@@ -12,6 +12,8 @@ export default function IndexingTable({ urls, origin }: { urls: string[]; origin
 
   useEffect(() => {
     let cancelled = false;
+    // Clear previous results when a new run starts; intentional reset.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setResults({});
     let next = 0;
     async function worker() {

@@ -333,7 +333,7 @@ export default async function SalaryPage({ params }: Props) {
             </table>
           </div>
           <p className="text-xs text-slate-400 mt-3">
-            Every rate on this page comes from the ATO's legislated 2026–27 tables. The full workings,
+            Every rate on this page comes from the ATO&apos;s legislated 2026–27 tables. The full workings,
             including the low income tax offset and Medicare levy shade-in, are set out on our{' '}
             <a href="/methodology" className="text-blue-500 hover:underline">methodology page</a>.
           </p>

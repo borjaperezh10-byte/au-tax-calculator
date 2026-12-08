@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState } from 'react';
 import {
   calculate,
   fmtAUD,
@@ -50,10 +50,6 @@ export default function TaxCalculator({ initialSalary = 80_000, initialResidency
   );
   const d = (n: number) => forPeriod(n, period);
   const f = (n: number) => fmtAUD(d(n));
-
-  const pct = useCallback((n: number) =>
-    salary > 0 ? ((n / salary) * 100).toFixed(0) + '%' : '0%',
-  [salary]);
 
   const taxPct  = salary > 0 ? (result.netIncomeTax / salary * 100) : 0;
   const medPct  = salary > 0 ? ((result.medicareLevy + result.medicareLevySurcharge) / salary * 100) : 0;
