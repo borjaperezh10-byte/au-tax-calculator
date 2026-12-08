@@ -226,7 +226,9 @@ Source: <a href="https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian
             <p>
               The lowest rate dropped to <strong className="text-slate-900 dark:text-white">15%</strong>{' '}
               on 1 July 2026 (down from 16%), the first of two legislated cuts — it&rsquo;s scheduled
-              to fall again to 14% on 1 July 2027. These rates sit on top of the Medicare levy,
+              to fall again to 14% on 1 July 2027, when a new $250{' '}
+              <a href="/guides/working-australians-tax-offset" className="text-blue-600 dark:text-blue-400 hover:underline">Working Australians tax offset</a>{' '}
+              also starts. These rates sit on top of the Medicare levy,
               covered below. See the full breakdown on our{' '}
               <a href="/tax-brackets" className="text-blue-600 dark:text-blue-400 hover:underline">tax brackets page</a>.
             </p>
