@@ -16,7 +16,6 @@ export const metadata: Metadata = {
 const ex80k  = calculate(80_000, true, false, true);
 const ex100k = calculate(100_000, true, false, true);
 const ex60k  = calculate(60_000, true, false, true);
-const ex150k = calculate(150_000, true, false, false);
 const ex90k  = calculate(90_000, true, false, true);
 const ex120k = calculate(120_000, true, false, true);
 

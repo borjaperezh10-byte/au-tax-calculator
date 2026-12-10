@@ -133,7 +133,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* AdSense site verification only (loads nothing). The AdSense script itself is
             injected by <ConsentBanner /> after the visitor accepts. */}
         <meta name="google-adsense-account" content="ca-pub-8059094828506918" />
-        {/* Cloudflare Web Analytics — manual install (DNS-only domain, not proxied) */}
+        {/* Cloudflare Web Analytics — manual install (DNS-only domain, not proxied).
+            type="module" scripts are already deferred, so this is not a blocking script. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script
           type="module"
           src="https://static.cloudflareinsights.com/beacon.min.js"
@@ -142,6 +144,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="p:domain_verify" content="3d0f7514aea3861be4c217a656e83e54" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Root App Router layout: the font loads on every page (rule targets pages/_document). */}
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
           rel="stylesheet"

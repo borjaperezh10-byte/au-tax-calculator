@@ -15,6 +15,9 @@ export default function ThemeToggle() {
     const initialDark = stored
       ? stored === 'dark'
       : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    // Reading localStorage/matchMedia is only possible after mount (SSR renders
+    // the default), so syncing state here is intentional.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsDark(initialDark);
     setMounted(true);
   }, []);
