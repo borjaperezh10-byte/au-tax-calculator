@@ -232,7 +232,10 @@ export default function Page() {
         <ul className="list-disc pl-5 space-y-2">
           <li>Decide whether you are leaving permanently and whether any Australian income will continue.</li>
           <li>Check whether you have a HELP, AASL or VET Student Loan debt.</li>
-          <li>Ask each employer to finalise your income statement, and keep your payslips and bank records.</li>
+          <li>
+            Ask each employer to finalise your income statement, and keep your payslips and bank records. Your final pay
+            includes any unused annual leave: see <In href="/guides/tax-on-unused-annual-leave">how it is taxed</In>.
+          </li>
           <li>Write down your tax file number and keep your last notice of assessment.</li>
           <li>Set up myGov sign-in options that work overseas.</li>
           <li>Keep an Australian bank account open until any refund and your super have been paid.</li>
