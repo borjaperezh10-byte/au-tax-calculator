@@ -11,6 +11,15 @@ export const metadata: Metadata = {
 
 const ENTRIES = [
   {
+    date: '18 December 2026',
+    version: '2.15',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'New guide: the low income super tax offset (LISTO). Who is eligible in 2026-27 (adjusted taxable income of $37,000 or less, no temporary visa during the year), how much is paid into super at each salary, the cliff at the threshold, and the change from 1 July 2027, now law, that raises the limit to $45,000 and the maximum to $810. The Working Australians tax offset guide now links to it.',
+    ],
+  },
+  {
     date: '10 December 2026',
     version: '2.12',
     label: 'Update',
