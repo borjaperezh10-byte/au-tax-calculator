@@ -42,7 +42,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What is the Medicare Levy and who pays it?',
-    a: 'The Medicare Levy is 2% of your taxable income, which helps fund Australia\'s public healthcare system (Medicare). You are exempt if your income is below $28,011. A shade-in applies between $28,011 and $35,014 where you pay a lower effective rate. If you earn over $105,000 and do not have private hospital cover, an additional Medicare Levy Surcharge of 1% to 1.5% applies. The $28,011 and $35,014 thresholds are our 2026–27 estimates; the confirmed figures are published later in the income year.',
+    a: 'The Medicare Levy is 2% of your taxable income, which helps fund Australia\'s public healthcare system (Medicare). You are exempt if your income is below $28,011. A shade-in applies between $28,011 and $35,013 where you pay a lower effective rate. If you earn over $105,000 and do not have private hospital cover, an additional Medicare Levy Surcharge of 1% to 1.5% applies. The $28,011 and $35,013 thresholds are the ATO’s latest published figures (for 2025-26), which we use as 2026–27 estimates until the ATO confirms the new ones.',
   },
   {
     q: 'How does HECS/HELP repayment work in 2026-27?',
@@ -178,7 +178,7 @@ export default function HomePage() {
             items={[
               { label: 'Standard rate', value: '2%' },
               { label: 'No levy below', value: '$28,011 (est.)' },
-              { label: 'Shade-in up to', value: '$35,014 (est.)' },
+              { label: 'Shade-in up to', value: '$35,013 (est.)' },
               { label: 'MLS (no private, >$105K)', value: '1–1.5%' },
             ]}
           />

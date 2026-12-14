@@ -38,7 +38,7 @@ const TERMS = [
   {
     term: 'Medicare Levy',
     definition:
-      'A 2% levy paid by most Australian residents to fund the Medicare healthcare system. The Medicare Levy applies once income exceeds $28,011 (2026-27), with a shade-in between $28,012 and $35,014 where a reduced rate applies. Non-residents and most working holiday makers do not pay the Medicare Levy.',
+      'A 2% levy paid by most Australian residents to fund the Medicare healthcare system. The Medicare Levy applies once income exceeds $28,011 (the ATO’s latest published threshold, used as the 2026-27 estimate), with a shade-in between $28,012 and $35,013 where a reduced rate applies. Non-residents and most working holiday makers do not pay the Medicare Levy.',
   },
   {
     term: 'Medicare Levy Surcharge (MLS)',

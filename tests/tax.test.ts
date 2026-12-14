@@ -19,3 +19,11 @@ test('MLS ignores salary sacrifice reduction', () => {
   const b = calculate(110_000, true, false, false, 0, 10_000).medicareLevySurcharge;
   assert.ok(a > 0 && b > 0);
 });
+
+test('Medicare levy shade-in ends at the ATO threshold of $35,013', async () => {
+  const { calcMedicareLevy } = await import('../lib/tax.ts');
+  assert.equal(calcMedicareLevy(28_011, 'resident'), 0);
+  assert.equal(Math.round(calcMedicareLevy(35_013, 'resident') * 100), 70_020);
+  assert.equal(Math.round(calcMedicareLevy(35_014, 'resident') * 100), 70_028);
+  assert.equal(calcMedicareLevy(80_000, 'working-holiday'), 0);
+});
