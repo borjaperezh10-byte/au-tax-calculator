@@ -31,3 +31,11 @@ test('genuine redundancy and ETP tax match ATO Schedule 11 (2026-27)', async () 
   assert.equal(calcEtpTax(120_000, { reachedPreservationAge: false, excluded: false, otherTaxableIncome: 100_000 }), 44_400);
   assert.equal(Math.round(calcEtpTax(10_000, { reachedPreservationAge: true, excluded: true })), 1_700);
 });
+
+test('Medicare levy shade-in ends at the ATO threshold of $35,013', async () => {
+  const { calcMedicareLevy } = await import('../lib/tax.ts');
+  assert.equal(calcMedicareLevy(28_011, 'resident'), 0);
+  assert.equal(Math.round(calcMedicareLevy(35_013, 'resident') * 100), 70_020);
+  assert.equal(Math.round(calcMedicareLevy(35_014, 'resident') * 100), 70_028);
+  assert.equal(calcMedicareLevy(80_000, 'working-holiday'), 0);
+});
