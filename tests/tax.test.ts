@@ -31,3 +31,11 @@ test('LISTO: 15% of concessional contributions, capped, with a cliff at the thre
   assert.equal(calcLISTO(45_000, 5_400, '2027-28'), 810);
   assert.equal(calcLISTO(45_001, 5_400, '2027-28'), 0);
 });
+
+test('Medicare levy shade-in ends at the ATO threshold of $35,013', async () => {
+  const { calcMedicareLevy } = await import('../lib/tax.ts');
+  assert.equal(calcMedicareLevy(28_011, 'resident'), 0);
+  assert.equal(Math.round(calcMedicareLevy(35_013, 'resident') * 100), 70_020);
+  assert.equal(Math.round(calcMedicareLevy(35_014, 'resident') * 100), 70_028);
+  assert.equal(calcMedicareLevy(80_000, 'working-holiday'), 0);
+});

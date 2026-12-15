@@ -185,10 +185,10 @@ export default function MethodologyPage() {
                 <p>Applies to Australian residents only. Working holiday makers and non-residents do not pay the Medicare Levy. Calculated on taxable income (after deductions and salary sacrifice).</p>
                 <div className="font-mono text-xs bg-slate-50 dark:bg-slate-900 rounded-lg p-3 space-y-1">
                   <div>≤ $28,011: <span className="text-emerald-600 dark:text-emerald-400">Nil</span></div>
-                  <div>$28,012 – $35,014: (taxable income − $28,011) × <span className="text-blue-600 dark:text-blue-400">10%</span> (shade-in)</div>
-                  <div>&gt; $35,014: taxable income × <span className="text-blue-600 dark:text-blue-400">2%</span></div>
+                  <div>$28,012 – $35,013: (taxable income − $28,011) × <span className="text-blue-600 dark:text-blue-400">10%</span> (shade-in)</div>
+                  <div>&gt; $35,013: taxable income × <span className="text-blue-600 dark:text-blue-400">2%</span></div>
                 </div>
-                <p className="text-xs text-slate-400">Shade-in thresholds are 2026-27 estimates. The Medicare Levy Surcharge (1–1.5%) applies separately to residents without private hospital cover whose income for surcharge purposes (taxable income plus reportable super contributions and reportable fringe benefits) is above $105,000.</p>
+                <p className="text-xs text-slate-400">Shade-in thresholds are 2026-27 estimates: they are the ATO&rsquo;s 2025-26 figures, the latest published, and we will update them when the ATO publishes the 2026-27 thresholds. The Medicare Levy Surcharge (1–1.5%) applies separately to residents without private hospital cover whose income for surcharge purposes (taxable income plus reportable super contributions and reportable fringe benefits) is above $105,000.</p>
               </div>
             </div>
 

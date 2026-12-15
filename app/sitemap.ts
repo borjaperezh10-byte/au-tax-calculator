@@ -179,7 +179,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/guides/marginal-vs-effective-tax-rate`,
-      lastModified: LAST_MOD,
+      lastModified: new Date('2026-12-15T00:00:00Z'),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     },
