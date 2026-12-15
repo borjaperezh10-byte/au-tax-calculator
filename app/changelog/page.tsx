@@ -11,6 +11,15 @@ export const metadata: Metadata = {
 
 const ENTRIES = [
   {
+    date: '15 December 2026',
+    version: '2.13',
+    label: 'Fix',
+    labelColor: 'bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300',
+    changes: [
+      'Medicare levy: the top of the low-income shade-in range is now $35,013, as published by the ATO, instead of $35,014. The calculator, home page, methodology, glossary and marginal rate guide use the corrected figure. The change only affects a taxable income of exactly $35,014, by a few cents. We also now say where the thresholds come from: they are the ATO’s latest published figures (2025-26), used as the 2026-27 estimate until the ATO publishes the new ones.',
+    ],
+  },
+  {
     date: '10 December 2026',
     version: '2.12',
     label: 'Update',

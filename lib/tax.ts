@@ -90,13 +90,14 @@ export function calcLITO(income: number, residency: ResidencyType): number {
 }
 
 // ─── MEDICARE LEVY ─────────────────────────────────────────────────────────────
-// Source: ATO Medicare levy 2026-27
+// Source: ATO, Medicare levy reduction for low income earners (updated 30 June 2026, checked 14 Dec 2026).
 // Residents only. WHMs are generally NOT entitled to Medicare.
-// Shade-in threshold: $28,011 → $35,014 (2026-27 estimated)
+// Shade-in: $28,011 → $35,013 for a single person. These are the ATO's 2025-26 thresholds, the latest
+// published; we use them as the 2026-27 estimate until the ATO publishes 2026-27 figures.
 export function calcMedicareLevy(income: number, residency: ResidencyType): number {
   if (residency !== 'resident') return 0;
   if (income <= 28_011) return 0;
-  if (income <= 35_014) return (income - 28_011) * 0.10;
+  if (income <= 35_013) return (income - 28_011) * 0.10;
   return income * 0.02;
 }
 
