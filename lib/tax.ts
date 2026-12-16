@@ -126,6 +126,47 @@ export function calcLISTO(adjustedTaxableIncome: number, concessionalContributio
   return Math.min(max, Math.max(10, amount));
 }
 
+// ─── EMPLOYMENT TERMINATION PAYMENTS (ETP) AND GENUINE REDUNDANCY, 2026-27 ─────
+// Source: ATO Schedule 11 (payments from 1 July 2026, updated 17 June 2026) and
+// ATO Key super rates and thresholds: employment termination payments (updated 17 April 2026).
+// Checked 14 Dec 2026.
+export const GENUINE_REDUNDANCY_BASE_2026_27 = 13_598;
+export const GENUINE_REDUNDANCY_PER_YEAR_2026_27 = 6_801;
+export const ETP_CAP_2026_27 = 270_000;
+export const ETP_WHOLE_OF_INCOME_CAP = 180_000; // not indexed
+
+/** Tax-free limit of a genuine redundancy or early retirement scheme payment (2026-27). */
+export function genuineRedundancyTaxFreeLimit(completedYears: number): number {
+  return GENUINE_REDUNDANCY_BASE_2026_27 + GENUINE_REDUNDANCY_PER_YEAR_2026_27 * Math.max(0, Math.floor(completedYears));
+}
+
+/**
+ * Splits a genuine redundancy payment (severance, payment in lieu of notice, gratuity; not unused
+ * leave or wages owed) into its tax-free part and the excess, which is a (excluded) ETP.
+ */
+export function splitGenuineRedundancy(payment: number, completedYears: number): { taxFree: number; etp: number } {
+  const taxFree = Math.min(payment, genuineRedundancyTaxFreeLimit(completedYears));
+  return { taxFree, etp: payment - taxFree };
+}
+
+/**
+ * Tax on the taxable component of a life benefit ETP (Schedule 11 rates, which include Medicare levy):
+ * 32% under preservation age or 17% at or over it, up to the cap; 47% above it.
+ * Excluded ETPs (e.g. genuine redundancy excess) use the ETP cap. Non-excluded ETPs (e.g. golden
+ * handshake, non-genuine redundancy) use the smaller of the ETP cap and the whole-of-income cap
+ * reduced by other taxable income for the year.
+ */
+export function calcEtpTax(
+  taxable: number,
+  opts: { reachedPreservationAge: boolean; excluded: boolean; otherTaxableIncome?: number },
+): number {
+  const woi = Math.max(0, ETP_WHOLE_OF_INCOME_CAP - (opts.otherTaxableIncome ?? 0));
+  const cap = opts.excluded ? ETP_CAP_2026_27 : Math.min(ETP_CAP_2026_27, woi);
+  const rate = opts.reachedPreservationAge ? 0.17 : 0.32;
+  const below = Math.min(taxable, cap);
+  return below * rate + Math.max(0, taxable - cap) * 0.47;
+}
+
 // ─── MEDICARE LEVY SURCHARGE ──────────────────────────────────────────────────
 // Source: ATO MLS thresholds 2026-27
 // Applies to residents earning >$105,000 without private hospital cover

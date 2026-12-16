@@ -129,8 +129,9 @@ export default function Page() {
           A <B>genuine redundancy</B>, invalidity or early retirement scheme gets concessional treatment: the ATO sets
           withholding on annual leave and leave loading at a flat 32% and the amount goes in lump sum A. For it to count,
           the ATO says the termination must happen before your normal retirement age and before age pension age, with no
-          arrangement to employ you again (<Ext href={ATO_UAL}>ATO, unused annual leave</Ext>). Any redundancy payment itself is an{' '}
-          <Ext href={ATO_ETP}>employment termination payment</Ext>, which is taxed separately.
+          arrangement to employ you again (<Ext href={ATO_UAL}>ATO, unused annual leave</Ext>). Any redundancy payment itself is taxed
+          separately: see our guide on <In href="/guides/tax-on-redundancy-pay">tax on redundancy pay</In> for the 2026-27
+          tax-free limit and how the rest is taxed as an <Ext href={ATO_ETP}>employment termination payment</Ext>.
         </p>
       </GuideSection>
 

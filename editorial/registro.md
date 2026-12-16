@@ -2,7 +2,8 @@
 
 | Fecha | URL | Tipo | PR | Difusión |
 |---|---|---|---|---|
-| 2026-12-15 | /guides/marginal-vs-effective-tax-rate | Actualización (Medicare levy shade-in $35,013; también calculadora, home, /methodology y /glossary) | #14 | pendiente |
+| 2026-12-16 | /guides/tax-on-redundancy-pay | Guía nueva | #15 | pendiente |
+| 2026-12-15 | /guides/marginal-vs-effective-tax-rate | Actualización (Medicare levy shade-in $35,013; también calculadora, home, /methodology y /glossary) | #14 | X: programado 2026-12-16 02:29 Madrid (Buffer 6b210a6ed3d776611192b90e); Pinterest: hecho 2026-12-15 (https://www.pinterest.com/pin/1134344224965011610) |
 | 2026-12-10 | /guides/tax-on-unused-annual-leave | Guía nueva | #12 | X: hecho 2026-12-11 02:34 Madrid (https://x.com/2105577329778950144/status/2131200801917808824); Pinterest: hecho 2026-12-10 (https://www.pinterest.com/pin/1134344224964625592) |
 | 2026-12-08 | /guides/working-australians-tax-offset | Guía nueva | #11 | X: hecho 2026-12-09 02:41 Madrid (https://x.com/2105577329778950144/status/2130477784283726176); Pinterest: hecho 2026-12-08 (https://www.pinterest.com/pin/1134344224964476243) |
 | 2026-12-01 | /guides/tax-on-a-bonus | Guía nueva | (commit 9728cab, antes de este sistema) | hecha antes de este sistema |
