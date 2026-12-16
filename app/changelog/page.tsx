@@ -11,6 +11,15 @@ export const metadata: Metadata = {
 
 const ENTRIES = [
   {
+    date: '16 December 2026',
+    version: '2.14',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'New guide: tax on redundancy pay. The 2026-27 tax-free limit for a genuine redundancy ($13,598 plus $6,801 for each complete year of service) with a table by years of service, what counts as the redundancy payment, how the excess is taxed as an employment termination payment (32% or 17% up to the $270,000 cap), and three examples, including why the same payment costs far more tax when the redundancy is not genuine.',
+    ],
+  },
+  {
     date: '15 December 2026',
     version: '2.13',
     label: 'Fix',

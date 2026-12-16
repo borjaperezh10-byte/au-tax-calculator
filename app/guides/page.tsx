@@ -80,6 +80,11 @@ const GROUPS: Group[] = [
         blurb: 'Leave paid out when you resign is taxed at your marginal rate. When 32% applies, how Schedule 7 withholds it and examples for 2026-27.',
       },
       {
+        href: '/guides/tax-on-redundancy-pay',
+        title: 'Tax on Redundancy Pay',
+        blurb: 'The 2026-27 tax-free limit ($13,598 plus $6,801 a year of service), how the rest is taxed at 32% or 17%, and examples.',
+      },
+      {
         href: '/guides/minimum-wage-after-tax',
         title: 'Minimum Wage After Tax 2026-27',
         blurb: 'The $1,004.90 a week national minimum wage leaves about $869.80 after tax and Medicare, with part-time, casual and working holiday examples.',
