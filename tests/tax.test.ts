@@ -84,3 +84,99 @@ test('HELP component and WHM withholding match ATO Schedules 8 and 15 examples',
   assert.equal(payTableAmounts('fortnightly').length, 67);
   assert.equal(payTableAmounts('weekly').length, 71);
 });
+
+// ---- /admin dashboard helpers (lib/admin-metrics.ts) ----
+import {
+  aggregateClusters,
+  bandDistribution,
+  beforeAfter,
+  clusterOf,
+  compareKeyed,
+  isExternalReferrer,
+  pathOf,
+  positionBand,
+} from '../lib/admin-metrics.ts';
+
+test('admin: position bands', () => {
+  assert.equal(positionBand(1), '1-3');
+  assert.equal(positionBand(3.4), '1-3');
+  assert.equal(positionBand(3.5), '4-10');
+  assert.equal(positionBand(10.4), '4-10');
+  assert.equal(positionBand(11), '11-30');
+  assert.equal(positionBand(31), '31+');
+  const d = bandDistribution([
+    { key: 'a', clicks: 1, impressions: 10, position: 2 },
+    { key: 'b', clicks: 0, impressions: 5, position: 8 },
+    { key: 'c', clicks: 0, impressions: 7, position: 9 },
+    { key: 'd', clicks: 0, impressions: 3, position: 45 },
+  ]);
+  assert.deepEqual(d['4-10'], { queries: 2, impressions: 12, clicks: 0 });
+  assert.equal(d['31+'].queries, 1);
+  assert.equal(d['11-30'].queries, 0);
+});
+
+test('admin: URL clusters and paths', () => {
+  assert.equal(pathOf('https://www.auincometax.com/guides/tax-on-a-bonus/'), '/guides/tax-on-a-bonus');
+  assert.equal(pathOf('https://www.auincometax.com'), '/');
+  assert.equal(pathOf('/salary/90000?x=1'), '/salary/90000');
+  assert.equal(clusterOf('https://www.auincometax.com/salary/90000'), 'Salary pages');
+  assert.equal(clusterOf('/hourly/30'), 'Hourly pages');
+  assert.equal(clusterOf('/guides'), 'Guides');
+  assert.equal(clusterOf('https://www.auincometax.com/'), 'Calculators and tables');
+  assert.equal(clusterOf('/fortnightly-tax-table'), 'Calculators and tables');
+  assert.equal(clusterOf('/privacy-policy'), 'Other');
+  const c = aggregateClusters([
+    { key: 'https://www.auincometax.com/guides/a', clicks: 2, impressions: 10, position: 10 },
+    { key: 'https://www.auincometax.com/guides/b', clicks: 0, impressions: 30, position: 20 },
+  ]);
+  assert.equal(c.Guides.pages, 2);
+  assert.equal(c.Guides.impressions, 40);
+  assert.equal(c.Guides.position, 17.5);
+});
+
+test('admin: 7-day movers', () => {
+  const m = compareKeyed(
+    [
+      { key: 'up', clicks: 1, impressions: 20, position: 8 },
+      { key: 'new', clicks: 0, impressions: 6, position: 30 },
+      { key: 'tiny', clicks: 0, impressions: 1, position: 5 },
+    ],
+    [
+      { key: 'up', clicks: 0, impressions: 10, position: 12 },
+      { key: 'gone', clicks: 0, impressions: 4, position: 50 },
+    ],
+    3,
+  );
+  const by = Object.fromEntries(m.map((x) => [x.key, x]));
+  assert.equal(by.up.positionGain, 4);
+  assert.equal(by.up.impressionsDelta, 10);
+  assert.equal(by.new.prev, null);
+  assert.equal(by.gone.cur, null);
+  assert.equal(by.tiny, undefined);
+});
+
+test('admin: before/after a milestone', () => {
+  const rows = ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04'].map((date, i) => ({
+    date,
+    clicks: i,
+    impressions: 10,
+    position: 20 - i,
+  }));
+  const r = beforeAfter(rows, '2026-12-03', 2, '2026-12-04');
+  assert.equal(r.before.clicks, 1);
+  assert.equal(r.after.clicks, 5);
+  assert.equal(r.before.position, 19.5);
+  assert.equal(r.complete, true);
+  const partial = beforeAfter(rows, '2026-12-04', 14, '2026-12-04');
+  assert.equal(partial.complete, false);
+  assert.equal(partial.afterDays, 1);
+});
+
+test('admin: external referrers', () => {
+  assert.equal(isExternalReferrer('www.google.com'), false);
+  assert.equal(isExternalReferrer('google.com.au'), false);
+  assert.equal(isExternalReferrer('www.auincometax.com'), false);
+  assert.equal(isExternalReferrer(''), false);
+  assert.equal(isExternalReferrer('www.reddit.com'), true);
+  assert.equal(isExternalReferrer('bing.com'), true);
+});
