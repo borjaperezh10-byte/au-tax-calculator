@@ -19,6 +19,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: '/working-holiday-maker', label: 'Working Holiday Tax' },
       { href: '/88-days-calculator', label: '88 Days Tracker' },
       { href: '/hecs-help-repayment', label: 'HECS-HELP Repayment' },
+      { href: '/payday-super-calculator', label: 'Payday Super Calculator' },
     ],
   },
   {

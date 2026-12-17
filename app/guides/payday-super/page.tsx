@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import GuideArticle, { B, Ext, GuideSection, In, SimpleTable } from '@/components/GuideArticle';
+import GuideArticle, { B, Callout, Ext, GuideSection, In, SimpleTable } from '@/components/GuideArticle';
 
 const PATH = '/guides/payday-super';
 const TITLE = 'Payday Super 2026: What Changes for You';
@@ -31,7 +31,7 @@ headline={TITLE}
 description={DESC}
 badge="Guide · Super"
 subtitle="Since 1 July 2026 your employer has to pay your super with each payday instead of once a quarter. Here is what that means and what to check on your payslip."
-updated="November 2026"
+updated="December 2026"
 quick="From 1 July 2026 your employer must pay your super guarantee for each payday, and your super fund must receive it within 7 business days after you are paid. Before that it could wait until 28 days after the end of the quarter. The rate is still 12%, but it is now calculated on qualifying earnings, which include all commissions and salary sacrificed amounts that would otherwise have been qualifying earnings."
 keyFacts={[
 'Deadline: the contribution must reach your super fund within 7 business days after payday, with some exceptions such as new employees.',
@@ -84,6 +84,12 @@ is not tax or legal advice and does not consider your circumstances. Rules can c
 </p>
 }
 >
+<Callout>
+<B>New: Payday Super calculator.</B> Enter one pay to see its qualifying earnings, the 12% super guarantee and the
+exact date your fund must receive it.{' '}
+<In href="/payday-super-calculator">Open the Payday Super calculator</In>.
+</Callout>
+
 <GuideSection title="What Payday Super is">
 <p>
 Payday Super is a change to how employers pay the <B>super guarantee</B>, the minimum super your employer pays
@@ -113,34 +119,25 @@ Source: <Ext href={ATO_ABOUT}>ATO, about Payday Super</Ext> (last updated 10 Aug
 </p>
 </GuideSection>
 
-<GuideSection title="What counts as qualifying earnings">
+<GuideSection title="Payday Super qualifying earnings">
 <p>
-Qualifying earnings is the new name for the payments your employer includes when calculating your super.
+Qualifying earnings (QE) are the payments your employer includes when calculating your super under Payday Super.
 For most employers the ATO says the change does not alter the amount of super paid, because everything that was
 included up to 30 June 2026 is still included. Two things were added: <B>commissions</B> for work done entirely
 outside ordinary hours, and certain payments for people covered by the expanded definition of employee.
 </p>
-<SimpleTable
-head={['Payment', 'Included in qualifying earnings?']}
-rows={[
-['Ordinary hours of work, casual loading and shift penalties', 'Yes'],
-['Annual leave, sick and personal leave, long service leave not paid by a portable scheme', 'Yes'],
-['Performance, Christmas and sign-on bonuses for ordinary hours', 'Yes'],
-['All commissions', 'Yes'],
-['Payment in lieu of notice', 'Yes'],
-['Overtime, when ordinary hours are clearly identified', 'No'],
-['A bonus solely for work done entirely outside ordinary hours', 'No'],
-['Employer paid or government paid parental leave', 'No'],
-['Unused annual leave or long service leave paid on a normal termination', 'No'],
-['Genuine redundancy and other termination payments except payment in lieu of notice', 'No'],
-['Reimbursements for expenses already incurred', 'No'],
-['Fringe benefits', 'No'],
-['An expense allowance expected to be fully spent on the job, such as a tool allowance', 'No'],
-]}
-/>
+<ul className="list-disc pl-5 space-y-1">
+<li><B>Included:</B> ordinary hours, casual loading and shift penalties, paid leave, bonuses for ordinary hours, all commissions, payment in lieu of notice, and salary sacrificed to super.</li>
+<li><B>Not included:</B> overtime when ordinary hours are clearly set, parental leave pay, unused leave paid out when you leave, redundancy payments, reimbursements and fringe benefits.</li>
+<li><B>Yearly cap:</B> no super guarantee is due on QE above $270,830 from one employer in 2026-27.</li>
+</ul>
+<p>
+For the full line-by-line comparison with the old ordinary time earnings rules and three worked fortnightly
+payslips, read <In href="/guides/qualifying-earnings-payday-super">qualifying earnings (QE) explained</In>.
+</p>
 <p className="text-xs text-slate-400">
 Source: <Ext href={ATO_QE}>ATO, what payments are qualifying earnings</Ext> (last updated 2 September 2026),
-checked 5 November 2026. The ATO tables are lists of common examples and are not exhaustive.
+checked 17 December 2026. The ATO tables are lists of common examples and are not exhaustive.
 </p>
 </GuideSection>
 

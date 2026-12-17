@@ -540,3 +540,130 @@ export function payTableAmounts(period: PayPeriod): number[] {
   }
   return out;
 }
+
+// ─── PAYDAY SUPER (from 1 July 2026) ──────────────────────────────────────────
+// Sources (checked 17 December 2026):
+// - ATO, What payments are qualifying earnings (updated 2 September 2026)
+// - ATO, Maximum contributions base (updated 13 October 2026): $270,830 for 2026-27
+// - ATO, Payment deadlines for Payday Super (updated 29 September 2026)
+// - Fair Work Ombudsman, 2026 and 2027 public holidays
+
+/** Annual cap on qualifying earnings an employer must pay super guarantee on (2026-27). */
+export const MAX_CONTRIBUTION_BASE_2627 = 270_830;
+
+export interface QualifyingEarningsInput {
+  /** Pay for ordinary hours, before any salary sacrifice. */
+  ordinary: number;
+  /** Casual loading and shift or public holiday penalties. */
+  loadings: number;
+  /** Paid annual, sick/personal or long service leave taken (or cashed out while employed). */
+  leave: number;
+  /** Commissions and bonuses (not bonuses paid only for overtime). */
+  commissionsBonuses: number;
+  /** Amount the employee salary sacrifices to super from this pay. Counts as QE. */
+  salarySacrifice: number;
+  /** Overtime outside ordinary hours set by an award or agreement. Not QE. */
+  overtime: number;
+  /** Expense reimbursements. Not QE. */
+  reimbursements: number;
+  /** Unused leave paid out on termination. Not QE. */
+  unusedLeaveOnTermination: number;
+  /** Qualifying earnings already paid by this employer this financial year. */
+  qeYearToDate: number;
+}
+
+export interface QualifyingEarningsResult {
+  qualifyingEarnings: number;
+  excluded: number;
+  /** QE that super guarantee is charged on, after the maximum contribution base. */
+  qeForSg: number;
+  superGuarantee: number;
+  /** Super guarantee plus the employee's salary sacrifice: what the fund should receive. */
+  totalToFund: number;
+  capReached: boolean;
+}
+
+const cents = (n: number) => Math.round(n * 100) / 100;
+const pos = (n: number) => (Number.isFinite(n) && n > 0 ? n : 0);
+
+export function calcQualifyingEarnings(i: QualifyingEarningsInput): QualifyingEarningsResult {
+  const qe = pos(i.ordinary) + pos(i.loadings) + pos(i.leave) + pos(i.commissionsBonuses);
+  const excluded = pos(i.overtime) + pos(i.reimbursements) + pos(i.unusedLeaveOnTermination);
+  // Salary sacrificed amounts are already part of the pay entered above (it is
+  // entered before salary sacrifice), so they stay inside QE and are not added twice.
+  const room = Math.max(0, MAX_CONTRIBUTION_BASE_2627 - pos(i.qeYearToDate));
+  const qeForSg = Math.min(qe, room);
+  const superGuarantee = cents(qeForSg * SUPER_GUARANTEE_RATE);
+  return {
+    qualifyingEarnings: cents(qe),
+    excluded: cents(excluded),
+    qeForSg: cents(qeForSg),
+    superGuarantee,
+    totalToFund: cents(superGuarantee + pos(i.salarySacrifice)),
+    capReached: qeForSg < qe,
+  };
+}
+
+/**
+ * Public holidays that apply to the whole of at least one state or territory,
+ * 1 July 2026 to 31 August 2027 (Fair Work Ombudsman lists). Under Payday Super a
+ * business day is any day that is not a weekend or such a holiday, in ANY state.
+ * Holidays that only cover part of a state (show days, Royal Hobart Regatta,
+ * Tasmania's Recreation Day and Easter Tuesday) and those that regional areas may
+ * move (Melbourne Cup, WA King's Birthday) or that only cover the evening
+ * (Christmas Eve and New Year's Eve) are left out, so the deadline shown is never
+ * later than the legal one. Weekend holidays are left out because weekends never count.
+ */
+export const PAYDAY_SUPER_HOLIDAYS: readonly string[] = [
+  '2026-08-03', // NT Picnic Day (in the ATO's own example)
+  '2026-09-25', // VIC Friday before the AFL Grand Final
+  '2026-10-05', // Labour Day ACT, NSW, SA; King's Birthday QLD
+  '2026-12-25', // Christmas Day
+  '2026-12-28', // Boxing Day (additional day) / Proclamation Day holiday SA
+  '2027-01-01', // New Year's Day
+  '2027-01-26', // Australia Day
+  '2027-03-01', // Labour Day WA
+  '2027-03-08', // Canberra Day ACT, Adelaide Cup SA, Labour Day VIC, Eight Hours Day TAS
+  '2027-03-26', // Good Friday
+  '2027-03-29', // Easter Monday
+  '2027-04-26', // Anzac Day additional day (ACT, NSW, WA) / Anzac Day NT, QLD
+  '2027-05-03', // May Day NT, Labour Day QLD
+  '2027-05-31', // Reconciliation Day ACT
+  '2027-06-07', // Western Australia Day
+  '2027-06-14', // King's Birthday (most states)
+  '2027-08-02', // NT Picnic Day
+];
+
+/** First and last payday the deadline calculation covers. */
+export const PAYDAY_SUPER_RANGE = { from: '2026-07-01', to: '2027-06-30' } as const;
+
+function parseIsoDate(iso: string): Date {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d));
+}
+
+function toIsoDate(d: Date): string {
+  return d.toISOString().slice(0, 10);
+}
+
+export function isPaydaySuperBusinessDay(iso: string): boolean {
+  const day = parseIsoDate(iso).getUTCDay();
+  return day !== 0 && day !== 6 && !PAYDAY_SUPER_HOLIDAYS.includes(iso);
+}
+
+/** The date `n` business days after `iso` (the payday itself is not counted). */
+export function addPaydaySuperBusinessDays(iso: string, n: number): string {
+  const d = parseIsoDate(iso);
+  let left = n;
+  while (left > 0) {
+    d.setUTCDate(d.getUTCDate() + 1);
+    if (isPaydaySuperBusinessDay(toIsoDate(d))) left--;
+  }
+  return toIsoDate(d);
+}
+
+/** Date the fund must receive the contribution: 7 business days after payday, or
+ *  20 for the first contribution for a new (or rehired) employee or to a new fund. */
+export function paydaySuperDueDate(payday: string, firstContribution: boolean): string {
+  return addPaydaySuperBusinessDays(payday, firstContribution ? 20 : 7);
+}

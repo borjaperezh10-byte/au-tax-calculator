@@ -84,3 +84,24 @@ test('HELP component and WHM withholding match ATO Schedules 8 and 15 examples',
   assert.equal(payTableAmounts('fortnightly').length, 67);
   assert.equal(payTableAmounts('weekly').length, 71);
 });
+
+test('Payday Super: qualifying earnings, cap and ATO due-date example', async () => {
+  const { calcQualifyingEarnings, paydaySuperDueDate, MAX_CONTRIBUTION_BASE_2627 } = await import('../lib/tax.ts');
+  const base = { ordinary: 3_000, loadings: 0, leave: 0, commissionsBonuses: 0, salarySacrifice: 0, overtime: 0, reimbursements: 0, unusedLeaveOnTermination: 0, qeYearToDate: 0 };
+  assert.equal(calcQualifyingEarnings(base).superGuarantee, 360);
+  const r = calcQualifyingEarnings({ ...base, loadings: 250, overtime: 400, reimbursements: 80, salarySacrifice: 200 });
+  assert.equal(r.qualifyingEarnings, 3_250);
+  assert.equal(r.excluded, 480);
+  assert.equal(r.superGuarantee, 390);
+  assert.equal(r.totalToFund, 590);
+  // ATO maximum contributions base example: $100,000 bonus, only $64,580 below the cap
+  const capped = calcQualifyingEarnings({ ...base, ordinary: 0, commissionsBonuses: 100_000, qeYearToDate: MAX_CONTRIBUTION_BASE_2627 - 64_580 });
+  assert.equal(capped.qeForSg, 64_580);
+  assert.equal(capped.superGuarantee, 7_749.6);
+  assert.ok(capped.capReached);
+  // ATO payment deadlines, example 1 (Hannah): NT Picnic Day is not a business day
+  assert.equal(paydaySuperDueDate('2026-07-09', true), '2026-08-07');
+  assert.equal(paydaySuperDueDate('2026-07-30', false), '2026-08-11');
+  // Christmas: paid Thu 24 Dec 2026, 25 and 28 Dec and 1 Jan are not business days
+  assert.equal(paydaySuperDueDate('2026-12-24', false), '2027-01-07');
+});

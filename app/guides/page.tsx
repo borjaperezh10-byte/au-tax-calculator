@@ -70,6 +70,11 @@ const GROUPS: Group[] = [
         blurb: 'Since 1 July 2026 super is paid with each payday, within 7 business days. What counts as qualifying earnings and what to check.',
       },
       {
+        href: '/guides/qualifying-earnings-payday-super',
+        title: 'Qualifying Earnings (QE) Explained',
+        blurb: 'What the 12% super is paid on from 1 July 2026: overtime, bonuses, leave and salary sacrifice line by line, with three fortnightly payslips.',
+      },
+      {
         href: '/guides/tax-on-a-bonus',
         title: 'Tax on a Bonus',
         blurb: 'No special bonus rate: how the ATO withholds on a bonus, why 47% is only a cap, and how much of a $5,000 bonus you keep in 2026-27.',
