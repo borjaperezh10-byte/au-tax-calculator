@@ -1,4 +1,4 @@
-export default function AdminNav({ current }: { current: 'overview' | 'indexing' }) {
+export default function AdminNav({ current }: { current: 'overview' | 'seo-movers' | 'indexing' }) {
   const link = (href: string, label: string, key: string) => (
     <a
       href={href}
@@ -16,6 +16,7 @@ export default function AdminNav({ current }: { current: 'overview' | 'indexing'
       <div className="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center gap-x-6 gap-y-2">
         <span className="font-bold text-slate-900 dark:text-white">auincometax admin</span>
         {link('/admin', 'Traffic', 'overview')}
+        {link('/admin/seo-movers', 'SEO Movers', 'seo-movers')}
         {link('/admin/indexing', 'Indexing', 'indexing')}
         <a href="/api/admin/logout" className="ml-auto text-sm text-slate-500 dark:text-slate-400 hover:underline">
           Sign out
