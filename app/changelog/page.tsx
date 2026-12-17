@@ -12,11 +12,23 @@ export const metadata: Metadata = {
 const ENTRIES = [
   {
     date: '18 December 2026',
+    version: '2.16',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'New guide: the low income super tax offset (LISTO). Who is eligible in 2026-27 (adjusted taxable income of $37,000 or less, no temporary visa during the year), how much is paid into super at each salary, the cliff at the threshold, and the change from 1 July 2027, now law, that raises the limit to $45,000 and the maximum to $810. The Working Australians tax offset guide and the home page guide hub now link to it.',
+    ],
+  },
+  {
+    date: '17 December 2026',
     version: '2.15',
     label: 'Update',
     labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
     changes: [
-      'New guide: the low income super tax offset (LISTO). Who is eligible in 2026-27 (adjusted taxable income of $37,000 or less, no temporary visa during the year), how much is paid into super at each salary, the cliff at the threshold, and the change from 1 July 2027, now law, that raises the limit to $45,000 and the maximum to $810. The Working Australians tax offset guide now links to it.',
+      'Home page: a permanent hub of calculators and guides in four groups (tax changes, pay and leave, super and HECS-HELP, working holiday and leaving Australia), so new guides no longer lose their home page link when the featured guide changes.',
+      'Footer: a "Popular guides" column on every page.',
+      'Working holiday pages: clearer links to the TFN guide and to the 6-month limit with one employer from the working holiday calculator, the 88 days calculator, the working holiday maker tax guide and the Next Year Regional Work Guarantee guide.',
+      'Sitemap: each page now reports the date its content last changed, instead of one shared date.',
     ],
   },
   {

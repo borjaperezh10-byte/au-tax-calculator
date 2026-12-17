@@ -220,6 +220,18 @@ export default function WorkingHolidayMakerPage() {
           </div>
         </section>
 
+        {/* First job: TFN and the 6-month limit */}
+        <section className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-5">
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Starting your first job in Australia?</h2>
+          <p className="text-sm text-slate-600 dark:text-slate-300">
+            The 15% rate depends on giving your employer a tax file number. The ATO&rsquo;s working holiday
+            schedule says 45% is withheld if no TFN is provided, so{' '}
+            <a href="/guides/backpacker-tfn-working-holiday" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">apply for your TFN</a>{' '}
+            as soon as you arrive. Planning a long stint with one employer? Check{' '}
+            <a href="/guides/working-holiday-6-month-employer-limit" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">the 6-month limit with one employer</a>.
+          </p>
+        </section>
+
         {/* Leaving Australia kit */}
         <section className="bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 rounded-xl p-5">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Leaving Australia soon?</h2>

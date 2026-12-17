@@ -125,14 +125,19 @@ Usa siempre `GuideArticle` y sus piezas: `GuideSection`, `B`, `Ext`, `In`, `Call
 1. `app/guides/<slug>/page.tsx`: la guía.
 2. `app/guides/page.tsx`: entrada en el grupo adecuado (`The basics`, `Your pay`,
    `Tax time` o `Working holiday makers`), con `href`, `title` y `blurb`.
-3. `app/sitemap.ts`: entrada con `lastModified: new Date('<fecha de publicación>T00:00:00Z')`,
-   `changeFrequency: 'monthly'` y `priority: 0.8`.
+3. `app/sitemap.ts`: línea en `PAGES` con `{ path, updated: '<fecha de publicación>', freq: 'monthly',
+   priority: 0.8 }`. Si la pieza cambia el contenido de otras páginas (cifras, secciones o enlaces
+   nuevos en el cuerpo), pon también su `updated` a la fecha de publicación. No cambies fechas por
+   arreglos de lint, metadatos o la cabecera y el pie comunes.
 4. `app/changelog/page.tsx`: entrada nueva arriba (o línea añadida si ya existe una entrada
    con la misma fecha), con fecha en formato «8 December 2026» y versión incrementada
    (2.10 → 2.11).
 5. Enlace interno desde 1 o 2 guías relacionadas, con el mismo estilo de botón que usan.
-6. Opcional: `lib/featured-guide.ts`, si es la guía más fuerte de la semana; `lib/nav.ts`,
-   solo si merece estar en el menú.
+6. `lib/home-hub.ts`: añade la guía al grupo de la portada que le corresponda (tax changes, pay,
+   super/HECS o working holiday), para que no se quede sin enlace desde `/` cuando cambie la
+   guía destacada.
+7. Opcional: `lib/featured-guide.ts`, si es la guía más fuerte de la semana; `lib/nav.ts`
+   (`NAV_GROUPS` para el menú o `FOOTER_POPULAR_GUIDES` para el pie), solo si lo merece.
 
 **Fechas:** la fecha que va en `sitemap.ts`, en `changelog` y en `featured-guide.published`
 es la **fecha de publicación programada**, no la fecha en que se redacta.

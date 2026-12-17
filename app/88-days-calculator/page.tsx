@@ -276,6 +276,7 @@ Affairs on 4 November 2026 and the 462 page on 5 November 2026; we checked every
               ['/guides/third-working-holiday-visa-179-days', 'Third visa: 179 days', 'The six-month rule, 1 July 2019 and bridging visas.'],
               ['/guides/uk-working-holiday-specified-work-exemption', 'UK citizens and the 88 days', 'The exemption for UK passport holders from July 2024.'],
               ['/guides/working-holiday-6-month-employer-limit', 'The 6-month rule with one employer', 'When your 6 months end and which sectors are exempt.'],
+              ['/guides/backpacker-tfn-working-holiday', 'Get a TFN before farm work', 'Apply online for free; without a TFN 45% can be withheld.'],
             ].map(([href, title, blurb]) => (
               <a key={href} href={href} className="block border border-slate-200 dark:border-slate-700 rounded-xl p-4 hover:border-blue-400 transition-colors">
                 <p className="font-semibold text-slate-900 dark:text-white text-sm">{title}</p>
