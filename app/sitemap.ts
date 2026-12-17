@@ -23,7 +23,9 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   { path: '/leaving-australia-money-kit', updated: '2026-11-30', freq: 'monthly', priority: 0.8 },
 
   // Reference tables
-  { path: '/tax-brackets', updated: '2026-12-08', freq: 'monthly', priority: 0.9 },
+  { path: '/tax-brackets', updated: '2026-12-17', freq: 'monthly', priority: 0.9 },
+  { path: '/fortnightly-tax-table', updated: '2026-12-17', freq: 'yearly', priority: 0.9 },
+  { path: '/weekly-tax-table', updated: '2026-12-17', freq: 'yearly', priority: 0.9 },
   { path: '/salary-table', updated: '2026-11-30', freq: 'yearly', priority: 0.8 },
   { path: '/glossary', updated: '2026-12-15', freq: 'monthly', priority: 0.8 },
   { path: '/methodology', updated: '2026-12-15', freq: 'monthly', priority: 0.8 },
@@ -36,9 +38,9 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   { path: '/guides/marginal-vs-effective-tax-rate', updated: '2026-12-15', freq: 'monthly', priority: 0.8 },
   { path: '/guides/working-australians-tax-offset', updated: '2026-12-08', freq: 'monthly', priority: 0.8 },
   { path: '/guides/medicare-levy-and-surcharge', updated: '2026-11-30', freq: 'monthly', priority: 0.8 },
-  { path: '/guides/how-to-read-your-payslip', updated: '2026-11-05', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/how-to-read-your-payslip', updated: '2026-12-17', freq: 'monthly', priority: 0.8 },
   { path: '/guides/salary-sacrifice-explained', updated: '2026-11-05', freq: 'monthly', priority: 0.8 },
-  { path: '/guides/tax-on-a-second-job', updated: '2026-11-30', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/tax-on-a-second-job', updated: '2026-12-17', freq: 'monthly', priority: 0.8 },
   { path: '/guides/payday-super', updated: '2026-11-05', freq: 'monthly', priority: 0.8 },
   { path: '/guides/tax-on-a-bonus', updated: '2026-12-10', freq: 'monthly', priority: 0.8 },
   { path: '/guides/tax-on-unused-annual-leave', updated: '2026-12-16', freq: 'monthly', priority: 0.8 },

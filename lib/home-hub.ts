@@ -26,6 +26,8 @@ export const HOME_HUB: HubGroup[] = [
     title: 'Pay, wages and leave',
     links: [
       { href: '/salary-table', label: 'Salary and tax table' },
+      { href: '/fortnightly-tax-table', label: 'Fortnightly tax table' },
+      { href: '/weekly-tax-table', label: 'Weekly tax table' },
       { href: '/guides/minimum-wage-after-tax', label: 'Minimum wage after tax' },
       { href: '/guides/tax-on-a-bonus', label: 'Tax on a bonus' },
       { href: '/guides/tax-on-unused-annual-leave', label: 'Tax on unused annual leave' },

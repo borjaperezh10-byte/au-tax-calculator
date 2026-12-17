@@ -39,6 +39,8 @@ export const NAV_GROUPS: NavGroup[] = [
     links: [
       { href: '/tax-brackets', label: 'Tax Brackets 2026-27' },
       { href: '/salary-table', label: 'Salary & Tax Table' },
+      { href: '/fortnightly-tax-table', label: 'Fortnightly Tax Table' },
+      { href: '/weekly-tax-table', label: 'Weekly Tax Table' },
       { href: '/glossary', label: 'Tax Glossary' },
       { href: '/methodology', label: 'Methodology' },
       { href: '/leaving-australia-money-kit', label: 'Leaving Australia Money Kit' },
