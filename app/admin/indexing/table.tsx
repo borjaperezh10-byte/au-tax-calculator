@@ -6,12 +6,38 @@ type Result = { url: string; verdict: string; coverage: string; lastCrawl: strin
 
 const card = 'rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4';
 
-export default function IndexingTable({ urls, origin }: { urls: string[]; origin: string }) {
-  const [results, setResults] = useState<Record<string, Result>>({});
-  const [run, setRun] = useState(0);
+type Cached = { checkedAt: string; source: string; results: Result[] } | null;
+
+function ago(iso: string): string {
+  const mins = Math.round((Date.now() - Date.parse(iso)) / 60000);
+  if (mins < 60) return mins + ' min ago';
+  const h = Math.round(mins / 60);
+  return h < 48 ? h + ' h ago' : Math.round(h / 24) + ' days ago';
+}
+
+export default function IndexingTable({
+  urls,
+  origin,
+  cached = null,
+  canCache = false,
+}: {
+  urls: string[];
+  origin: string;
+  cached?: Cached;
+  canCache?: boolean;
+}) {
+  const [results, setResults] = useState<Record<string, Result>>(() =>
+    cached ? Object.fromEntries(cached.results.map((r) => [r.url, r])) : {},
+  );
+  const [savedAt, setSavedAt] = useState<string | null>(cached ? cached.checkedAt : null);
+  const [savedSource, setSavedSource] = useState<string>(cached ? cached.source : '');
+  // With a stored snapshot nothing runs until "Re-check" is pressed.
+  const [run, setRun] = useState(cached ? 0 : 1);
 
   useEffect(() => {
+    if (run === 0) return;
     let cancelled = false;
+    const live: Record<string, Result> = {};
     // Clear previous results when a new run starts; intentional reset.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setResults({});
@@ -28,16 +54,34 @@ export default function IndexingTable({ urls, origin }: { urls: string[]; origin
         } catch {
           r = { url, verdict: 'ERROR', coverage: '', lastCrawl: '', error: 'network' };
         }
+        live[url] = r;
         if (!cancelled) setResults((prev) => ({ ...prev, [url]: r }));
       }
     }
-    for (let k = 0; k < 3; k++) worker();
+    Promise.all(Array.from({ length: 3 }, worker)).then(async () => {
+      if (cancelled || !canCache || Object.keys(live).length !== urls.length) return;
+      try {
+        const res = await fetch('/api/admin/indexing-cache', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ results: urls.map((u) => live[u]) }),
+        });
+        if (res.ok && !cancelled) {
+          const j = (await res.json()) as { checkedAt?: string };
+          setSavedAt(j.checkedAt ?? new Date().toISOString());
+          setSavedSource('manual');
+        }
+      } catch {
+        /* the live result is still on screen; it just is not stored */
+      }
+    });
     return () => {
       cancelled = true;
     };
-  }, [urls, run]);
+  }, [urls, run, canCache]);
 
-  const done = Object.values(results);
+  const done = urls.map((u) => results[u]).filter((r): r is Result => !!r);
+  const running = run > 0 && done.length < urls.length;
   const indexed = done.filter((r) => r.verdict === 'PASS').length;
   const notIndexed = done.length - indexed;
   const rows = urls.map((u) => ({ u, r: results[u] ?? null }));
@@ -51,12 +95,16 @@ export default function IndexingTable({ urls, origin }: { urls: string[]; origin
     <>
       <div className="flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400">
         <span>
-          Checked {done.length} of {urls.length}
-          {done.length < urls.length ? ' (running…)' : ''}
+          {running
+            ? 'Checking live: ' + done.length + ' of ' + urls.length + '…'
+            : savedAt
+              ? 'Last full check ' + ago(savedAt) + ' (' + (savedSource === 'cron' ? 'daily automatic run' : 'manual re-check') + ')'
+              : 'Checked ' + done.length + ' of ' + urls.length}
         </span>
         <button
           type="button"
           onClick={() => setRun((n) => n + 1)}
+          disabled={running}
           className="rounded border border-slate-300 dark:border-slate-600 px-2 py-0.5 text-xs hover:bg-slate-100 dark:hover:bg-slate-700"
         >
           Re-check
