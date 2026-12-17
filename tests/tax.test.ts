@@ -39,3 +39,48 @@ test('Medicare levy shade-in ends at the ATO threshold of $35,013', async () => 
   assert.equal(Math.round(calcMedicareLevy(35_014, 'resident') * 100), 70_028);
   assert.equal(calcMedicareLevy(80_000, 'working-holiday'), 0);
 });
+
+// ATO Schedule 1 (LI 2026/18) sample data: [earnings, scale 1, 2, 3, 5, 6]
+const WEEKLY_SAMPLES = [
+  [116, 17, 0, 35, 0, 0], [187, 28, 0, 56, 0, 0], [188, 28, 0, 56, 0, 0],
+  [361, 64, 0, 108, 0, 0], [362, 65, 0, 109, 0, 0], [370, 66, 1, 111, 1, 1],
+  [514, 92, 23, 154, 23, 23], [538, 100, 27, 161, 27, 27], [672, 143, 60, 202, 47, 47],
+  [721, 159, 68, 216, 54, 54], [907, 219, 108, 272, 90, 90], [931, 227, 116, 279, 97, 98],
+  [932, 227, 116, 280, 97, 98], [1134, 292, 181, 340, 158, 170], [1282, 339, 229, 385, 203, 216],
+  [1845, 519, 409, 553, 372, 391], [2246, 647, 537, 674, 492, 515], [2491, 743, 616, 747, 566, 591],
+  [2596, 784, 649, 779, 597, 623], [2899, 902, 768, 891, 710, 739], [3302, 1059, 925, 1040, 859, 892],
+  [3303, 1060, 925, 1041, 859, 892], [3652, 1224, 1061, 1170, 988, 1025], [3653, 1224, 1062, 1170, 989, 1025],
+] as const;
+const FORTNIGHTLY_SAMPLES = [
+  [232, 34, 0, 70, 0, 0], [724, 130, 0, 218, 0, 0], [740, 132, 2, 222, 2, 2],
+  [1076, 200, 54, 322, 54, 54], [1344, 286, 120, 404, 94, 94], [1862, 454, 232, 558, 194, 196],
+  [2268, 584, 362, 680, 316, 340], [3690, 1038, 818, 1106, 744, 782], [4492, 1294, 1074, 1348, 984, 1030],
+  [5306, 1612, 1344, 1600, 1238, 1290], [6606, 2120, 1850, 2082, 1718, 1784], [7306, 2448, 2124, 2340, 1978, 2050],
+] as const;
+
+test('PAYG withholding matches ATO Schedule 1 sample data (2026-27)', async () => {
+  const { calcScaleWithholding } = await import('../lib/tax.ts');
+  const scales = [1, 2, 3, 5, 6] as const;
+  for (const [period, rows] of [['weekly', WEEKLY_SAMPLES], ['fortnightly', FORTNIGHTLY_SAMPLES]] as const) {
+    for (const [gross, ...expected] of rows) {
+      scales.forEach((scale, i) => {
+        assert.equal(calcScaleWithholding(gross, period, scale), expected[i], `${period} ${gross} scale ${scale}`);
+      });
+    }
+  }
+});
+
+test('HELP component and WHM withholding match ATO Schedules 8 and 15 examples', async () => {
+  const { calcStslWithholding, calcWhmWithholding, calcWithholdingRow, payTableAmounts } = await import('../lib/tax.ts');
+  assert.equal(calcStslWithholding(2_608.36, 'weekly', true), 193);
+  assert.equal(calcStslWithholding(4_409.75, 'fortnightly', true), 260);
+  assert.equal(calcStslWithholding(1_336, 'weekly', true), 0);
+  assert.equal(calcWhmWithholding(680.7), 102);
+  assert.equal(calcWhmWithholding(2_825.75), 424);
+  const row = calcWithholdingRow(3_000, 'fortnightly', { residency: 'resident', taxFreeThreshold: true, medicare: true, help: false });
+  assert.equal(row.taxWithheld, 598); // x = 1,500.99: 0.32x − 181.7319 = 298.58 → 299 × 2
+  assert.equal(row.net, 2_402);
+  assert.equal(row.super, 360);
+  assert.equal(payTableAmounts('fortnightly').length, 67);
+  assert.equal(payTableAmounts('weekly').length, 71);
+});
