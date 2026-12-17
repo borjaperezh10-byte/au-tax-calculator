@@ -268,7 +268,10 @@ Una pieza solo se programa si cumple todo esto:
    3. Repasa la checklist del apartado 6 y vuelve a comprobar en la fuente oficial las
       cifras clave. Si una cifra ha cambiado, corrígela antes de publicar.
    4. Ejecuta `npm ci`, `npm run lint`, `npm test` y `npm run build`.
-   5. Añade su línea a `editorial/registro.md` en la propia rama, con difusión «pendiente».
+   5. Añade su línea a `editorial/registro.md` en la propia rama, con difusión «pendiente», y
+      una entrada en `SEO_MILESTONES` de `lib/seo-milestones.ts` con la fecha de hoy, una
+      etiqueta corta en inglés, el tipo (`guide`, `tool`, `update` o `tech`) y su `url` (la
+      ruta). Es lo que dibuja la marca del cambio en las gráficas de /admin.
    6. Haz push y espera a que el estado «Vercel» del commit esté en `success`.
    7. Fusiona con squash por la API REST de GitHub.
    8. Comprueba que la URL responde con 200 en `https://www.auincometax.com/<ruta>` y que

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
 const STORAGE_KEY = 'ads-consent'; // 'granted' | 'denied'
 const ADSENSE_SRC =
@@ -26,10 +27,17 @@ function loadAdSense() {
   document.head.appendChild(s);
 }
 
+// The private /admin dashboard shows no ads, so it needs no consent banner
+// (the banner also covered the bottom of the charts).
+const isAdminPath = (path: string | null) => !!path && (path === '/admin' || path.startsWith('/admin/'));
+
 export default function ConsentBanner() {
+  const pathname = usePathname();
+  const isAdmin = isAdminPath(pathname);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    if (isAdmin) return;
     const choice = readChoice();
     if (choice === 'granted') loadAdSense();
     // Deferred so the banner is decided after hydration (no server/client mismatch).
@@ -41,7 +49,7 @@ export default function ConsentBanner() {
       if (timer !== undefined) window.clearTimeout(timer);
       window.removeEventListener(OPEN_EVENT, reopen);
     };
-  }, []);
+  }, [isAdmin]);
 
   function choose(value: 'granted' | 'denied') {
     try {
@@ -59,7 +67,7 @@ export default function ConsentBanner() {
     setVisible(false);
   }
 
-  if (!visible) return null;
+  if (!visible || isAdmin) return null;
 
   return (
     <div

@@ -1,49 +1,57 @@
-const SITE_TAG = process.env.CF_SITE_TAG || 'de781a02aeee405b9380b074e9d3ffbd';
+import { cfConfigured, cfDaily, type CfDay } from '@/lib/cloudflare';
+import { MILESTONE_COLORS, MILESTONE_NAMES, type Milestone, type MilestoneType } from '@/lib/seo-milestones';
 
-type Day = { date: string; views: number; visits: number };
-
-const DAY_MS = 86400000;
 const BOX = 'rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4';
 const H2 = 'font-semibold text-slate-900 dark:text-white mb-3';
 const MUTED = 'text-sm text-slate-500 dark:text-slate-400';
 
-async function load(days: number): Promise<{ rows?: Day[]; error?: string }> {
-  const token = process.env.CF_API_TOKEN;
-  const account = process.env.CF_ACCOUNT_ID;
-  if (!token || !account) return { error: 'setup' };
-  const start = new Date(Date.now() - (days - 1) * DAY_MS);
-  const from = start.toISOString().slice(0, 10) + 'T00:00:00Z';
-  const to = new Date().toISOString();
-  const query =
-    'query($acc:String!,$tag:String!,$from:Time!,$to:Time!){viewer{accounts(filter:{accountTag:$acc}){' +
-    'rumPageloadEventsAdaptiveGroups(limit:200,filter:{AND:[{datetime_geq:$from,datetime_leq:$to},{siteTag:$tag}]},orderBy:[date_ASC]){' +
-    'count sum{visits} dimensions{date}}}}}';
+async function load(days: number): Promise<{ rows?: CfDay[]; error?: string }> {
+  if (!cfConfigured()) return { error: 'setup' };
   try {
-    const res = await fetch('https://api.cloudflare.com/client/v4/graphql', {
-      method: 'POST',
-      headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query, variables: { acc: account, tag: SITE_TAG, from, to } }),
-      cache: 'no-store',
-    });
-    const j = await res.json();
-    if (j.errors && j.errors.length) return { error: String(j.errors[0].message) };
-    const groups = (j.data && j.data.viewer && j.data.viewer.accounts && j.data.viewer.accounts[0] && j.data.viewer.accounts[0].rumPageloadEventsAdaptiveGroups) || [];
-    const map = new Map<string, Day>();
-    for (const g of groups) {
-      map.set(g.dimensions.date, { date: g.dimensions.date, views: g.count || 0, visits: (g.sum && g.sum.visits) || 0 });
-    }
-    const rows: Day[] = [];
-    for (let i = 0; i < days; i++) {
-      const d = new Date(start.getTime() + i * DAY_MS).toISOString().slice(0, 10);
-      rows.push(map.get(d) || { date: d, views: 0, visits: 0 });
-    }
-    return { rows };
+    return { rows: await cfDaily(days) };
   } catch (e) {
     return { error: e instanceof Error ? e.message : 'Request failed' };
   }
 }
 
-export function BarChart({ points, unit, ariaLabel }: { points: { label: string; value: number }[]; unit: string; ariaLabel: string }) {
+/** Groups milestones by date so several changes on one day share one marker. */
+export function markersByDate(markers: Milestone[]): { date: string; color: string; title: string }[] {
+  const byDate = new Map<string, Milestone[]>();
+  for (const m of markers) byDate.set(m.date, [...(byDate.get(m.date) ?? []), m]);
+  return [...byDate.entries()].map(([date, list]) => ({
+    date,
+    color: MILESTONE_COLORS[list[0].type],
+    title: date + ': ' + list.map((m) => m.label).join('; '),
+  }));
+}
+
+export function MilestoneLegend({ markers }: { markers: Milestone[] }) {
+  const types = [...new Set(markers.map((m) => m.type))] as MilestoneType[];
+  if (!types.length) return null;
+  return (
+    <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400 mt-2">
+      <span>Dashed lines mark site changes (hover for details):</span>
+      {types.map((t) => (
+        <span key={t} className="inline-flex items-center gap-1">
+          <span className="inline-block w-3 border-t-2 border-dashed" style={{ borderColor: MILESTONE_COLORS[t] }} />
+          {MILESTONE_NAMES[t]}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+export function BarChart({
+  points,
+  unit,
+  ariaLabel,
+  markers = [],
+}: {
+  points: { label: string; value: number }[];
+  unit: string;
+  ariaLabel: string;
+  markers?: Milestone[];
+}) {
   const max = Math.max(1, ...points.map((p) => p.value));
   const mid = max >= 3 ? Math.round(max / 2) : 0;
   const w = 560;
@@ -68,6 +76,19 @@ export function BarChart({ points, unit, ariaLabel }: { points: { label: string;
           <title>{p.label + ': ' + p.value + ' ' + unit}</title>
         </rect>
       ))}
+      {markersByDate(markers).map((m) => {
+        const i = points.findIndex((p) => p.label === m.date);
+        if (i < 0) return null;
+        const mx = left + i * bw + bw / 2;
+        return (
+          <g key={m.date}>
+            <line x1={mx} x2={mx} y1={top} y2={top + h} stroke={m.color} strokeWidth={1.5} strokeDasharray="3 3" />
+            <rect x={mx - 4} y={top} width={8} height={h} fill="transparent">
+              <title>{m.title}</title>
+            </rect>
+          </g>
+        );
+      })}
       <text x={left} y={top + h + 14} className="fill-slate-500 dark:fill-slate-400" fontSize="10">
         {points.length ? points[0].label : ''}
       </text>
@@ -78,7 +99,7 @@ export function BarChart({ points, unit, ariaLabel }: { points: { label: string;
   );
 }
 
-export default async function TrafficCharts() {
+export default async function TrafficCharts({ markers = [] }: { markers?: Milestone[] }) {
   const { rows, error } = await load(30);
   if (!rows) {
     return (
@@ -98,12 +119,13 @@ export default async function TrafficCharts() {
     <>
       <section className={BOX}>
         <h2 className={H2}>{'Page views per day (last 30 days: ' + totalViews.toLocaleString('en-AU') + ')'}</h2>
-        <BarChart points={rows.map((r) => ({ label: r.date, value: r.views }))} unit="views" ariaLabel="Daily page views from Cloudflare Web Analytics" />
+        <BarChart points={rows.map((r) => ({ label: r.date, value: r.views }))} unit="views" ariaLabel="Daily page views from Cloudflare Web Analytics" markers={markers} />
+        <MilestoneLegend markers={markers} />
       </section>
       <section className={BOX}>
         <h2 className={H2}>{'Visits per day, closest to unique users (last 30 days: ' + totalVisits.toLocaleString('en-AU') + ')'}</h2>
-        <BarChart points={rows.map((r) => ({ label: r.date, value: r.visits }))} unit="visits" ariaLabel="Daily visits from Cloudflare Web Analytics" />
-        <p className={MUTED + ' mt-2'}>Cloudflare counts visits, not unique people: the same person returning later counts again.</p>
+        <BarChart points={rows.map((r) => ({ label: r.date, value: r.visits }))} unit="visits" ariaLabel="Daily visits from Cloudflare Web Analytics" markers={markers} />
+        <p className={MUTED + ' mt-2'}>Cloudflare counts visits, not unique people: the same person returning later counts again. Your own visits to /admin are left out.</p>
       </section>
     </>
   );
