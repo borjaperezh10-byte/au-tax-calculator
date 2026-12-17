@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { installEventTracking, track } from '@/lib/track';
 
 const STORAGE_KEY = 'ads-consent'; // 'granted' | 'denied'
 const ADSENSE_SRC =
@@ -36,6 +37,10 @@ export default function ConsentBanner() {
   const isAdmin = isAdminPath(pathname);
   const [visible, setVisible] = useState(false);
 
+  // Anonymous, cookieless product events (see lib/track.ts). This component is on every page,
+  // so it installs the site-wide listeners once.
+  useEffect(() => installEventTracking(), []);
+
   useEffect(() => {
     if (isAdmin) return;
     const choice = readChoice();
@@ -52,6 +57,7 @@ export default function ConsentBanner() {
   }, [isAdmin]);
 
   function choose(value: 'granted' | 'denied') {
+    track(value === 'granted' ? 'cookie_consent_accept' : 'cookie_consent_reject');
     try {
       localStorage.setItem(STORAGE_KEY, value);
     } catch {
