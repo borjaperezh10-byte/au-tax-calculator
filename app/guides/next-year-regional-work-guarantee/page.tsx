@@ -260,6 +260,13 @@ export default function Page() {
           with no tax-free threshold. See <In href="/guides/working-holiday-maker-tax">working holiday maker tax</In> or
           estimate your pay with the <In href="/working-holiday-maker">working holiday tax calculator</In>.
         </p>
+        <p>
+          Starting a new job for your specified work? Give your employer your tax file number on day one: the ATO&rsquo;s
+          working holiday schedule says 45% is withheld when no TFN is provided. See{' '}
+          <In href="/guides/backpacker-tfn-working-holiday">how to get a TFN on a working holiday visa</In>. If you plan a
+          long stint with one employer, check <In href="/guides/working-holiday-6-month-employer-limit">the 6-month limit
+          with one employer</In>; plant and animal cultivation work is exempt anywhere in Australia.
+        </p>
       </GuideSection>
     </GuideArticle>
   );

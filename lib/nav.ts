@@ -48,3 +48,12 @@ export const NAV_GROUPS: NavGroup[] = [
 
 /** Plain links shown after the groups. */
 export const NAV_TOP_LINKS: NavLink[] = [{ href: '/about', label: 'About' }];
+
+/** Footer column of guides people use most to work out their pay. Shown on every page. */
+export const FOOTER_POPULAR_GUIDES: NavLink[] = [
+  { href: '/guides/minimum-wage-after-tax', label: 'Minimum wage after tax' },
+  { href: '/guides/tax-on-a-bonus', label: 'Tax on a bonus' },
+  { href: '/guides/tax-on-unused-annual-leave', label: 'Tax on unused annual leave' },
+  { href: '/guides/payday-super', label: 'Payday Super' },
+  { href: '/guides/working-australians-tax-offset', label: '$250 tax offset (2027-28)' },
+];

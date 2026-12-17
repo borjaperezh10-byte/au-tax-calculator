@@ -4,7 +4,7 @@ import CookieSettingsButton from '@/components/CookieSettingsButton';
 import Image from 'next/image';
 import MobileNav from '@/components/MobileNav';
 import SiteNav from '@/components/SiteNav';
-import { NAV_GROUPS, NAV_TOP_LINKS } from '@/lib/nav';
+import { FOOTER_POPULAR_GUIDES, NAV_GROUPS, NAV_TOP_LINKS } from '@/lib/nav';
 import './globals.css';
 import ThemeToggle from '@/components/ThemeToggle';
 import { LAST_REVIEWED } from '@/lib/site';
@@ -215,7 +215,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Site-wide footer */}
         <footer className="bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 mt-8">
           <div className="max-w-4xl mx-auto px-4 py-8">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 mb-6">
               <div>
                 <p className="text-xs font-semibold tracking-widest uppercase text-slate-400 mb-3">Calculators</p>
                 <ul className="space-y-2" role="list">
@@ -234,6 +234,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <li><a href="/methodology" className="text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400">Methodology</a></li>
                   <li><a href="/glossary" className="text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400">Tax Glossary</a></li>
                   <li><a href="/changelog" className="text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400">Changelog</a></li>
+                </ul>
+              </div>
+              <div>
+                <p className="text-xs font-semibold tracking-widest uppercase text-slate-400 mb-3">Popular guides</p>
+                <ul className="space-y-2" role="list">
+                  {FOOTER_POPULAR_GUIDES.map(g => (
+                    <li key={g.href}>
+                      <a href={g.href} className="text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400">
+                        {g.label}
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </div>
               <div>

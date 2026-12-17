@@ -3,6 +3,7 @@ import TaxCalculator from '@/components/TaxCalculator';
 import { calculate, fmtAUD, RESIDENT_BRACKETS_2627 } from '@/lib/tax';
 import { LAST_REVIEWED, socialMeta } from '@/lib/site';
 import { FEATURED_GUIDE } from '@/lib/featured-guide';
+import { HOME_HUB } from '@/lib/home-hub';
 
 export const metadata: Metadata = {
   title: 'Australia Income Tax Calculator 2026-27 | Take-Home Pay',
@@ -145,6 +146,33 @@ export default function HomePage() {
           <span className="whitespace-nowrap text-sm font-semibold text-blue-700 dark:text-blue-300">Read the guide →</span>
         </a>
         <TaxCalculator initialSalary={80000} />
+
+        {/* Permanent guide hub: every group keeps its links when a new guide is featured */}
+        <section className="mt-12" aria-labelledby="home-hub-title">
+          <h2 id="home-hub-title" className="text-2xl font-bold text-slate-900 dark:text-white">
+            Tax changes, pay and guides for 2026-27
+          </h2>
+          <p className="mt-2 mb-5 text-slate-600 dark:text-slate-300">
+            Calculators and plain-English guides, grouped by what you need to work out.{' '}
+            <a href="/guides" className="text-blue-600 dark:text-blue-400 underline hover:no-underline">See all guides</a>.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {HOME_HUB.map(group => (
+              <div key={group.title} className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-800">
+                <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{group.title}</h3>
+                <ul className="mt-3 space-y-2" role="list">
+                  {group.links.map(link => (
+                    <li key={link.href}>
+                      <a href={link.href} className="text-sm font-medium text-blue-700 hover:underline dark:text-blue-300">
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* Info cards — quick reference */}
         <section className="mt-12 rounded-xl border border-blue-200 bg-blue-50 p-6 dark:border-blue-800 dark:bg-blue-950">

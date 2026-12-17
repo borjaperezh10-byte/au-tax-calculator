@@ -2,6 +2,7 @@
 
 | Fecha | URL | Tipo | PR | Difusión |
 |---|---|---|---|---|
+| 2026-12-17 | / (hub), pie, /working-holiday-maker, /88-days-calculator, 2 guías WHM, sitemap | Actualización (enlazado interno y fechas reales del sitemap; Tarea 1.1 del plan maestro) | pendiente | no aplica |
 | 2026-12-16 | /guides/tax-on-redundancy-pay | Guía nueva | #15 | X: hecho 2026-12-17 02:46 Madrid (https://x.com/2105577329778950144/status/2133378145545843190); Pinterest: hecho 2026-12-16 (https://www.pinterest.com/pin/1134344224965085416) |
 | 2026-12-15 | /guides/marginal-vs-effective-tax-rate | Actualización (Medicare levy shade-in $35,013; también calculadora, home, /methodology y /glossary) | #14 | X: hecho 2026-12-16 02:29 Madrid (https://x.com/2105577329778950144/status/2133011481935356108); Pinterest: hecho 2026-12-15 (https://www.pinterest.com/pin/1134344224965011610) |
 | 2026-12-10 | /guides/tax-on-unused-annual-leave | Guía nueva | #12 | X: hecho 2026-12-11 02:34 Madrid (https://x.com/2105577329778950144/status/2131200801917808824); Pinterest: hecho 2026-12-10 (https://www.pinterest.com/pin/1134344224964625592) |
