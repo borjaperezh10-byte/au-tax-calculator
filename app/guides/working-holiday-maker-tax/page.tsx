@@ -239,15 +239,18 @@ Source: <a href="https://www.ato.gov.au/individuals-and-families/coming-to-austr
             <ul className="list-disc pl-5 space-y-2">
               <li>
                 <strong className="text-slate-900 dark:text-white">A tax file number.</strong> Apply
-                online once your visa is granted and give your employer a TFN declaration on day one. With
-                no TFN, employers must withhold 45% on all your pay, which you only get back at tax time.
+                online for free once you are in Australia (see{' '}
+                <a href="/guides/backpacker-tfn-working-holiday" className="text-blue-600 dark:text-blue-400 underline">how to get a TFN on a working holiday visa</a>)
+                and give your employer a TFN declaration on day one. With no TFN, employers must withhold
+                45% on all your pay, which you only get back at tax time.
               </li>
               <li>
                 <strong className="text-slate-900 dark:text-white">A registered employer.</strong>{' '}
                 Employers of working holiday makers must register with the ATO for that purpose; you
                 don&rsquo;t register yourself. If yours hasn&rsquo;t, they must withhold at foreign
                 resident rates instead of the working holiday rates, so ask them if your first payslips
-                look too heavy.
+                look too heavy. Staying with one employer for months? Check{' '}
+                <a href="/guides/working-holiday-6-month-employer-limit" className="text-blue-600 dark:text-blue-400 underline">the 6-month limit with one employer</a>.
               </li>
             </ul>
           </div>
