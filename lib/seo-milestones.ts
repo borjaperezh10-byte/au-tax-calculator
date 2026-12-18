@@ -49,6 +49,7 @@ export const SEO_MILESTONES: Milestone[] = [
   { date: '2026-12-16', label: 'Tax on redundancy pay guide', type: 'guide', url: '/guides/tax-on-redundancy-pay' },
   { date: '2026-12-17', label: 'Home page guide hub, Popular guides footer, real sitemap dates', type: 'tech', url: '/' },
   { date: '2026-12-17', label: 'Fortnightly and weekly tax tables', type: 'tool', url: '/fortnightly-tax-table' },
+  { date: '2026-12-18', label: 'Low income super tax offset (LISTO) guide', type: 'guide', url: '/guides/low-income-super-tax-offset' },
 ];
 
 /** Milestones whose date falls inside [start, end] (inclusive, YYYY-MM-DD), oldest first. */
