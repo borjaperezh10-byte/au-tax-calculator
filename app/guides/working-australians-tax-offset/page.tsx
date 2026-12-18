@@ -242,6 +242,11 @@ export default function Page() {
             <B>Low earners who already pay no tax.</B> The offset is non-refundable, so nobody gets a $250 payment.
           </li>
         </ul>
+        <p>
+          Low earners do gain from another change on the same day: the{' '}
+          <In href="/guides/low-income-super-tax-offset">low income super tax offset</In> rises to up to $810 a year, paid
+          into super, for adjusted taxable income up to $45,000.
+        </p>
       </GuideSection>
 
       <GuideSection title="Also now law from 1 July 2027: property and capital gains">

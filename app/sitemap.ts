@@ -19,7 +19,7 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   // Calculators and tools
   { path: '/working-holiday-maker', updated: '2026-12-17', freq: 'monthly', priority: 0.9 },
   { path: '/88-days-calculator', updated: '2026-12-17', freq: 'monthly', priority: 0.9 },
-  { path: '/payday-super-calculator', updated: '2026-12-17', freq: 'monthly', priority: 0.9 },
+  { path: '/payday-super-calculator', updated: '2026-12-18', freq: 'monthly', priority: 0.9 },
   { path: '/hecs-help-repayment', updated: '2026-11-05', freq: 'yearly', priority: 0.9 },
   { path: '/leaving-australia-money-kit', updated: '2026-11-30', freq: 'monthly', priority: 0.8 },
 
@@ -32,18 +32,19 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   { path: '/methodology', updated: '2026-12-15', freq: 'monthly', priority: 0.8 },
 
   // Guides hub
-  { path: '/guides', updated: '2026-12-17', freq: 'weekly', priority: 0.9 },
+  { path: '/guides', updated: '2026-12-18', freq: 'weekly', priority: 0.9 },
 
   // Guides: the basics and your pay
   { path: '/guides/how-australian-income-tax-works', updated: '2026-12-08', freq: 'monthly', priority: 0.8 },
   { path: '/guides/marginal-vs-effective-tax-rate', updated: '2026-12-15', freq: 'monthly', priority: 0.8 },
-  { path: '/guides/working-australians-tax-offset', updated: '2026-12-08', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/working-australians-tax-offset', updated: '2026-12-18', freq: 'monthly', priority: 0.8 },
   { path: '/guides/medicare-levy-and-surcharge', updated: '2026-11-30', freq: 'monthly', priority: 0.8 },
   { path: '/guides/how-to-read-your-payslip', updated: '2026-12-17', freq: 'monthly', priority: 0.8 },
   { path: '/guides/salary-sacrifice-explained', updated: '2026-11-05', freq: 'monthly', priority: 0.8 },
   { path: '/guides/tax-on-a-second-job', updated: '2026-12-17', freq: 'monthly', priority: 0.8 },
-  { path: '/guides/qualifying-earnings-payday-super', updated: '2026-12-17', freq: 'monthly', priority: 0.8 },
-  { path: '/guides/payday-super', updated: '2026-12-17', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/qualifying-earnings-payday-super', updated: '2026-12-18', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/payday-super', updated: '2026-12-18', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/low-income-super-tax-offset', updated: '2026-12-18', freq: 'monthly', priority: 0.8 },
   { path: '/guides/tax-on-a-bonus', updated: '2026-12-10', freq: 'monthly', priority: 0.8 },
   { path: '/guides/tax-on-unused-annual-leave', updated: '2026-12-16', freq: 'monthly', priority: 0.8 },
   { path: '/guides/tax-on-redundancy-pay', updated: '2026-12-16', freq: 'monthly', priority: 0.8 },

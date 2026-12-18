@@ -100,7 +100,7 @@ export function compareKeyed(cur: KeyedMetric[], prev: KeyedMetric[], minImpress
 export const CLUSTERS = ['Salary pages', 'Hourly pages', 'Guides', 'Calculators and tables', 'Other'] as const;
 export type Cluster = (typeof CLUSTERS)[number];
 
-const CALCULATOR_PATHS = new Set([
+export const CALCULATOR_PATHS = new Set([
   '/',
   '/hecs-help-repayment',
   '/88-days-calculator',

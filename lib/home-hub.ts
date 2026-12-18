@@ -44,6 +44,7 @@ export const HOME_HUB: HubGroup[] = [
       { href: '/guides/payday-super', label: 'Payday Super: what changes for you' },
       { href: '/guides/qualifying-earnings-payday-super', label: 'Qualifying earnings (QE) explained' },
       { href: '/guides/salary-sacrifice-explained', label: 'Salary sacrifice explained' },
+      { href: '/guides/low-income-super-tax-offset', label: 'Low income super tax offset (LISTO)' },
     ],
   },
   {

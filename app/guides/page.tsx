@@ -75,6 +75,11 @@ const GROUPS: Group[] = [
         blurb: 'What the 12% super is paid on from 1 July 2026: overtime, bonuses, leave and salary sacrifice line by line, with three fortnightly payslips.',
       },
       {
+        href: '/guides/low-income-super-tax-offset',
+        title: 'Low Income Super Tax Offset (LISTO)',
+        blurb: 'Up to $500 paid into your super if you earn $37,000 or less, rising to $810 at $45,000 from 1 July 2027. Amounts by salary and the cliff.',
+      },
+      {
         href: '/guides/tax-on-a-bonus',
         title: 'Tax on a Bonus',
         blurb: 'No special bonus rate: how the ATO withholds on a bonus, why 47% is only a cap, and how much of a $5,000 bonus you keep in 2026-27.',

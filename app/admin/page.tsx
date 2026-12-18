@@ -178,6 +178,7 @@ function MilestoneImpact({ site, pages, lastDataDate }: { site: DatedMetric[]; p
               const rows = m.url ? pages.filter((r) => r.page === m.url) : site;
               const r = beforeAfter(rows, m.date, IMPACT_DAYS, lastDataDate);
               const pos = (v: number) => (v ? v.toFixed(1) : '–');
+              const after = (v: string) => (r.afterDays === 0 ? 'pending' : v);
               const gain = r.before.position && r.after.position ? r.before.position - r.after.position : 0;
               return (
                 <tr key={m.date + i} className="border-t border-slate-100 dark:border-slate-700 align-top">
@@ -189,10 +190,10 @@ function MilestoneImpact({ site, pages, lastDataDate }: { site: DatedMetric[]; p
                       {(m.url ?? 'whole site') + (r.complete ? '' : ' · ' + r.afterDays + ' of ' + IMPACT_DAYS + ' days so far')}
                     </span>
                   </td>
-                  <td className="py-1.5 pr-3 text-right tabular-nums whitespace-nowrap">{fmt(r.before.impressions) + ' → ' + fmt(r.after.impressions)}</td>
-                  <td className="py-1.5 pr-3 text-right tabular-nums whitespace-nowrap">{fmt(r.before.clicks) + ' → ' + fmt(r.after.clicks)}</td>
+                  <td className="py-1.5 pr-3 text-right tabular-nums whitespace-nowrap">{fmt(r.before.impressions) + ' → ' + after(fmt(r.after.impressions))}</td>
+                  <td className="py-1.5 pr-3 text-right tabular-nums whitespace-nowrap">{fmt(r.before.clicks) + ' → ' + after(fmt(r.after.clicks))}</td>
                   <td className="py-1.5 text-right tabular-nums whitespace-nowrap">
-                    {pos(r.before.position) + ' → ' + pos(r.after.position)}
+                    {pos(r.before.position) + ' → ' + after(pos(r.after.position))}
                     {gain !== 0 && (
                       <span className={'ml-1 text-xs ' + (gain > 0 ? 'text-green-700 dark:text-green-400' : 'text-red-700 dark:text-red-400')}>
                         ({signed(gain, 1)})
@@ -279,8 +280,8 @@ export default async function AdminPage() {
       searchAnalytics({ ...prevRange }),
       searchAnalytics({ ...curRange, dimensions: ['date'], rowLimit: 60 }),
       searchAnalytics({ ...curRange, dimensions: ['page'], rowLimit: 1000 }),
-      searchAnalytics({ ...curRange, dimensions: ['query'], rowLimit: 15 }),
-        searchAnalytics({ ...curRange, dimensions: ['country'], rowLimit: 15 }),
+      searchAnalytics({ ...curRange, dimensions: ['query'], rowLimit: 1000 }),
+        searchAnalytics({ ...curRange, dimensions: ['country'], rowLimit: 250 }),
         searchAnalytics({ ...curRange, dimensions: ['device'], rowLimit: 5 }),
       searchAnalytics({ ...longRange, dimensions: ['date'], rowLimit: 200, dataState: 'all' }),
       searchAnalytics({ ...longRange, dimensions: ['date', 'page'], rowLimit: 25000, dataState: 'all' }),
@@ -288,13 +289,16 @@ export default async function AdminPage() {
     cur = c[0];
     prev = p[0];
     daily = d.sort((a, b) => (a.keys?.[0] ?? '').localeCompare(b.keys?.[0] ?? ''));
+    // Search Console orders rows by clicks and then alphabetically, which is useless
+    // while clicks are 0, so sort by clicks and then impressions.
+    const byTraffic = (rows: Row[]) => [...rows].sort((a, b) => b.clicks - a.clicks || b.impressions - a.impressions);
     allPages = pg;
-    pages = pg.slice(0, 10);
+    pages = byTraffic(pg).slice(0, 10);
     const dm = (r: Row): DatedMetric => ({ date: r.keys?.[0] ?? '', clicks: r.clicks, impressions: r.impressions, position: r.position });
     siteDaily = sd.map(dm);
     pageDaily = pd.map((r) => ({ ...dm(r), page: pathOf(r.keys?.[1] ?? '') }));
-    queries = q;
-    countries = co;
+    queries = byTraffic(q).slice(0, 15);
+    countries = byTraffic(co).slice(0, 15);
     devices = dv;
   } catch (e) {
     error = e instanceof Error ? e.message : 'Unknown error';

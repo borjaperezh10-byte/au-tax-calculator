@@ -11,14 +11,23 @@ export const metadata: Metadata = {
 
 const ENTRIES = [
   {
-    date: '17 December 2026',
-    version: '2.17',
+    date: '18 December 2026',
+    version: '2.18',
     label: 'Update',
     labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
     changes: [
       'New Payday Super calculator (/payday-super-calculator): qualifying earnings for one pay, the 12% super guarantee (with the 2026-27 maximum contributions base of $270,830) and the date the fund must receive it, counting business days with state-wide public holidays as the ATO requires.',
       'New guide: qualifying earnings (QE) explained, with a line-by-line comparison with ordinary time earnings, three worked fortnightly payslips and the new super guarantee charge.',
       'Payday Super guide: link to the calculator near the top and a shorter qualifying earnings section that points to the new guide.',
+    ],
+  },
+  {
+    date: '18 December 2026',
+    version: '2.17',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'New guide: the low income super tax offset (LISTO). Who is eligible in 2026-27 (adjusted taxable income of $37,000 or less, no temporary visa during the year), how much is paid into super at each salary, the cliff at the threshold, and the change from 1 July 2027, now law, that raises the limit to $45,000 and the maximum to $810. The Working Australians tax offset guide and the home page guide hub now link to it.',
     ],
   },
   {
