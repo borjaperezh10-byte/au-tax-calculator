@@ -12,7 +12,18 @@ export const metadata: Metadata = {
 const ENTRIES = [
   {
     date: '18 December 2026',
-    version: '2.16',
+    version: '2.18',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'New Payday Super calculator (/payday-super-calculator): qualifying earnings for one pay, the 12% super guarantee (with the 2026-27 maximum contributions base of $270,830) and the date the fund must receive it, counting business days with state-wide public holidays as the ATO requires.',
+      'New guide: qualifying earnings (QE) explained, with a line-by-line comparison with ordinary time earnings, three worked fortnightly payslips and the new super guarantee charge.',
+      'Payday Super guide: link to the calculator near the top and a shorter qualifying earnings section that points to the new guide.',
+    ],
+  },
+  {
+    date: '18 December 2026',
+    version: '2.17',
     label: 'Update',
     labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
     changes: [

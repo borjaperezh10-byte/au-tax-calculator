@@ -40,7 +40,9 @@ export const HOME_HUB: HubGroup[] = [
     links: [
       { href: '/hecs-help-repayment', label: 'HECS-HELP repayment calculator' },
       { href: '/guides/help-loan-repayments-explained', label: 'HELP loan repayments explained' },
+      { href: '/payday-super-calculator', label: 'Payday Super calculator' },
       { href: '/guides/payday-super', label: 'Payday Super: what changes for you' },
+      { href: '/guides/qualifying-earnings-payday-super', label: 'Qualifying earnings (QE) explained' },
       { href: '/guides/salary-sacrifice-explained', label: 'Salary sacrifice explained' },
       { href: '/guides/low-income-super-tax-offset', label: 'Low income super tax offset (LISTO)' },
     ],

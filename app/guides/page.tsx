@@ -70,6 +70,11 @@ const GROUPS: Group[] = [
         blurb: 'Since 1 July 2026 super is paid with each payday, within 7 business days. What counts as qualifying earnings and what to check.',
       },
       {
+        href: '/guides/qualifying-earnings-payday-super',
+        title: 'Qualifying Earnings (QE) Explained',
+        blurb: 'What the 12% super is paid on from 1 July 2026: overtime, bonuses, leave and salary sacrifice line by line, with three fortnightly payslips.',
+      },
+      {
         href: '/guides/low-income-super-tax-offset',
         title: 'Low Income Super Tax Offset (LISTO)',
         blurb: 'Up to $500 paid into your super if you earn $37,000 or less, rising to $810 at $45,000 from 1 July 2027. Amounts by salary and the cliff.',
