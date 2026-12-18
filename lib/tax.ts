@@ -353,3 +353,215 @@ export const WHM_BRACKETS_2627 = [
   { range: '$135,001 – $190,000', rate: '37%', note: '' },
   { range: '$190,001+',           rate: '45%', note: '' },
 ];
+
+// ─── PAYG WITHHOLDING (what your employer takes out of each pay) ─────────────
+// Source: ATO Schedule 1 – Statement of formulas for calculating amounts to be
+// withheld (NAT 1004), Schedule 8 – study and training support loans
+// components (NAT 3539) and Schedule 15 – working holiday makers, all in the
+// Taxation Administration (Withholding Schedules) Instrument 2026 (LI 2026/18),
+// in force from 1 July 2026. Checked 17 December 2026.
+// Withholding is an estimate of the year's tax spread across pays; the final
+// tax is worked out in the tax return.
+
+export type PayPeriod = 'weekly' | 'fortnightly';
+export type WithholdingResidency = 'resident' | 'foreign' | 'whm';
+/** Schedule 1 scales with formulas: 1 no tax-free threshold, 2 tax-free
+ *  threshold claimed, 3 foreign resident, 5 full Medicare exemption,
+ *  6 half Medicare exemption. */
+export type WithholdingScale = 1 | 2 | 3 | 5 | 6;
+
+/** [weekly earnings less than, a, b]; the last row applies to everything above. */
+type Coeff = readonly [number, number, number];
+
+export const SCHEDULE_1_COEFFICIENTS_2627: Record<WithholdingScale, readonly Coeff[]> = {
+  1: [
+    [188, 0.15, 0.15],
+    [371, 0.2084, 11.0185],
+    [515, 0.179, 0.1066],
+    [932, 0.3227, 74.1674],
+    [2_246, 0.32, 71.6508],
+    [3_303, 0.39, 228.8816],
+    [Infinity, 0.47, 493.1893],
+  ],
+  2: [
+    [362, 0, 0],
+    [538, 0.15, 54.3462],
+    [673, 0.25, 108.2135],
+    [721, 0.17, 54.3473],
+    [865, 0.179, 60.8377],
+    [1_282, 0.3227, 185.1935],
+    [2_596, 0.32, 181.7319],
+    [3_653, 0.39, 363.4627],
+    [Infinity, 0.47, 655.7704],
+  ],
+  3: [
+    [2_596, 0.3, 0.3],
+    [3_653, 0.37, 181.7308],
+    [Infinity, 0.45, 474.0385],
+  ],
+  5: [
+    [362, 0, 0],
+    [721, 0.15, 54.3462],
+    [865, 0.159, 60.8365],
+    [1_282, 0.3027, 185.1923],
+    [2_596, 0.3, 181.7308],
+    [3_653, 0.37, 363.4615],
+    [Infinity, 0.45, 655.7692],
+  ],
+  6: [
+    [362, 0, 0],
+    [721, 0.15, 54.3462],
+    [865, 0.159, 60.8365],
+    [908, 0.3027, 185.1923],
+    [1_135, 0.3527, 230.6135],
+    [1_282, 0.3127, 185.1923],
+    [2_596, 0.31, 181.7308],
+    [3_653, 0.38, 363.4615],
+    [Infinity, 0.46, 655.7692],
+  ],
+};
+
+/** Schedule 8 (2026-27): study and training support loans (HELP etc.) component. */
+export const SCHEDULE_8_COEFFICIENTS_2627: Record<'withThreshold' | 'noThreshold', readonly Coeff[]> = {
+  // Tax-free threshold claimed, or foreign resident
+  withThreshold: [
+    [1_337, 0, 0],
+    [2_494, 0.15, 200.5615],
+    [3_577, 0.17, 250.4527],
+    [Infinity, 0.1, 0],
+  ],
+  noThreshold: [
+    [987, 0, 0],
+    [2_144, 0.15, 148.0615],
+    [2_727, 0.17, 190.9527],
+    [Infinity, 0.1, 0],
+  ],
+};
+
+/** Schedule 15: registered employers withhold 15% from working holiday makers
+ *  until their payments for the year pass $45,000. */
+export const WHM_WITHHOLDING_RATE_FIRST_45K = 0.15;
+
+/** Extra amount a payee can ask for when the year has 53 weekly or 27
+ *  fortnightly pays (Schedule 1, 2026-27). [earnings from, extra]. */
+export const EXTRA_PAY_WITHHOLDING_2627: Record<PayPeriod, readonly (readonly [number, number])[]> = {
+  weekly: [[875, 3], [2_575, 7], [3_650, 12]],
+  fortnightly: [[1_700, 12], [5_200, 27], [7_250, 48]],
+};
+
+/** ATO rounding: nearest dollar, 50 cents rounds up, no rounding to cents first. */
+function roundAto(y: number): number {
+  return Math.floor(y + 0.5 + 1e-9);
+}
+
+/** Weekly earnings x used by the formulas: weekly equivalent, cents ignored, plus 99 cents. */
+export function weeklyEarningsX(gross: number, period: PayPeriod): number {
+  const weekly = period === 'fortnightly' ? gross / 2 : gross;
+  return Math.floor(weekly + 1e-9) + 0.99;
+}
+
+function applyCoefficients(x: number, table: readonly Coeff[]): number {
+  const row = table.find(([lessThan]) => x < lessThan) ?? table[table.length - 1];
+  const [, a, b] = row;
+  if (a === 0) return 0;
+  return Math.max(0, roundAto(a * x - b));
+}
+
+/** Rounded weekly amount → amount for the pay period (fortnightly = weekly × 2). */
+function toPeriod(weeklyRounded: number, period: PayPeriod): number {
+  return period === 'fortnightly' ? weeklyRounded * 2 : weeklyRounded;
+}
+
+/** PAYG withholding from a weekly or fortnightly pay using a Schedule 1 scale. */
+export function calcScaleWithholding(gross: number, period: PayPeriod, scale: WithholdingScale): number {
+  const x = weeklyEarningsX(gross, period);
+  return toPeriod(applyCoefficients(x, SCHEDULE_1_COEFFICIENTS_2627[scale]), period);
+}
+
+/** HELP / study and training support loans component (Schedule 8). */
+export function calcStslWithholding(gross: number, period: PayPeriod, taxFreeThresholdOrForeign: boolean): number {
+  const x = weeklyEarningsX(gross, period);
+  const table = SCHEDULE_8_COEFFICIENTS_2627[taxFreeThresholdOrForeign ? 'withThreshold' : 'noThreshold'];
+  return toPeriod(applyCoefficients(x, table), period);
+}
+
+/** Working holiday maker withholding with a registered employer, while the
+ *  year's payments are $45,000 or less (Schedule 15): 15% of the pay, cents ignored. */
+export function calcWhmWithholding(gross: number): number {
+  return roundAto(WHM_WITHHOLDING_RATE_FIRST_45K * Math.floor(gross + 1e-9));
+}
+
+export interface WithholdingOptions {
+  residency: WithholdingResidency;
+  /** Residents only. */
+  taxFreeThreshold: boolean;
+  /** Residents who claim the tax-free threshold only: false = full Medicare exemption (scale 5). */
+  medicare: boolean;
+  /** Not used for working holiday makers. */
+  help: boolean;
+}
+
+export interface WithholdingRow {
+  gross: number;
+  annual: number;
+  /** Total PAYG withheld for income tax, Medicare levy included. */
+  taxWithheld: number;
+  /** The Medicare levy part of taxWithheld (see withholdingScale for how it is split). */
+  medicare: number;
+  help: number;
+  net: number;
+  super: number;
+}
+
+export const SUPER_GUARANTEE_RATE = 0.12;
+
+/** Which Schedule 1 scale an employer uses for these options (null for WHMs). */
+export function withholdingScale(opts: WithholdingOptions): WithholdingScale | null {
+  if (opts.residency === 'whm') return null;
+  if (opts.residency === 'foreign') return 3;
+  if (!opts.taxFreeThreshold) return 1;
+  return opts.medicare ? 2 : 5;
+}
+
+export function calcWithholdingRow(gross: number, period: PayPeriod, opts: WithholdingOptions): WithholdingRow {
+  const scale = withholdingScale(opts);
+  let taxWithheld: number;
+  let medicare = 0;
+  if (scale === null) {
+    taxWithheld = calcWhmWithholding(gross);
+  } else {
+    taxWithheld = calcScaleWithholding(gross, period, scale);
+    if (scale === 2) {
+      // Medicare part = scale 2 minus scale 5 (same pay, full exemption)
+      medicare = taxWithheld - calcScaleWithholding(gross, period, 5);
+    } else if (scale === 1) {
+      // Scale 1 has no exemption counterpart: show 2% of the pay as an estimate
+      medicare = roundAto(0.02 * Math.floor(gross + 1e-9));
+    }
+  }
+  const help = opts.help && opts.residency !== 'whm'
+    ? calcStslWithholding(gross, period, opts.residency === 'foreign' || opts.taxFreeThreshold)
+    : 0;
+  return {
+    gross,
+    annual: gross * (period === 'weekly' ? 52 : 26),
+    taxWithheld,
+    medicare,
+    help,
+    net: gross - taxWithheld - help,
+    super: Math.round(gross * SUPER_GUARANTEE_RATE * 100) / 100,
+  };
+}
+
+/** Rows shown on /fortnightly-tax-table and /weekly-tax-table. */
+export function payTableAmounts(period: PayPeriod): number[] {
+  const out: number[] = [];
+  if (period === 'fortnightly') {
+    for (let g = 1_000; g <= 6_000; g += 100) out.push(g);
+    for (let g = 6_250; g <= 10_000; g += 250) out.push(g);
+  } else {
+    for (let g = 500; g <= 3_000; g += 50) out.push(g);
+    for (let g = 3_100; g <= 5_000; g += 100) out.push(g);
+  }
+  return out;
+}

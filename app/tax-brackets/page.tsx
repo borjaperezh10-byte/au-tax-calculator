@@ -256,6 +256,9 @@ export default function TaxBracketsPage() {
             which round each pay and spread the Medicare levy and offsets in their own way. Any difference is settled when you lodge your tax return.
             To check a single pay, use the ATO&apos;s{' '}
             <a href="https://www.ato.gov.au/calculators-and-tools/tax-withheld-calculator" className="text-blue-500 hover:underline" target="_blank" rel="noopener noreferrer">tax withheld calculator</a>.
+            For the exact amount taken out of each pay, see our{' '}
+            <a href="/fortnightly-tax-table" className="text-blue-500 hover:underline">fortnightly tax table</a> and{' '}
+            <a href="/weekly-tax-table" className="text-blue-500 hover:underline">weekly tax table</a>, built with the ATO withholding formulas.
             For more salaries, see the <a href="/salary-table" className="text-blue-500 hover:underline">salary table</a>, and to understand each line of a pay slip, read <a href="/guides/how-to-read-your-payslip" className="text-blue-500 hover:underline">how to read your payslip</a>.
           </p>
         </section>

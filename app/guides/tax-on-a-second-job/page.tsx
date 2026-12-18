@@ -144,7 +144,10 @@ Source: the ATO&rsquo;s{' '}
               <li>
                 On the declaration for every other job, say you do <strong className="text-slate-900 dark:text-white">not</strong>{' '}
                 claim it. Those employers then withhold at the higher &ldquo;no tax-free threshold&rdquo;
-                rate.
+                rate. Our{' '}
+                <a href="/fortnightly-tax-table" className="text-blue-600 dark:text-blue-400 hover:underline">fortnightly</a> and{' '}
+                <a href="/weekly-tax-table" className="text-blue-600 dark:text-blue-400 hover:underline">weekly tax tables</a>{' '}
+                show both amounts side by side.
               </li>
               <li>
                 If you change jobs, complete a new declaration for the new employer and choose again.
@@ -331,6 +334,7 @@ Source: the ATO&rsquo;s{' '}
           <div className="flex flex-wrap gap-2">
             <a href="/" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">Take-home pay calculator</a>
             <a href="/guides/how-to-read-your-payslip" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">How to read your payslip</a>
+            <a href="/weekly-tax-table" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">Weekly tax table</a>
             <a href="/guides/marginal-vs-effective-tax-rate" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">Marginal vs effective tax rate</a>
             <a href="/guides/tax-return-deadline-and-refunds" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">Tax return deadline &amp; refunds</a>
           </div>

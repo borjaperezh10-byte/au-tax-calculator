@@ -1,8 +1,11 @@
 import { redirect } from 'next/navigation';
 import { getAdminEmail } from '@/lib/admin-auth';
 import { gscConfigured, isoDaysAgo, searchAnalytics, type Row } from '@/lib/gsc';
+import { beforeAfter, pathOf, type DatedMetric } from '@/lib/admin-metrics';
+import { milestonesBetween, MILESTONE_COLORS, MILESTONE_NAMES, type Milestone } from '@/lib/seo-milestones';
 import AdminNav from './nav';
-import TrafficCharts, { BarChart } from './TrafficCharts';
+import CloudflareBreakdown from './CloudflareBreakdown';
+import TrafficCharts, { BarChart, MilestoneLegend, markersByDate } from './TrafficCharts';
 
 export const dynamic = 'force-dynamic';
 
@@ -37,17 +40,18 @@ function Card({ label, value, note }: { label: string; value: string; note: stri
   );
 }
 
-function Bars({ rows }: { rows: Row[] }) {
+function Bars({ rows, markers }: { rows: Row[]; markers: Milestone[] }) {
   return (
     <BarChart
       points={rows.map((r) => ({ label: (r.keys && r.keys[0]) || '', value: r.clicks }))}
       unit="clicks"
       ariaLabel="Daily clicks from Google Search"
+      markers={markers}
     />
   );
 }
 
-function PositionChart({ rows, start, end }: { rows: Row[]; start: string; end: string }) {
+function PositionChart({ rows, start, end, markers }: { rows: Row[]; start: string; end: string; markers: Milestone[] }) {
   const day = 86_400_000;
   const t0 = Date.parse(start + 'T00:00:00Z');
   const span = Math.max(1, Math.round((Date.parse(end + 'T00:00:00Z') - t0) / day));
@@ -113,6 +117,18 @@ function PositionChart({ rows, start, end }: { rows: Row[]; start: string; end: 
             <title>{p.date + ': position ' + p.pos.toFixed(1) + ', ' + Math.round(p.impr) + ' impressions'}</title>
           </circle>
         ))}
+        {markersByDate(markers).map((m) => {
+          const i = Math.round((Date.parse(m.date + 'T00:00:00Z') - t0) / day);
+          if (i < 0 || i > span) return null;
+          return (
+            <g key={m.date}>
+              <line x1={x(i)} x2={x(i)} y1={T} y2={H - B} stroke={m.color} strokeWidth={1.5} strokeDasharray="3 3" />
+              <rect x={x(i) - 4} y={T} width={8} height={H - B - T} fill="transparent">
+                <title>{m.title}</title>
+              </rect>
+            </g>
+          );
+        })}
         <path d={path} fill="none" className="stroke-blue-600 dark:stroke-blue-400" strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" />
         {lastAvg && <circle cx={x(lastAvg.idx)} cy={y(lastAvg.pos)} r={4} className="fill-blue-600 dark:fill-blue-400" />}
         <text x={L} y={H - 6} className="fill-slate-500 dark:fill-slate-400" fontSize="10">
@@ -128,6 +144,69 @@ function PositionChart({ rows, start, end }: { rows: Row[]; start: string; end: 
         {lastAvg ? ' Latest 7-day average ' + lastAvg.pos.toFixed(1) + ' (' + lastDate + '), best ' + best.toFixed(1) + '.' : ''}
       </p>
     </div>
+  );
+}
+
+const IMPACT_DAYS = 14;
+
+function signed(n: number, digits = 0): string {
+  return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(digits);
+}
+
+function MilestoneImpact({ site, pages, lastDataDate }: { site: DatedMetric[]; pages: (DatedMetric & { page: string })[]; lastDataDate: string }) {
+  const list = milestonesBetween(isoDaysAgo(120), isoDaysAgo(0)).reverse();
+  return (
+    <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4">
+      <h2 className="font-semibold text-slate-900 dark:text-white mb-1">Impact of site changes</h2>
+      <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">
+        Google Search {IMPACT_DAYS} days before each change against the {IMPACT_DAYS} days from the change on, for the changed page (or the whole site when
+        the change has no single page). Changes from the last {IMPACT_DAYS} days are still filling in. Milestones live in lib/seo-milestones.ts.
+      </p>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="text-left text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              <th className="pb-2 pr-3 font-medium">Date</th>
+              <th className="pb-2 pr-3 font-medium">Change</th>
+              <th className="pb-2 pr-3 font-medium text-right">Impr. before → after</th>
+              <th className="pb-2 pr-3 font-medium text-right">Clicks before → after</th>
+              <th className="pb-2 font-medium text-right">Pos. before → after</th>
+            </tr>
+          </thead>
+          <tbody className="text-slate-700 dark:text-slate-300">
+            {list.map((m, i) => {
+              const rows = m.url ? pages.filter((r) => r.page === m.url) : site;
+              const r = beforeAfter(rows, m.date, IMPACT_DAYS, lastDataDate);
+              const pos = (v: number) => (v ? v.toFixed(1) : '–');
+              const after = (v: string) => (r.afterDays === 0 ? 'pending' : v);
+              const gain = r.before.position && r.after.position ? r.before.position - r.after.position : 0;
+              return (
+                <tr key={m.date + i} className="border-t border-slate-100 dark:border-slate-700 align-top">
+                  <td className="py-1.5 pr-3 whitespace-nowrap tabular-nums">{m.date}</td>
+                  <td className="py-1.5 pr-3">
+                    <span className="inline-block w-2 h-2 rounded-full mr-1.5" style={{ background: MILESTONE_COLORS[m.type] }} title={MILESTONE_NAMES[m.type]} />
+                    {m.label}
+                    <span className="block text-xs text-slate-400">
+                      {(m.url ?? 'whole site') + (r.complete ? '' : ' · ' + r.afterDays + ' of ' + IMPACT_DAYS + ' days so far')}
+                    </span>
+                  </td>
+                  <td className="py-1.5 pr-3 text-right tabular-nums whitespace-nowrap">{fmt(r.before.impressions) + ' → ' + after(fmt(r.after.impressions))}</td>
+                  <td className="py-1.5 pr-3 text-right tabular-nums whitespace-nowrap">{fmt(r.before.clicks) + ' → ' + after(fmt(r.after.clicks))}</td>
+                  <td className="py-1.5 text-right tabular-nums whitespace-nowrap">
+                    {pos(r.before.position) + ' → ' + after(pos(r.after.position))}
+                    {gain !== 0 && (
+                      <span className={'ml-1 text-xs ' + (gain > 0 ? 'text-green-700 dark:text-green-400' : 'text-red-700 dark:text-red-400')}>
+                        ({signed(gain, 1)})
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }
 
@@ -189,24 +268,37 @@ export default async function AdminPage() {
   let queries: Row[] = [];
   let countries: Row[] = [];
   let devices: Row[] = [];
+  let allPages: Row[] = [];
+  let siteDaily: DatedMetric[] = [];
+  let pageDaily: (DatedMetric & { page: string })[] = [];
   try {
     const curRange = { startDate: isoDaysAgo(30), endDate: isoDaysAgo(3) };
     const prevRange = { startDate: isoDaysAgo(58), endDate: isoDaysAgo(31) };
-    const [c, p, d, pg, q, co, dv] = await Promise.all([
+    const longRange = { startDate: isoDaysAgo(150), endDate: isoDaysAgo(1) };
+    const [c, p, d, pg, q, co, dv, sd, pd] = await Promise.all([
       searchAnalytics({ ...curRange }),
       searchAnalytics({ ...prevRange }),
       searchAnalytics({ ...curRange, dimensions: ['date'], rowLimit: 60 }),
-      searchAnalytics({ ...curRange, dimensions: ['page'], rowLimit: 10 }),
-      searchAnalytics({ ...curRange, dimensions: ['query'], rowLimit: 15 }),
-        searchAnalytics({ ...curRange, dimensions: ['country'], rowLimit: 15 }),
+      searchAnalytics({ ...curRange, dimensions: ['page'], rowLimit: 1000 }),
+      searchAnalytics({ ...curRange, dimensions: ['query'], rowLimit: 1000 }),
+        searchAnalytics({ ...curRange, dimensions: ['country'], rowLimit: 250 }),
         searchAnalytics({ ...curRange, dimensions: ['device'], rowLimit: 5 }),
+      searchAnalytics({ ...longRange, dimensions: ['date'], rowLimit: 200, dataState: 'all' }),
+      searchAnalytics({ ...longRange, dimensions: ['date', 'page'], rowLimit: 25000, dataState: 'all' }),
     ]);
     cur = c[0];
     prev = p[0];
     daily = d.sort((a, b) => (a.keys?.[0] ?? '').localeCompare(b.keys?.[0] ?? ''));
-    pages = pg;
-    queries = q;
-    countries = co;
+    // Search Console orders rows by clicks and then alphabetically, which is useless
+    // while clicks are 0, so sort by clicks and then impressions.
+    const byTraffic = (rows: Row[]) => [...rows].sort((a, b) => b.clicks - a.clicks || b.impressions - a.impressions);
+    allPages = pg;
+    pages = byTraffic(pg).slice(0, 10);
+    const dm = (r: Row): DatedMetric => ({ date: r.keys?.[0] ?? '', clicks: r.clicks, impressions: r.impressions, position: r.position });
+    siteDaily = sd.map(dm);
+    pageDaily = pd.map((r) => ({ ...dm(r), page: pathOf(r.keys?.[1] ?? '') }));
+    queries = byTraffic(q).slice(0, 15);
+    countries = byTraffic(co).slice(0, 15);
     devices = dv;
   } catch (e) {
     error = e instanceof Error ? e.message : 'Unknown error';
@@ -215,6 +307,13 @@ export default async function AdminPage() {
   const z: Row = { clicks: 0, impressions: 0, ctr: 0, position: 0 };
   const c = cur ?? z;
   const p = prev ?? z;
+  const markers = milestonesBetween(isoDaysAgo(30), isoDaysAgo(0));
+  const gscClicksByPath: Record<string, number> = {};
+  for (const r of allPages) {
+    const k = pathOf(r.keys?.[0] ?? '');
+    gscClicksByPath[k] = (gscClicksByPath[k] ?? 0) + r.clicks;
+  }
+  const lastDataDate = siteDaily.reduce((a, r) => (r.date > a ? r.date : a), '');
 
   return (
     <main className="pb-16">
@@ -242,15 +341,20 @@ export default async function AdminPage() {
 
         <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4">
           <h2 className="font-semibold text-slate-900 dark:text-white mb-3">Daily clicks</h2>
-          {daily.length ? <Bars rows={daily} /> : <p className="text-sm text-slate-500 dark:text-slate-400">No clicks recorded in this period yet.</p>}
+          {daily.length ? <Bars rows={daily} markers={markers} /> : <p className="text-sm text-slate-500 dark:text-slate-400">No clicks recorded in this period yet.</p>}
+          <MilestoneLegend markers={markers} />
         </section>
 
         <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4">
           <h2 className="font-semibold text-slate-900 dark:text-white mb-3">Average position over time</h2>
-          <PositionChart rows={daily} start={isoDaysAgo(30)} end={isoDaysAgo(3)} />
+          <PositionChart rows={daily} start={isoDaysAgo(30)} end={isoDaysAgo(3)} markers={markers} />
         </section>
 
-        <TrafficCharts />
+        <TrafficCharts markers={markers} />
+
+        <CloudflareBreakdown gscClicksByPath={gscClicksByPath} />
+
+        {lastDataDate && <MilestoneImpact site={siteDaily} pages={pageDaily} lastDataDate={lastDataDate} />}
 
         <div className="grid lg:grid-cols-2 gap-4">
           <Table title="Top pages" rows={pages} keyLabel="Page" />

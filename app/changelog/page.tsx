@@ -21,6 +21,16 @@ const ENTRIES = [
   },
   {
     date: '17 December 2026',
+    version: '2.16',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'New fortnightly tax table (/fortnightly-tax-table) and weekly tax table (/weekly-tax-table) for 2026-27: tax withheld, Medicare levy, HECS-HELP, net pay and 12% super for each pay, worked out with the ATO withholding formulas (Schedules 1, 8 and 15) and checked against the ATO sample data. Options for the tax-free threshold, Medicare levy exemption, HELP debt, foreign residents and working holiday makers.',
+      'Links to the new tables from the tax brackets page, the payslip and second job guides, the home page hub and the menu.',
+    ],
+  },
+  {
+    date: '17 December 2026',
     version: '2.15',
     label: 'Update',
     labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',

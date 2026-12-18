@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { installEventTracking, track } from '@/lib/track';
 
 const STORAGE_KEY = 'ads-consent'; // 'granted' | 'denied'
 const ADSENSE_SRC =
@@ -26,10 +28,21 @@ function loadAdSense() {
   document.head.appendChild(s);
 }
 
+// The private /admin dashboard shows no ads, so it needs no consent banner
+// (the banner also covered the bottom of the charts).
+const isAdminPath = (path: string | null) => !!path && (path === '/admin' || path.startsWith('/admin/'));
+
 export default function ConsentBanner() {
+  const pathname = usePathname();
+  const isAdmin = isAdminPath(pathname);
   const [visible, setVisible] = useState(false);
 
+  // Anonymous, cookieless product events (see lib/track.ts). This component is on every page,
+  // so it installs the site-wide listeners once.
+  useEffect(() => installEventTracking(), []);
+
   useEffect(() => {
+    if (isAdmin) return;
     const choice = readChoice();
     if (choice === 'granted') loadAdSense();
     // Deferred so the banner is decided after hydration (no server/client mismatch).
@@ -41,9 +54,10 @@ export default function ConsentBanner() {
       if (timer !== undefined) window.clearTimeout(timer);
       window.removeEventListener(OPEN_EVENT, reopen);
     };
-  }, []);
+  }, [isAdmin]);
 
   function choose(value: 'granted' | 'denied') {
+    track(value === 'granted' ? 'cookie_consent_accept' : 'cookie_consent_reject');
     try {
       localStorage.setItem(STORAGE_KEY, value);
     } catch {
@@ -59,7 +73,7 @@ export default function ConsentBanner() {
     setVisible(false);
   }
 
-  if (!visible) return null;
+  if (!visible || isAdmin) return null;
 
   return (
     <div

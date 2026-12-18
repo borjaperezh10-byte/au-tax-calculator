@@ -208,7 +208,10 @@ Source: <a href="https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian
             <p className="text-xs text-slate-400">
               Your actual payslip can differ by a few dollars: employers withhold using the ATO&rsquo;s
               tax tables, which round and estimate, and it will differ more if you have a study loan,
-              claim offsets or salary sacrifice.
+              claim offsets or salary sacrifice. To see the exact amount the ATO formulas withhold
+              from your pay, use our{' '}
+              <a href="/fortnightly-tax-table" className="text-blue-500 hover:underline">fortnightly tax table</a> or{' '}
+              <a href="/weekly-tax-table" className="text-blue-500 hover:underline">weekly tax table</a>.
             </p>
           </div>
         </section>
@@ -310,6 +313,7 @@ Source: <a href="https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian
           <div className="flex flex-wrap gap-2">
             <a href="/" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">Take-home pay calculator</a>
             <a href="/salary-table" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">Take-home pay reference</a>
+            <a href="/fortnightly-tax-table" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">Fortnightly tax table</a>
             <a href="/guides/how-australian-income-tax-works" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">How income tax works</a>
             <a href="/guides/salary-sacrifice-explained" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">Salary sacrifice explained</a>
           </div>

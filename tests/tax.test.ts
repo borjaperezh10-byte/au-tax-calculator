@@ -51,3 +51,144 @@ test('Medicare levy shade-in ends at the ATO threshold of $35,013', async () => 
   assert.equal(Math.round(calcMedicareLevy(35_014, 'resident') * 100), 70_028);
   assert.equal(calcMedicareLevy(80_000, 'working-holiday'), 0);
 });
+
+// ATO Schedule 1 (LI 2026/18) sample data: [earnings, scale 1, 2, 3, 5, 6]
+const WEEKLY_SAMPLES = [
+  [116, 17, 0, 35, 0, 0], [187, 28, 0, 56, 0, 0], [188, 28, 0, 56, 0, 0],
+  [361, 64, 0, 108, 0, 0], [362, 65, 0, 109, 0, 0], [370, 66, 1, 111, 1, 1],
+  [514, 92, 23, 154, 23, 23], [538, 100, 27, 161, 27, 27], [672, 143, 60, 202, 47, 47],
+  [721, 159, 68, 216, 54, 54], [907, 219, 108, 272, 90, 90], [931, 227, 116, 279, 97, 98],
+  [932, 227, 116, 280, 97, 98], [1134, 292, 181, 340, 158, 170], [1282, 339, 229, 385, 203, 216],
+  [1845, 519, 409, 553, 372, 391], [2246, 647, 537, 674, 492, 515], [2491, 743, 616, 747, 566, 591],
+  [2596, 784, 649, 779, 597, 623], [2899, 902, 768, 891, 710, 739], [3302, 1059, 925, 1040, 859, 892],
+  [3303, 1060, 925, 1041, 859, 892], [3652, 1224, 1061, 1170, 988, 1025], [3653, 1224, 1062, 1170, 989, 1025],
+] as const;
+const FORTNIGHTLY_SAMPLES = [
+  [232, 34, 0, 70, 0, 0], [724, 130, 0, 218, 0, 0], [740, 132, 2, 222, 2, 2],
+  [1076, 200, 54, 322, 54, 54], [1344, 286, 120, 404, 94, 94], [1862, 454, 232, 558, 194, 196],
+  [2268, 584, 362, 680, 316, 340], [3690, 1038, 818, 1106, 744, 782], [4492, 1294, 1074, 1348, 984, 1030],
+  [5306, 1612, 1344, 1600, 1238, 1290], [6606, 2120, 1850, 2082, 1718, 1784], [7306, 2448, 2124, 2340, 1978, 2050],
+] as const;
+
+test('PAYG withholding matches ATO Schedule 1 sample data (2026-27)', async () => {
+  const { calcScaleWithholding } = await import('../lib/tax.ts');
+  const scales = [1, 2, 3, 5, 6] as const;
+  for (const [period, rows] of [['weekly', WEEKLY_SAMPLES], ['fortnightly', FORTNIGHTLY_SAMPLES]] as const) {
+    for (const [gross, ...expected] of rows) {
+      scales.forEach((scale, i) => {
+        assert.equal(calcScaleWithholding(gross, period, scale), expected[i], `${period} ${gross} scale ${scale}`);
+      });
+    }
+  }
+});
+
+test('HELP component and WHM withholding match ATO Schedules 8 and 15 examples', async () => {
+  const { calcStslWithholding, calcWhmWithholding, calcWithholdingRow, payTableAmounts } = await import('../lib/tax.ts');
+  assert.equal(calcStslWithholding(2_608.36, 'weekly', true), 193);
+  assert.equal(calcStslWithholding(4_409.75, 'fortnightly', true), 260);
+  assert.equal(calcStslWithholding(1_336, 'weekly', true), 0);
+  assert.equal(calcWhmWithholding(680.7), 102);
+  assert.equal(calcWhmWithholding(2_825.75), 424);
+  const row = calcWithholdingRow(3_000, 'fortnightly', { residency: 'resident', taxFreeThreshold: true, medicare: true, help: false });
+  assert.equal(row.taxWithheld, 598); // x = 1,500.99: 0.32x − 181.7319 = 298.58 → 299 × 2
+  assert.equal(row.net, 2_402);
+  assert.equal(row.super, 360);
+  assert.equal(payTableAmounts('fortnightly').length, 67);
+  assert.equal(payTableAmounts('weekly').length, 71);
+});
+
+// ---- /admin dashboard helpers (lib/admin-metrics.ts) ----
+import {
+  aggregateClusters,
+  bandDistribution,
+  beforeAfter,
+  clusterOf,
+  compareKeyed,
+  isExternalReferrer,
+  pathOf,
+  positionBand,
+} from '../lib/admin-metrics.ts';
+
+test('admin: position bands', () => {
+  assert.equal(positionBand(1), '1-3');
+  assert.equal(positionBand(3.4), '1-3');
+  assert.equal(positionBand(3.5), '4-10');
+  assert.equal(positionBand(10.4), '4-10');
+  assert.equal(positionBand(11), '11-30');
+  assert.equal(positionBand(31), '31+');
+  const d = bandDistribution([
+    { key: 'a', clicks: 1, impressions: 10, position: 2 },
+    { key: 'b', clicks: 0, impressions: 5, position: 8 },
+    { key: 'c', clicks: 0, impressions: 7, position: 9 },
+    { key: 'd', clicks: 0, impressions: 3, position: 45 },
+  ]);
+  assert.deepEqual(d['4-10'], { queries: 2, impressions: 12, clicks: 0 });
+  assert.equal(d['31+'].queries, 1);
+  assert.equal(d['11-30'].queries, 0);
+});
+
+test('admin: URL clusters and paths', () => {
+  assert.equal(pathOf('https://www.auincometax.com/guides/tax-on-a-bonus/'), '/guides/tax-on-a-bonus');
+  assert.equal(pathOf('https://www.auincometax.com'), '/');
+  assert.equal(pathOf('/salary/90000?x=1'), '/salary/90000');
+  assert.equal(clusterOf('https://www.auincometax.com/salary/90000'), 'Salary pages');
+  assert.equal(clusterOf('/hourly/30'), 'Hourly pages');
+  assert.equal(clusterOf('/guides'), 'Guides');
+  assert.equal(clusterOf('https://www.auincometax.com/'), 'Calculators and tables');
+  assert.equal(clusterOf('/fortnightly-tax-table'), 'Calculators and tables');
+  assert.equal(clusterOf('/privacy-policy'), 'Other');
+  const c = aggregateClusters([
+    { key: 'https://www.auincometax.com/guides/a', clicks: 2, impressions: 10, position: 10 },
+    { key: 'https://www.auincometax.com/guides/b', clicks: 0, impressions: 30, position: 20 },
+  ]);
+  assert.equal(c.Guides.pages, 2);
+  assert.equal(c.Guides.impressions, 40);
+  assert.equal(c.Guides.position, 17.5);
+});
+
+test('admin: 7-day movers', () => {
+  const m = compareKeyed(
+    [
+      { key: 'up', clicks: 1, impressions: 20, position: 8 },
+      { key: 'new', clicks: 0, impressions: 6, position: 30 },
+      { key: 'tiny', clicks: 0, impressions: 1, position: 5 },
+    ],
+    [
+      { key: 'up', clicks: 0, impressions: 10, position: 12 },
+      { key: 'gone', clicks: 0, impressions: 4, position: 50 },
+    ],
+    3,
+  );
+  const by = Object.fromEntries(m.map((x) => [x.key, x]));
+  assert.equal(by.up.positionGain, 4);
+  assert.equal(by.up.impressionsDelta, 10);
+  assert.equal(by.new.prev, null);
+  assert.equal(by.gone.cur, null);
+  assert.equal(by.tiny, undefined);
+});
+
+test('admin: before/after a milestone', () => {
+  const rows = ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04'].map((date, i) => ({
+    date,
+    clicks: i,
+    impressions: 10,
+    position: 20 - i,
+  }));
+  const r = beforeAfter(rows, '2026-12-03', 2, '2026-12-04');
+  assert.equal(r.before.clicks, 1);
+  assert.equal(r.after.clicks, 5);
+  assert.equal(r.before.position, 19.5);
+  assert.equal(r.complete, true);
+  const partial = beforeAfter(rows, '2026-12-04', 14, '2026-12-04');
+  assert.equal(partial.complete, false);
+  assert.equal(partial.afterDays, 1);
+});
+
+test('admin: external referrers', () => {
+  assert.equal(isExternalReferrer('www.google.com'), false);
+  assert.equal(isExternalReferrer('google.com.au'), false);
+  assert.equal(isExternalReferrer('www.auincometax.com'), false);
+  assert.equal(isExternalReferrer(''), false);
+  assert.equal(isExternalReferrer('www.reddit.com'), true);
+  assert.equal(isExternalReferrer('bing.com'), true);
+});
