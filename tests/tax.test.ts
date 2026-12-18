@@ -20,6 +20,18 @@ test('MLS ignores salary sacrifice reduction', () => {
   assert.ok(a > 0 && b > 0);
 });
 
+test('LISTO: 15% of concessional contributions, capped, with a cliff at the threshold', async () => {
+  const { calcLISTO } = await import('../lib/tax.ts');
+  // ATO example (Julie): ATI $31,000, contributions $3,360 -> $500 maximum
+  assert.equal(calcLISTO(31_000, 3_360), 500);
+  assert.equal(calcLISTO(20_000, 2_400), 360);
+  assert.equal(calcLISTO(37_000, 4_440), 500);
+  assert.equal(calcLISTO(37_001, 4_440), 0);
+  assert.equal(calcLISTO(5_000, 50), 10);
+  assert.equal(calcLISTO(45_000, 5_400, '2027-28'), 810);
+  assert.equal(calcLISTO(45_001, 5_400, '2027-28'), 0);
+});
+
 test('genuine redundancy and ETP tax match ATO Schedule 11 (2026-27)', async () => {
   const { genuineRedundancyTaxFreeLimit, splitGenuineRedundancy, calcEtpTax } = await import('../lib/tax.ts');
   assert.equal(genuineRedundancyTaxFreeLimit(0), 13_598);

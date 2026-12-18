@@ -101,6 +101,31 @@ export function calcMedicareLevy(income: number, residency: ResidencyType): numb
   return income * 0.02;
 }
 
+// ─── LOW INCOME SUPER TAX OFFSET (LISTO) ──────────────────────────────────────
+// Source: ATO, What is the low income super tax offset? (15% of concessional contributions,
+// max $500, min $10, ATI $37,000 or less, no temporary visa during the year except NZ citizens) and
+// ATO, Low Income Superannuation Tax Offset (LISTO) (updated 17 March 2026, "now law"): from
+// 1 July 2027 the threshold is $45,000 and the maximum $810. No phase-out above the threshold.
+// Checked 14 Dec 2026.
+export const LISTO_SETTINGS = {
+  '2026-27': { threshold: 37_000, max: 500 },
+  '2027-28': { threshold: 45_000, max: 810 },
+} as const;
+export type ListoYear = keyof typeof LISTO_SETTINGS;
+
+/**
+ * LISTO paid into super for a year.
+ * @param adjustedTaxableIncome ATI: taxable income plus reportable employer super (salary sacrifice),
+ *   reportable fringe benefits, net investment losses and other add-backs.
+ * @param concessionalContributions before-tax contributions (super guarantee plus salary sacrifice).
+ */
+export function calcLISTO(adjustedTaxableIncome: number, concessionalContributions: number, year: ListoYear = '2026-27'): number {
+  const { threshold, max } = LISTO_SETTINGS[year];
+  if (adjustedTaxableIncome > threshold || concessionalContributions <= 0) return 0;
+  const amount = Math.round(concessionalContributions * 0.15 * 100) / 100;
+  return Math.min(max, Math.max(10, amount));
+}
+
 // ─── EMPLOYMENT TERMINATION PAYMENTS (ETP) AND GENUINE REDUNDANCY, 2026-27 ─────
 // Source: ATO Schedule 11 (payments from 1 July 2026, updated 17 June 2026) and
 // ATO Key super rates and thresholds: employment termination payments (updated 17 April 2026).

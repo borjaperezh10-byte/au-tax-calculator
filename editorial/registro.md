@@ -2,6 +2,7 @@
 
 | Fecha | URL | Tipo | PR | Difusión |
 |---|---|---|---|---|
+| 2026-12-18 | /guides/low-income-super-tax-offset | Guía nueva (LISTO: $500 ahora, $810 desde 2027-28; enlazada desde la guía WATO y el hub de portada) | #16 | pendiente |
 | 2026-12-17 | /fortnightly-tax-table y /weekly-tax-table | Herramienta nueva (tablas PAYG 2026-27 con fórmulas ATO; enlaces desde /tax-brackets, 2 guías, portada y menú; Tarea 1.2 del plan maestro) | pendiente | pendiente |
 | 2026-12-17 | / (hub), pie, /working-holiday-maker, /88-days-calculator, 2 guías WHM, sitemap | Actualización (enlazado interno y fechas reales del sitemap; Tarea 1.1 del plan maestro) | #17 | no aplica |
 | 2026-12-16 | /guides/tax-on-redundancy-pay | Guía nueva | #15 | X: hecho 2026-12-17 02:46 Madrid (https://x.com/2105577329778950144/status/2133378145545843190); Pinterest: hecho 2026-12-16 (https://www.pinterest.com/pin/1134344224965085416) |

@@ -70,6 +70,11 @@ const GROUPS: Group[] = [
         blurb: 'Since 1 July 2026 super is paid with each payday, within 7 business days. What counts as qualifying earnings and what to check.',
       },
       {
+        href: '/guides/low-income-super-tax-offset',
+        title: 'Low Income Super Tax Offset (LISTO)',
+        blurb: 'Up to $500 paid into your super if you earn $37,000 or less, rising to $810 at $45,000 from 1 July 2027. Amounts by salary and the cliff.',
+      },
+      {
         href: '/guides/tax-on-a-bonus',
         title: 'Tax on a Bonus',
         blurb: 'No special bonus rate: how the ATO withholds on a bonus, why 47% is only a cap, and how much of a $5,000 bonus you keep in 2026-27.',
