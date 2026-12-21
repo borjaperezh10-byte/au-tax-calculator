@@ -65,6 +65,11 @@ const GROUPS: Group[] = [
         blurb: 'Why a second job is taxed harder, how the tax-free threshold works and how to avoid a surprise bill.',
       },
       {
+        href: '/guides/tax-on-a-part-time-job-under-18',
+        title: 'Tax on a Part-Time Job Under 18',
+        blurb: 'Wages are taxed at adult rates: no income tax up to $22,866 in 2026-27, what comes out of each pay, the summer job refund and the 30-hour super rule.',
+      },
+      {
         href: '/guides/payday-super',
         title: 'Payday Super: What Changes for You',
         blurb: 'Since 1 July 2026 super is paid with each payday, within 7 business days. What counts as qualifying earnings and what to check.',
