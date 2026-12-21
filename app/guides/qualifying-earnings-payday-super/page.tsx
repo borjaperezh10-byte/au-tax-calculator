@@ -133,6 +133,10 @@ export default function Page() {
           <Ext href={ATO_ABOUT}>ATO, about Payday Super</Ext>, checked 17 December 2026. The &ldquo;before&rdquo; column is our
           summary of the ordinary time earnings rules; the ATO&rsquo;s tables are common examples, not a complete list.
         </p>
+        <p>
+          How overtime itself is taxed, and why the tax withheld on a big overtime pay can look high, is covered in{' '}
+          <In href="/guides/tax-on-overtime">tax on overtime</In>.
+        </p>
       </GuideSection>
 
       <GuideSection title="Example 1: casual hospitality worker">

@@ -11,6 +11,15 @@ export const metadata: Metadata = {
 
 const ENTRIES = [
   {
+    date: '23 December 2026',
+    version: '2.20',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'New guide: tax on overtime. Overtime has no special rate: it is withheld with the normal table on the total pay (or with Schedule 5 when it is a back payment), and the extra tax withheld is compared with the real cost at five salaries for 2026-27. Also why overtime outside ordinary hours earns no super while public holiday penalties do. Linked from the bonus and qualifying earnings guides and the home page guide hub.',
+    ],
+  },
+  {
     date: '18 December 2026',
     version: '2.18',
     label: 'Update',
