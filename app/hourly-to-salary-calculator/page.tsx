@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Fragment } from 'react';
 import HourlyPayCalculator from '@/components/HourlyPayCalculator';
 import Infographic from '@/components/Infographic';
 import { calcHourlyPay, CASUAL_DEFAULT_WEEKS, fmtAUD, HOURLY_PAGES } from '@/lib/tax';
@@ -249,20 +248,23 @@ export default function HourlyToSalaryPage() {
 
         <section>
           <h2 className={H2}>Related pages</h2>
-          <p className={P}>
+          <div className="flex flex-wrap gap-2">
             {[
               ['/guides/minimum-wage-after-tax', 'Minimum wage after tax'],
               ['/working-holiday-maker', 'Working holiday tax calculator'],
               ['/payday-super-calculator', 'Payday Super calculator'],
               ['/salary-table', 'Salary and tax table'],
               ['/', 'Income tax calculator'],
-            ].map(([href, label], i) => (
-              <Fragment key={href}>
-                {i > 0 && ' · '}
-                <a href={href} className={LINK}>{label}</a>
-              </Fragment>
+            ].map(([href, label]) => (
+              <a
+                key={href}
+                href={href}
+                className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2.5 text-sm font-medium text-blue-600 transition-colors hover:bg-blue-100 dark:border-blue-800 dark:bg-blue-950 dark:text-blue-400"
+              >
+                {label}
+              </a>
             ))}
-          </p>
+          </div>
         </section>
 
         <section className="text-xs text-slate-400 leading-relaxed border-t border-slate-200 dark:border-slate-700 pt-6">

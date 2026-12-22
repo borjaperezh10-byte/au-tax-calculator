@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import NextSteps from '@/components/NextSteps';
+import { salaryHref } from '@/lib/salary-link';
 import {
   calcHourlyPay,
   CASUAL_DEFAULT_WEEKS,
@@ -72,6 +74,7 @@ export default function HourlyPayCalculator() {
   ];
 
   return (
+    <div className="space-y-6">
     <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 sm:p-6">
       <div className="grid grid-cols-2 gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl mb-5" role="group" aria-label="Employment type">
         {[
@@ -83,7 +86,7 @@ export default function HourlyPayCalculator() {
             type="button"
             aria-pressed={casual === o.v}
             onClick={() => setType(o.v)}
-            className={`py-2 px-1 text-xs font-semibold rounded-lg transition-all ${
+            className={`min-h-11 px-1 text-xs font-semibold rounded-lg transition-all ${
               casual === o.v
                 ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-sm'
                 : 'text-slate-500 dark:text-slate-400 hover:text-slate-700'
@@ -119,16 +122,16 @@ export default function HourlyPayCalculator() {
             ))}
           </select>
         </label>
-        <div className="sm:col-span-2 flex flex-col justify-end gap-2 text-sm text-slate-600 dark:text-slate-300">
+        <div className="sm:col-span-2 flex flex-col justify-end text-sm text-slate-600 dark:text-slate-300">
           {casual && (
-            <label className="flex items-center gap-2">
-              <input type="checkbox" checked={loadingIncluded} onChange={e => setLoadingIncluded(e.target.checked)} />
+            <label className="flex min-h-11 items-center gap-3">
+              <input type="checkbox" className="h-5 w-5 flex-shrink-0" checked={loadingIncluded} onChange={e => setLoadingIncluded(e.target.checked)} />
               My rate already includes the 25% casual loading
             </label>
           )}
           {!isWhm && (
-            <label className="flex items-center gap-2">
-              <input type="checkbox" checked={hecs} onChange={e => setHecs(e.target.checked)} />
+            <label className="flex min-h-11 items-center gap-3">
+              <input type="checkbox" className="h-5 w-5 flex-shrink-0" checked={hecs} onChange={e => setHecs(e.target.checked)} />
               I have a HECS/HELP debt
             </label>
           )}
@@ -194,6 +197,18 @@ export default function HourlyPayCalculator() {
         Estimate for 2026-27, based on the tax for the whole year spread over the weeks you are paid. It assumes this is
         your only income and you have private hospital cover if you earn above $105,000.
       </p>
+    </div>
+    <NextSteps
+      steps={[
+        isWhm
+          ? { href: '/88-days-calculator', kicker: 'Visa 417 and 462', title: 'Count your 88 days', blurb: 'Log your regional jobs and check the 28 February 2027 cutoff.' }
+          : { href: salaryHref('/', r.annual.grossIncome), kicker: 'Full year', title: 'See the full pay breakdown', blurb: 'This yearly pay with salary sacrifice, deductions and super.' },
+        residency === 'resident'
+          ? { href: salaryHref('/tax-cuts-calculator', r.annual.grossIncome), kicker: 'Tax cuts', title: 'Compare with 2027–28', blurb: 'What the 14% rate and the $250 offset change on this pay.' }
+          : { href: '/tax-brackets', kicker: 'Rates', title: 'See the 2026–27 brackets', blurb: 'The rates behind this result.' },
+        { href: '/payday-super-calculator', kicker: 'Super', title: 'Check your Payday Super', blurb: 'The 12% super on one pay and the date your fund must receive it.' },
+      ]}
+    />
     </div>
   );
 }
