@@ -2,6 +2,7 @@
 
 | Fecha | URL | Tipo | PR | Difusión |
 |---|---|---|---|---|
+| 2026-12-22 | /tax-brackets, /fortnightly-tax-table, /hecs-help-repayment, /hourly-to-salary-calculator, /guides/qualifying-earnings-payday-super y /guides/next-year-regional-work-guarantee | Actualización (6 infografías en /infographics/*.webp; Tarea 3.4 A del plan maestro) | #30 | en espera (no difundir aún: Borja decide si se usan las versiones mejoradas con Gemini) |
 | 2026-12-22 | /tax-cuts-calculator | Herramienta nueva (rebajas 2025-26, 2026-27 y 2027-28; enlaces desde /tax-brackets, 2 guías, portada y menú; Tarea 2.1 del plan maestro) | #27 | pendiente |
 | 2026-12-22 | /hourly-to-salary-calculator, /hourly/25 a /hourly/50 (8) y /salary/* | Herramienta y páginas nuevas, actualización de las 8 páginas de salario (Tarea 2.2 del plan maestro) | #28 | pendiente |
 | 2026-12-22 | /guides/does-salary-sacrifice-reduce-hecs y /guides/sole-trader-abn-tax-and-super-guide | Guías nuevas (enlaces desde 5 páginas, el índice y el hub de portada; Tarea 2.3 del plan maestro; la guía de horas extra es #24) | #26 | pendiente |
