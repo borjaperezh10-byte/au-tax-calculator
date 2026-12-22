@@ -14,13 +14,13 @@ type Freq = 'weekly' | 'monthly' | 'yearly';
  * The dates were rebuilt from the git history on 17 December 2026.
  */
 const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] = [
-  { path: '/', updated: '2026-12-17', freq: 'monthly', priority: 1.0 },
+  { path: '/', updated: '2026-12-22', freq: 'monthly', priority: 1.0 },
 
   // Calculators and tools
   { path: '/working-holiday-maker', updated: '2026-12-22', freq: 'monthly', priority: 0.9 },
   { path: '/88-days-calculator', updated: '2026-12-22', freq: 'monthly', priority: 0.9 },
   { path: '/payday-super-calculator', updated: '2026-12-18', freq: 'monthly', priority: 0.9 },
-  { path: '/hecs-help-repayment', updated: '2026-11-05', freq: 'yearly', priority: 0.9 },
+  { path: '/hecs-help-repayment', updated: '2026-12-22', freq: 'yearly', priority: 0.9 },
   { path: '/leaving-australia-money-kit', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
 
   // Reference tables
@@ -40,7 +40,8 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   { path: '/guides/working-australians-tax-offset', updated: '2026-12-18', freq: 'monthly', priority: 0.8 },
   { path: '/guides/medicare-levy-and-surcharge', updated: '2026-11-30', freq: 'monthly', priority: 0.8 },
   { path: '/guides/how-to-read-your-payslip', updated: '2026-12-17', freq: 'monthly', priority: 0.8 },
-  { path: '/guides/salary-sacrifice-explained', updated: '2026-11-05', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/salary-sacrifice-explained', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/does-salary-sacrifice-reduce-hecs', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
   { path: '/guides/tax-on-a-second-job', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
   { path: '/guides/tax-on-a-part-time-job-under-18', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
   { path: '/guides/qualifying-earnings-payday-super', updated: '2026-12-18', freq: 'monthly', priority: 0.8 },
@@ -50,12 +51,13 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   { path: '/guides/tax-on-unused-annual-leave', updated: '2026-12-16', freq: 'monthly', priority: 0.8 },
   { path: '/guides/tax-on-redundancy-pay', updated: '2026-12-16', freq: 'monthly', priority: 0.8 },
   { path: '/guides/minimum-wage-after-tax', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
-  { path: '/guides/help-loan-repayments-explained', updated: '2026-11-05', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/help-loan-repayments-explained', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
 
   // Guides: tax time
   { path: '/guides/tax-return-deadline-and-refunds', updated: '2026-11-23', freq: 'monthly', priority: 0.8 },
   { path: '/guides/lodge-tax-return-before-leaving-australia', updated: '2026-12-10', freq: 'monthly', priority: 0.8 },
-  { path: '/guides/instant-1000-work-deduction', updated: '2026-11-13', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/sole-trader-abn-tax-and-super-guide', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/instant-1000-work-deduction', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
   { path: '/guides/tax-deductions-for-employees', updated: '2026-11-30', freq: 'monthly', priority: 0.8 },
 
   // Guides: working holiday makers
@@ -75,7 +77,7 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   // Site pages
   { path: '/about', updated: '2026-11-30', freq: 'yearly', priority: 0.7 },
   { path: '/contact', updated: '2026-11-05', freq: 'yearly', priority: 0.6 },
-  { path: '/changelog', updated: '2026-12-17', freq: 'weekly', priority: 0.5 },
+  { path: '/changelog', updated: '2026-12-22', freq: 'weekly', priority: 0.5 },
   { path: '/privacy-policy', updated: '2026-11-16', freq: 'yearly', priority: 0.4 },
   { path: '/terms-of-use', updated: '2026-11-05', freq: 'yearly', priority: 0.4 },
   { path: '/tax-disclaimer', updated: '2026-11-05', freq: 'yearly', priority: 0.4 },

@@ -274,7 +274,8 @@ Source: <a href="https://www.ato.gov.au/individuals-and-families/super-for-indiv
               contributions — including salary sacrifice — straight back on. So salary sacrifice lowers
               your income tax but leaves your compulsory student loan repayment untouched. We explain
               this in full on the{' '}
-              <a href="/hecs-help-repayment" className="text-blue-600 dark:text-blue-400 hover:underline">HECS-HELP repayment page</a>.
+              <a href="/hecs-help-repayment" className="text-blue-600 dark:text-blue-400 hover:underline">HECS-HELP repayment page</a>, and show what happens with super, electric cars and petrol cars in{' '}
+              <a href="/guides/does-salary-sacrifice-reduce-hecs" className="text-blue-600 dark:text-blue-400 hover:underline">does salary sacrifice reduce HECS-HELP</a>.
             </p>
           </div>
         </section>

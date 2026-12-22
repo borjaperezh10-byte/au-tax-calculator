@@ -60,6 +60,11 @@ const GROUPS: Group[] = [
         blurb: 'How sacrificing into super saves tax, the 15% contributions rate vs your marginal rate, the concessional cap and the HECS trap.',
       },
       {
+        href: '/guides/does-salary-sacrifice-reduce-hecs',
+        title: 'Does Salary Sacrifice Reduce HECS-HELP?',
+        blurb: 'Super is added back, so the repayment does not move, and an FBT-exempt electric car can raise it. Figures for $75k, $90k and $110k.',
+      },
+      {
         href: '/guides/tax-on-a-second-job',
         title: 'Tax on a Second Job',
         blurb: 'Why a second job is taxed harder, how the tax-free threshold works and how to avoid a surprise bill.',
@@ -124,6 +129,11 @@ const GROUPS: Group[] = [
         href: '/guides/lodge-tax-return-before-leaving-australia',
         title: 'Lodging Your Tax Return Before You Leave Australia',
         blurb: 'Who can lodge early, who must wait until July, the part-year tax-free threshold and a checklist before you fly.',
+      },
+      {
+        href: '/guides/sole-trader-abn-tax-and-super-guide',
+        title: 'Sole Trader (ABN) Tax and Super',
+        blurb: 'How much of your profit to set aside at each income level in 2026-27, the $75,000 GST threshold, PAYG instalments and deductible super.',
       },
       {
         href: '/guides/instant-1000-work-deduction',
