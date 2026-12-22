@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import IncomeBar from '@/components/IncomeBar';
 import NextSteps, { type NextStep } from '@/components/NextSteps';
+import Toggle from '@/components/Toggle';
 import { useHandedOffSalary } from '@/lib/salary-handoff';
 import {
   calculate,
@@ -55,12 +57,6 @@ export default function TaxCalculator({ initialSalary = 80_000, initialResidency
   );
   const d = (n: number) => forPeriod(n, period);
   const f = (n: number) => fmtAUD(d(n));
-
-  const taxPct  = salary > 0 ? (result.netIncomeTax / salary * 100) : 0;
-  const medPct  = salary > 0 ? ((result.medicareLevy + result.medicareLevySurcharge) / salary * 100) : 0;
-  const hecsPct = salary > 0 ? (result.hecsRepayment / salary * 100) : 0;
-  const sacPct  = salary > 0 && showSacrifice ? (salarySacrifice / salary * 100) : 0;
-  const netPct  = salary > 0 ? (Math.max(0, result.netIncome) / salary * 100) : 100;
 
   const hourlyNet = result.netIncome / PERIOD_DIVISORS.hourly;
   const isWHM = residency === 'working-holiday';
@@ -308,22 +304,16 @@ export default function TaxCalculator({ initialSalary = 80_000, initialResidency
         </div>
 
         {/* Bar chart */}
-        <div className="mb-5" role="img" aria-label="Income breakdown bar chart">
-          <div className="flex h-3 rounded-full overflow-hidden bg-slate-100 dark:bg-slate-700 mb-2">
-            <div className="bg-red-500 h-full transition-all duration-300" style={{ width: `${taxPct}%` }} />
-            <div className="bg-blue-500 h-full transition-all duration-300" style={{ width: `${medPct}%` }} />
-            {hecs && isResident && <div className="bg-violet-500 h-full transition-all duration-300" style={{ width: `${hecsPct}%` }} />}
-            {showSacrifice && <div className="bg-amber-400 h-full transition-all duration-300" style={{ width: `${sacPct}%` }} />}
-            <div className="bg-emerald-500 h-full transition-all duration-300" style={{ width: `${netPct}%` }} />
-          </div>
-          <div className="flex flex-wrap gap-3 text-xs text-slate-500 dark:text-slate-400" aria-hidden="true">
-            <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-emerald-500 inline-block" />Take-home</span>
-            <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-red-500 inline-block" />Tax</span>
-            {isResident && <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-blue-500 inline-block" />Medicare</span>}
-            {hecs && isResident && <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-violet-500 inline-block" />HECS</span>}
-            {showSacrifice && <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-amber-400 inline-block" />Sacrifice</span>}
-          </div>
-        </div>
+        <IncomeBar
+          total={salary}
+          segments={[
+            { label: 'Take-home', amount: result.netIncome, color: 'bg-emerald-500' },
+            { label: 'Tax', amount: result.netIncomeTax, color: 'bg-red-500' },
+            ...(isResident ? [{ label: 'Medicare', amount: result.medicareLevy + result.medicareLevySurcharge, color: 'bg-blue-500' }] : []),
+            ...(hecs && isResident ? [{ label: 'HECS', amount: result.hecsRepayment, color: 'bg-violet-500' }] : []),
+            ...(showSacrifice ? [{ label: 'Sacrifice', amount: salarySacrifice, color: 'bg-amber-400' }] : []),
+          ]}
+        />
 
         {/* Breakdown */}
         <div className="space-y-0.5" aria-label="Tax breakdown details">
@@ -366,35 +356,6 @@ export default function TaxCalculator({ initialSalary = 80_000, initialResidency
     </div>
     <NextSteps steps={nextSteps} />
     </div>
-  );
-}
-
-function Toggle({
-  id, checked, onChange, name, desc,
-}: {
-  id: string; checked: boolean; onChange: (v: boolean) => void; name: string; desc: string;
-}) {
-  return (
-    <label
-      htmlFor={`toggle-${id}`}
-      className="flex items-center justify-between gap-3 p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer hover:border-slate-300 transition-colors"
-    >
-      <div>
-        <p className="text-sm font-medium text-slate-800 dark:text-slate-200">{name}</p>
-        <p className="text-xs text-slate-400 mt-0.5">{desc}</p>
-      </div>
-      <div className="relative flex-shrink-0">
-        <input
-          id={`toggle-${id}`}
-          type="checkbox"
-          className="sr-only peer"
-          checked={checked}
-          onChange={e => onChange(e.target.checked)}
-        />
-        <div className="w-10 h-6 bg-slate-300 peer-checked:bg-blue-500 rounded-full transition-colors" />
-        <div className="absolute top-1 left-1 w-4 h-4 bg-white rounded-full shadow transition-transform peer-checked:translate-x-4" />
-      </div>
-    </label>
   );
 }
 

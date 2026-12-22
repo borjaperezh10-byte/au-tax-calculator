@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import GuideArticle, { B, Callout, Ext, GuideSection, In, SimpleTable } from '@/components/GuideArticle';
+import GuideArticle, { B, Ext, GuideSection, In, SimpleTable } from '@/components/GuideArticle';
+import PaydaySuperMini from '@/components/PaydaySuperMini';
 
 const PATH = '/guides/payday-super';
 const TITLE = 'Payday Super 2026: What Changes for You';
@@ -84,11 +85,7 @@ is not tax or legal advice and does not consider your circumstances. Rules can c
 </p>
 }
 >
-<Callout>
-<B>New: Payday Super calculator.</B> Enter one pay to see its qualifying earnings, the 12% super guarantee and the
-exact date your fund must receive it.{' '}
-<In href="/payday-super-calculator">Open the Payday Super calculator</In>.
-</Callout>
+<PaydaySuperMini />
 
 <GuideSection title="What Payday Super is">
 <p>

@@ -2,6 +2,8 @@
 
 import { useCallback, useState } from 'react';
 import NextSteps from '@/components/NextSteps';
+import QuickAmounts from '@/components/QuickAmounts';
+import Toggle from '@/components/Toggle';
 import { useHandedOffSalary } from '@/lib/salary-handoff';
 import { compareTaxCuts, fmtAUD, type TaxCutYear, type TaxCutYearResult } from '@/lib/tax';
 
@@ -63,6 +65,35 @@ export default function TaxCutsCalculator() {
   const th = 'px-1.5 sm:px-3 py-2 font-semibold text-slate-600 dark:text-slate-300';
   const cell = 'px-1.5 sm:px-3 py-2 text-right font-mono tabular-nums whitespace-nowrap';
 
+  const yearTable = (title: string, body: typeof rows, cols: TaxCutYearResult[]) => (
+    <div className="mt-4 overflow-x-auto">
+      <table className="w-full text-xs sm:text-sm border border-slate-200 dark:border-slate-700">
+        <caption className="text-left text-sm font-semibold text-slate-900 dark:text-white pb-2">{title}</caption>
+        <thead>
+          <tr className="bg-slate-50 dark:bg-slate-900">
+            <th scope="col" className={`${th} text-left`}>Per year</th>
+            {cols.map(y => (
+              <th key={y.year} scope="col" className={`${th} text-right whitespace-nowrap`}>{YEAR_NOTE[y.year].label}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="text-slate-700 dark:text-slate-300">
+          {body.map(r => (
+            <tr
+              key={r.label}
+              className={`border-t border-slate-200 dark:border-slate-700 ${r.strong ? 'font-semibold text-slate-900 dark:text-white' : ''}`}
+            >
+              <th scope="row" className={`px-1.5 sm:px-3 py-2 text-left ${r.strong ? 'font-semibold' : 'font-normal'}`}>{r.label}</th>
+              {cols.map(y => (
+                <td key={y.year} className={cell}>{r.value(y)}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+
   let deductionNote: string;
   if (workExpenses > 1_000) {
     deductionNote = `You are better off claiming your actual ${money(workExpenses)} of expenses than the $1,000 standard deduction. You need written evidence for all of them, and the standard deduction adds nothing on top.`;
@@ -99,10 +130,16 @@ export default function TaxCutsCalculator() {
             value={Math.min(SLIDER.max, Math.max(SLIDER.min, salary))}
             onChange={e => setSalaryStr(Number(e.target.value).toLocaleString('en-AU'))}
           />
-          <div className="flex justify-between text-[11px] text-slate-400">
+          <div className="flex justify-between text-xs text-slate-400">
             <span>$30,000</span>
             <span>$250,000</span>
           </div>
+          <QuickAmounts
+            label="Quick salary amounts"
+            value={salary}
+            onPick={n => setSalaryStr(n.toLocaleString('en-AU'))}
+            options={[50_000, 80_000, 100_000, 120_000, 150_000].map(n => ({ value: n, label: `$${n / 1000}K` }))}
+          />
         </div>
         <div>
           <label htmlFor="tc-expenses" className={labelCls}>Work expenses you usually claim</label>
@@ -117,19 +154,19 @@ export default function TaxCutsCalculator() {
               aria-describedby="tc-expenses-hint"
             />
           </div>
-          <p id="tc-expenses-hint" className="text-[11px] text-slate-400 mt-1">
+          <QuickAmounts
+            label="Quick work expenses"
+            value={workExpenses}
+            onPick={n => setExpensesStr(n.toLocaleString('en-AU'))}
+            options={[0, 300, 1_000, 2_000].map(n => ({ value: n, label: `$${n.toLocaleString('en-AU')}` }))}
+          />
+          <p id="tc-expenses-hint" className="text-xs text-slate-400 mt-1">
             Uniforms, tools, laundry, working from home, car and similar. Leave out union fees, donations
             and tax agent fees: you claim those on top in every year.
           </p>
-          <label className="mt-2 flex min-h-11 items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
-            <input
-              type="checkbox"
-              checked={help}
-              onChange={e => setHelp(e.target.checked)}
-              className="h-5 w-5 rounded border-slate-300"
-            />
-            I have a HECS-HELP debt
-          </label>
+          <div className="mt-3">
+            <Toggle id="tc-help" checked={help} onChange={setHelp} name="HECS / HELP debt" desc="Shows your repayment in each year" />
+          </div>
         </div>
       </div>
 
@@ -142,13 +179,16 @@ export default function TaxCutsCalculator() {
               className={`rounded-xl p-4 ${isBase ? 'bg-slate-50 dark:bg-slate-900' : 'bg-emerald-50 dark:bg-emerald-950'}`}
             >
               <p className="text-sm font-semibold text-slate-900 dark:text-white">{YEAR_NOTE[y.year].label}</p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">{YEAR_NOTE[y.year].note}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{YEAR_NOTE[y.year].note}</p>
               <p className="mt-3 text-2xl font-bold text-slate-900 dark:text-white font-mono tabular-nums">
                 {money(y.totalTax)}
               </p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">income tax and Medicare levy</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">income tax and Medicare levy</p>
+              <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">
+                Take-home <span className="font-mono font-semibold tabular-nums">{money(y.takeHome)}</span>
+              </p>
               <p
-                className={`mt-2 text-sm font-semibold ${isBase ? 'text-slate-500 dark:text-slate-400' : 'text-emerald-700 dark:text-emerald-300'}`}
+                className={`mt-1 text-sm font-semibold ${isBase ? 'text-slate-500 dark:text-slate-400' : 'text-emerald-700 dark:text-emerald-300'}`}
               >
                 {isBase ? 'Starting point' : `${money(y.saving.total)} less than 2025–26`}
               </p>
@@ -163,39 +203,16 @@ export default function TaxCutsCalculator() {
         <strong className="text-slate-900 dark:text-white">{money(now.totalTax - next.totalTax)}</strong> a year.
       </p>
 
-      {[
-        { title: 'Where the saving comes from, compared with 2025–26', body: parts, cols: [now, next] },
-        { title: 'Your tax in each year', body: rows, cols: years },
-      ].map(t => (
-        <div key={t.title} className="mt-6 overflow-x-auto">
-          <table className="w-full text-xs sm:text-sm border border-slate-200 dark:border-slate-700">
-            <caption className="text-left text-sm font-semibold text-slate-900 dark:text-white pb-2">{t.title}</caption>
-            <thead>
-              <tr className="bg-slate-50 dark:bg-slate-900">
-                <th scope="col" className={`${th} text-left`}>Per year</th>
-                {t.cols.map(y => (
-                  <th key={y.year} scope="col" className={`${th} text-right whitespace-nowrap`}>{YEAR_NOTE[y.year].label}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="text-slate-700 dark:text-slate-300">
-              {t.body.map(r => (
-                <tr
-                  key={r.label}
-                  className={`border-t border-slate-200 dark:border-slate-700 ${r.strong ? 'font-semibold text-slate-900 dark:text-white' : ''}`}
-                >
-                  <th scope="row" className={`px-1.5 sm:px-3 py-2 text-left ${r.strong ? 'font-semibold' : 'font-normal'}`}>{r.label}</th>
-                  {t.cols.map(y => (
-                    <td key={y.year} className={cell}>{r.value(y)}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ))}
+      {yearTable('Where the saving comes from, compared with 2025–26', parts, [now, next])}
 
-      <p className="text-[11px] text-slate-400 mt-4">
+      <details className="mt-4">
+        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-blue-700 dark:text-blue-300">
+          Show the full calculation for each year
+        </summary>
+        {yearTable('Your tax in each year', rows, years)}
+      </details>
+
+      <p className="text-xs text-slate-400 mt-4">
         Estimate for an Australian resident for the full year whose only income is salary or wages, with private
         hospital cover (no Medicare levy surcharge). Figures are rounded to the dollar.
         {help &&

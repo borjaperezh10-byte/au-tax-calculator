@@ -48,7 +48,7 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   { path: '/guides/tax-on-a-second-job', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
   { path: '/guides/tax-on-a-part-time-job-under-18', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
   { path: '/guides/qualifying-earnings-payday-super', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
-  { path: '/guides/payday-super', updated: '2026-12-18', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/payday-super', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
   { path: '/guides/low-income-super-tax-offset', updated: '2026-12-18', freq: 'monthly', priority: 0.8 },
   { path: '/guides/tax-on-a-bonus', updated: '2026-12-10', freq: 'monthly', priority: 0.8 },
   { path: '/guides/tax-on-unused-annual-leave', updated: '2026-12-16', freq: 'monthly', priority: 0.8 },

@@ -2,6 +2,7 @@
 
 | Fecha | URL | Tipo | PR | Difusión |
 |---|---|---|---|---|
+| 2026-12-22 | /hourly-to-salary-calculator, /tax-cuts-calculator, /guides, /guides/payday-super e índice lateral en todas las guías | Actualización (segunda fase de la auditoría de UX) | #32 | no aplica |
 | 2026-12-22 | /, /88-days-calculator, /salary/*, /guides y calculadoras | Actualización (mejoras de experiencia móvil de la auditoría de UX; aviso de cookies y AdSense apagados con ADS_ENABLED) | #31 | no aplica |
 | 2026-12-22 | /tax-brackets, /fortnightly-tax-table, /hecs-help-repayment, /hourly-to-salary-calculator, /guides/qualifying-earnings-payday-super y /guides/next-year-regional-work-guarantee | Actualización (6 infografías en /infographics/*.webp; Tarea 3.4 A del plan maestro) | #30 | pendiente (Pinterest: un pin por infografía, con su imagen https://www.auincometax.com/infographics/….webp y enlace a su página) |
 | 2026-12-22 | /free-tax-calculator-widget, /embed/income-tax-calculator y /embed/whm-calculator | Herramienta nueva (widgets incrustables para otras webs; enlaces desde el pie y /working-holiday-maker; Tarea 3.1 del plan maestro) | #29 | pendiente |

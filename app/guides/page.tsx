@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import MoneyKitCard from '@/components/MoneyKitCard';
+import GuideBrowser, { type GuideGroup } from '@/components/GuideBrowser';
 
 export const metadata: Metadata = {
     title: 'Australian Tax Guides (2026-27)',
@@ -16,10 +16,7 @@ export const metadata: Metadata = {
   },
 };
 
-type Guide = { href: string; title: string; blurb: string };
-type Group = { heading: string; intro: string; guides: Guide[] };
-
-const GROUPS: Group[] = [
+const GROUPS: GuideGroup[] = [
   {
     heading: 'The basics',
     intro: 'How the system works before you look at your own numbers.',
@@ -241,7 +238,7 @@ export default function GuidesIndexPage() {
 
       {/* Header */}
       <div className="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
-        <div className="max-w-3xl mx-auto px-4 py-8">
+        <div className="max-w-5xl mx-auto px-4 py-8">
           <div className="inline-flex items-center gap-1.5 bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-3">
             🇦🇺 Guides · FY 2026–27
           </div>
@@ -259,26 +256,8 @@ export default function GuidesIndexPage() {
         </div>
       </div>
 
-      <div className="max-w-3xl mx-auto px-4 py-8 space-y-10">
-        {GROUPS.map((group) => (
-          <section key={group.heading}>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">{group.heading}</h2>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-3">{group.intro}</p>
-            <ul className="divide-y divide-slate-200 dark:divide-slate-700 border-y border-slate-200 dark:border-slate-700" role="list">
-              {group.guides.map((guide) => (
-                <li key={guide.href}>
-                  <a href={guide.href} className="block py-4 group">
-                    <span className="text-base font-semibold text-blue-600 dark:text-blue-400 group-hover:underline">
-                      {guide.title}
-                    </span>
-                    <span className="block text-sm text-slate-600 dark:text-slate-300 mt-1">{guide.blurb}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            {group.heading === 'Working holiday makers' && <MoneyKitCard className="mt-6" />}
-          </section>
-        ))}
+      <div className="max-w-5xl mx-auto px-4 py-8 space-y-10">
+        <GuideBrowser groups={GROUPS} />
 
         {/* Related tools */}
         <section>
