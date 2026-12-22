@@ -7,11 +7,11 @@ const DESC =
   'Registration for second and third working holiday visas opened on 1 December 2026 in ImmiAccount (AUD 25, random selection). From 1 March 2027 you need an invitation, and the second visa needs 120 days of specified work.';
 
 const HA_NEWS = 'https://immi.homeaffairs.gov.au/what-we-do/whm-program/latest-news';
-const HA_417_2ND =
-  'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/second-working-holiday-417';
 const HA_ARTICLE = 'https://immi.homeaffairs.gov.au/news-media/archive/article?itemId=1464';
 const HA_REG =
   'https://immi.homeaffairs.gov.au/what-we-do/whm-program/latest-news/new-registration-and-invitation-process-for-second-and-third-whms';
+const HA_CHANGES =
+  'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-whm-visa-application-rules-subclasses-417-462';
 const IMMIACCOUNT = 'https://online.immi.gov.au/ola/app';
 
 export const metadata: Metadata = {
@@ -89,17 +89,17 @@ export default function Page() {
         },
       ]}
       related={[
-        { href: '/88-days-calculator', label: '88 days tracker' },
+        { href: '/88-days-calculator#transition-check', label: '88 vs 120 days check' },
+        { href: '/working-holiday-maker', label: 'Working holiday tax calculator' },
+        { href: '/guides/departing-australia-super-dasp', label: 'Claim your super when you leave (DASP)' },
         { href: '/guides/how-88-days-are-counted', label: 'How the 88 days are counted' },
         { href: '/guides/third-working-holiday-visa-179-days', label: 'Third visa: the 179 days' },
         { href: '/guides/specified-work-evidence', label: 'Evidence for your 88 days' },
-        { href: '/guides/uk-working-holiday-specified-work-exemption', label: 'UK citizens and specified work' },
-        { href: '/guides/working-holiday-maker-tax', label: 'Working holiday maker tax' },
       ]}
       disclaimer={
         <p>
           This guide is general information based on the Minister for Home Affairs&rsquo; media release of 17 November
-          2026 and the Home Affairs news article published the same day (checked 23 November 2026). It is not migration, tax or legal advice. Many details
+          2026 and the Home Affairs news article published the same day, and its page on the changes to the application rules (updated 18 December 2026, checked 22 December 2026). It is not migration, tax or legal advice. Many details
           have not been published and the rules may change. Check{' '}
           <Ext href={HA_ARTICLE}>Home Affairs</Ext> or ask a registered migration agent before you make decisions. See our{' '}
           <a href="/methodology" className="text-blue-500 hover:underline">methodology</a> and{' '}
@@ -157,8 +157,9 @@ export default function Page() {
           decided later.
         </p>
         <p>
-          If you are close to finishing, count your days carefully with the{' '}
-          <In href="/88-days-calculator">88 days tracker</In> and keep your evidence ready (see{' '}
+          If you are close to finishing, run the{' '}
+          <In href="/88-days-calculator#transition-check">88 vs 120 days check</In>: enter the days you have, your weekly
+          hours and the date you plan to lodge, and it estimates whether you make the cutoff. Then keep your evidence ready (see{' '}
           <In href="/guides/specified-work-evidence">evidence for your 88 days</In>), so you are not caught a few days
           short after the date has passed.
         </p>
@@ -180,11 +181,11 @@ export default function Page() {
         </p>
         <p>
           The Minister&rsquo;s media release described the same change as &ldquo;three months to four months&rdquo;; the
-          Department&rsquo;s article gives the number of days. Home Affairs has not said whether the way days are
-          counted changes, so we assume the current counting rules (calendar days, part-time work pro rata) still
-          apply until it says otherwise. Its <Ext href={HA_417_2ND}>second 417 visa page</Ext> still described the
-          88-day rule when we checked on 23 November 2026, which is expected because the 88 days apply until
-          28 February 2027.
+          Department gives both: three months (88 days) to four months (120 days). Its{' '}
+          <Ext href={HA_CHANGES}>page on the changes</Ext> (updated 18 December 2026) says the 120 days are eligible{' '}
+          <B>calendar days</B>, not a count of shifts, and that part-time or irregular work may take longer to get there.
+          The current rule also says you cannot finish the 88 days in less than three calendar months; Home Affairs has
+          not spelled out the equivalent for the 120 days, so we would plan for four.
         </p>
       </GuideSection>
 
@@ -266,6 +267,12 @@ export default function Page() {
           <In href="/guides/backpacker-tfn-working-holiday">how to get a TFN on a working holiday visa</In>. If you plan a
           long stint with one employer, check <In href="/guides/working-holiday-6-month-employer-limit">the 6-month limit
           with one employer</In>; plant and animal cultivation work is exempt anywhere in Australia.
+        </p>
+        <p>
+          Not selected, or leaving before you can apply? Your super does not follow you automatically: see{' '}
+          <In href="/guides/departing-australia-super-dasp">how to claim it as a DASP</In>. If you want the tax return,
+          the super claim and the exit steps in one plan, there is the paid{' '}
+          <In href="/leaving-australia-money-kit">Leaving Australia Money Kit</In>.
         </p>
       </GuideSection>
     </GuideArticle>

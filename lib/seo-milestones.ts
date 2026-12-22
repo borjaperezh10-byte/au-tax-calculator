@@ -51,6 +51,7 @@ export const SEO_MILESTONES: Milestone[] = [
   { date: '2026-12-17', label: 'Fortnightly and weekly tax tables', type: 'tool', url: '/fortnightly-tax-table' },
   { date: '2026-12-18', label: 'Low income super tax offset (LISTO) guide', type: 'guide', url: '/guides/low-income-super-tax-offset' },
   { date: '2026-12-22', label: 'Tax on a part-time job under 18 guide', type: 'guide', url: '/guides/tax-on-a-part-time-job-under-18' },
+  { date: '2026-12-22', label: '88 vs 120 days transition check', type: 'tool', url: '/88-days-calculator' },
 ];
 
 /** Milestones whose date falls inside [start, end] (inclusive, YYYY-MM-DD), oldest first. */

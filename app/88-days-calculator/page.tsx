@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import SpecifiedWorkTracker from '@/components/SpecifiedWorkTracker';
+import SpecifiedWorkTools from '@/components/SpecifiedWorkTools';
 
 export const metadata: Metadata = {
-  title: '88 Days Calculator: 417 and 462 Visas',
+  title: '88 Days Calculator: 88 vs 120 Days (417 and 462)',
   description:
-    'Free tracker for the 88 or 179 days of specified work behind a second or third Working Holiday visa. Checks overlaps and unpaid days.',
+    'Count your 88 or 179 days of specified work, and check if you can finish and lodge by 28 February 2027, before the second visa needs 120 days.',
   alternates: { canonical: '/88-days-calculator' },
   openGraph: {
     images: ['/opengraph-image'],
@@ -23,10 +23,21 @@ const OFFICIAL_462 =
 const OFFICIAL_THIRD_417 =
   'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/third-working-holiday-417';
 
+const OFFICIAL_CHANGES =
+  'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-whm-visa-application-rules-subclasses-417-462';
+
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Do I need 88 or 120 days for a second working holiday visa?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: '88 days if you complete them and lodge a valid application by 28 February 2027. From 1 March 2027 a second visa (417 or 462) needs 120 days and an invitation. Eligible days worked before 1 March 2027 count towards the 120. UK passport holders are exempt from the invitation process and the specified work requirement.',
+      },
+    },
     {
       '@type': 'Question',
       name: 'Do weekends count towards my 88 days?',
@@ -105,7 +116,7 @@ export default function EightyEightDaysPage() {
             specified work you have done — counted the way the Department of Home Affairs describes it.
           </p>
           <p className="text-xs text-slate-400 mt-3">
-            Rules last checked against Home Affairs: 9 November 2026. By{' '}
+            Rules last checked against Home Affairs: 9 November 2026; the 2027 changes: 22 December 2026. By{' '}
             <a href="/about" className="text-blue-500 hover:underline">Borja Pérez</a>.
           </p>
         </div>
@@ -122,14 +133,64 @@ export default function EightyEightDaysPage() {
 <li>The work must normally be paid under Australian law and awards.</li>
 <li>The tracker leaves out jobs whose industry or postcode does not count for your visa, and shows the earliest end date the 3 or 6 calendar month minimum allows.</li>
 <li>UK passport holders applying for a second or third 417 visa from 1 July 2024 do not need specified work.</li>
-<li>Confirmed by Home Affairs on 17 November 2026: from 1 March 2027 the second visa needs 120 days of specified work instead of 88, and second and third visa applicants (417 and 462, except UK passport holders) need an invitation. This tracker still applies the current 88 and 179 day rules, which apply if you finish your work and lodge by 28 February 2027. See <a href="/guides/next-year-regional-work-guarantee" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">the Next Year Regional Work Guarantee</a>.</li>
+<li>For a second visa, the 88 days apply if you finish them and lodge by 28 February 2027. From 1 March 2027 it takes 120 days and an invitation (417 and 462, except UK passport holders). <a href="#transition-check" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">Check whether you make the cutoff</a> or read <a href="/guides/next-year-regional-work-guarantee" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">the Next Year Regional Work Guarantee guide</a>.</li>
 <li>
 Source: <a href={OFFICIAL_417} target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline">Home Affairs, specified work (417)</a>.
 </li>
 </ul>
 </section>
 
-<SpecifiedWorkTracker />
+<SpecifiedWorkTools />
+
+        {/* 88 vs 120 days */}
+        <section>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">88 or 120 days: which rule applies to you</h2>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+              <thead>
+                <tr className="bg-slate-50 dark:bg-slate-800 text-left">
+                  <th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">Second visa (417 or 462)</th>
+                  <th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">Lodged by 28 February 2027</th>
+                  <th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">From 1 March 2027</th>
+                </tr>
+              </thead>
+              <tbody className="text-slate-700 dark:text-slate-300">
+                {[
+                  ['Specified work', '3 months (88 days), completed before you lodge', '4 months (120 days)'],
+                  ['Invitation', 'Not needed: apply directly', 'Needed: register, then wait to be invited'],
+                  ['Days worked before 1 March 2027', 'Count', 'Count towards the 120'],
+                  ['UK passport holders', 'No specified work on the 417', 'Exempt from the invitation and specified work'],
+                ].map(([label, before, after]) => (
+                  <tr key={label} className="border-t border-slate-200 dark:border-slate-700">
+                    <td className="px-3 py-2 font-medium">{label}</td>
+                    <td className="px-3 py-2">{before}</td>
+                    <td className="px-3 py-2">{after}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-slate-400 mt-3">
+            Source: Home Affairs,{' '}
+            <a href={OFFICIAL_CHANGES} target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">changes to Working Holiday Maker visa application rules</a>{' '}
+            (updated 18 December 2026, checked 22 December 2026). The third visa stays at 179 days, but it also needs
+            an invitation from 1 March 2027.
+          </p>
+          <h3 className="font-bold text-slate-900 dark:text-white mt-6 mb-2">How the 2027 transition check works</h3>
+          <ul className="space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed text-[15px] list-disc pl-5">
+            <li>It starts from the days you have already counted and adds one day per calendar day from tomorrow.</li>
+            <li>
+              If you work fewer hours than a full-timer in the same job, each day counts in proportion: 19 hours a week
+              where full-time is 38 adds half a day per calendar day. Home Affairs counts the proportion of full-time
+              work but gives examples, not a formula, so this is an estimate.
+            </li>
+            <li>
+              With your first day of specified work, it also applies the minimum of three calendar months for the 88 days.
+              For the 120 days it assumes the same logic with four; Home Affairs has not spelled that out.
+            </li>
+            <li>It assumes you keep the same hours, with no unpaid days, at an eligible postcode.</li>
+          </ul>
+        </section>
 
         <p className="text-sm text-slate-500 dark:text-slate-400 bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 rounded-xl p-4">
           <strong className="text-amber-800 dark:text-amber-200">This is an estimate, not a decision.</strong>{' '}
@@ -269,6 +330,7 @@ Affairs on 4 November 2026 and the 462 page on 5 November 2026; we checked every
           <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">Specified work guides</h2>
           <div className="grid sm:grid-cols-2 gap-3">
             {[
+              ['/guides/next-year-regional-work-guarantee', 'The 2027 invitation process', 'Registration, selection rounds and the 120 days.'],
               ['/guides/how-88-days-are-counted', 'How the 88 days are counted', 'Weekends, part-time, rain days and rosters, with examples.'],
               ['/guides/specified-work-postcodes', 'Does my postcode count?', 'Check any postcode by industry and visa.'],
               ['/guides/specified-work-evidence', 'Evidence to keep', 'Payslips, bank statements, references and volunteer letters.'],

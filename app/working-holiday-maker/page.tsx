@@ -249,6 +249,11 @@ export default function WorkingHolidayMakerPage() {
           <p className="text-sm text-slate-600 dark:text-slate-300">
             Track your 88 or 179 days of specified work with the{' '}
             <a href="/88-days-calculator" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">88 days calculator</a>,
+            see if you{' '}
+            <a href="/88-days-calculator#transition-check" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">finish before the second visa goes to 120 days</a>{' '}
+            and how{' '}
+            <a href="/guides/next-year-regional-work-guarantee" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">the 2027 invitation process</a>{' '}
+            works,
             check{' '}
             <a href="/guides/specified-work-postcodes" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">whether your postcode counts</a>{' '}
             and see{' '}
