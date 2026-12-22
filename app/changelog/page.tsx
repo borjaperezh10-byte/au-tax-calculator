@@ -12,6 +12,18 @@ export const metadata: Metadata = {
 const ENTRIES = [
   {
     date: '22 December 2026',
+    version: '2.26',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'Easier to use on phones: the salary field is on the first screen of the home page, the header no longer cuts off, small grey text has more contrast and buttons are larger.',
+      'The main calculator always shows weekly, fortnightly and monthly take-home pay, and links under each result open the next calculator with your salary filled in.',
+      '88 days calculator: a shorter summary, dates written out in words and an optional ABN. Salary pages: the HECS-HELP comparison now fits on a phone.',
+      'The cookie banner is off while the site shows no ads. No advertising cookies are set.',
+    ],
+  },
+  {
+    date: '22 December 2026',
     version: '2.25',
     label: 'Update',
     labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
