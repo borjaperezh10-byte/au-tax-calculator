@@ -401,6 +401,11 @@ for how super is paid from 1 July 2026.
               For a step-by-step planner covering the DASP, your final tax return and an exit checklist, see the{' '}
               <a href="/leaving-australia-money-kit" className="text-blue-600 dark:text-blue-400 hover:underline">Leaving Australia Money Kit</a>.
             </p>
+            <p>
+              Hoping to come back on a second or third working holiday visa? From 1 March 2027 most applicants need an
+              invitation first: see{' '}
+              <a href="/guides/next-year-regional-work-guarantee" className="text-blue-600 dark:text-blue-400 hover:underline">the Next Year Regional Work Guarantee</a>.
+            </p>
           </div>
         </section>
 

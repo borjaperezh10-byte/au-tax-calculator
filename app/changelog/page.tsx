@@ -22,6 +22,16 @@ const ENTRIES = [
   },
   {
     date: '22 December 2026',
+    version: '2.20',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      '88 days calculator: new 2027 transition check. Enter the days you have, your weekly hours and the date you plan to lodge, and it estimates whether you complete 88 days by 28 February 2027 or how many more you need for the 120 days that apply from 1 March 2027.',
+      'Next Year Regional Work Guarantee guide: Home Affairs now says the 120 days are calendar days, not shifts. Links added to the new check, the DASP guide and the working holiday calculator.',
+    ],
+  },
+  {
+    date: '22 December 2026',
     version: '2.19',
     label: 'Update',
     labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',

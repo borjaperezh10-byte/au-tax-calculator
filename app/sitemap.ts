@@ -17,11 +17,11 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   { path: '/', updated: '2026-12-22', freq: 'monthly', priority: 1.0 },
 
   // Calculators and tools
-  { path: '/working-holiday-maker', updated: '2026-12-17', freq: 'monthly', priority: 0.9 },
-  { path: '/88-days-calculator', updated: '2026-12-17', freq: 'monthly', priority: 0.9 },
+  { path: '/working-holiday-maker', updated: '2026-12-22', freq: 'monthly', priority: 0.9 },
+  { path: '/88-days-calculator', updated: '2026-12-22', freq: 'monthly', priority: 0.9 },
   { path: '/payday-super-calculator', updated: '2026-12-18', freq: 'monthly', priority: 0.9 },
   { path: '/hecs-help-repayment', updated: '2026-12-22', freq: 'yearly', priority: 0.9 },
-  { path: '/leaving-australia-money-kit', updated: '2026-11-30', freq: 'monthly', priority: 0.8 },
+  { path: '/leaving-australia-money-kit', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
 
   // Reference tables
   { path: '/tax-brackets', updated: '2026-12-17', freq: 'monthly', priority: 0.9 },
@@ -61,7 +61,7 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   { path: '/guides/tax-deductions-for-employees', updated: '2026-11-30', freq: 'monthly', priority: 0.8 },
 
   // Guides: working holiday makers
-  { path: '/guides/next-year-regional-work-guarantee', updated: '2026-12-17', freq: 'weekly', priority: 0.8 },
+  { path: '/guides/next-year-regional-work-guarantee', updated: '2026-12-22', freq: 'weekly', priority: 0.8 },
   { path: '/guides/working-holiday-maker-tax', updated: '2026-12-17', freq: 'monthly', priority: 0.8 },
   { path: '/guides/working-holiday-tax-residency', updated: '2026-11-30', freq: 'monthly', priority: 0.8 },
   { path: '/guides/backpacker-tfn-working-holiday', updated: '2026-11-05', freq: 'monthly', priority: 0.8 },
@@ -72,7 +72,7 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   { path: '/guides/third-working-holiday-visa-179-days', updated: '2026-11-23', freq: 'monthly', priority: 0.8 },
   { path: '/guides/uk-working-holiday-specified-work-exemption', updated: '2026-11-05', freq: 'monthly', priority: 0.8 },
   { path: '/guides/working-holiday-6-month-employer-limit', updated: '2026-11-05', freq: 'monthly', priority: 0.8 },
-  { path: '/guides/departing-australia-super-dasp', updated: '2026-11-30', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/departing-australia-super-dasp', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
 
   // Site pages
   { path: '/about', updated: '2026-11-30', freq: 'yearly', priority: 0.7 },
