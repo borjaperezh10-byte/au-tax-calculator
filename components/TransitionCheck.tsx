@@ -1,5 +1,6 @@
 'use client';
 
+import DateInput from '@/components/DateInput';
 import { useEffect, useState } from 'react';
 import { checkTransition, DAYS_AFTER, DAYS_BEFORE, LAST_DIRECT_LODGEMENT, type TransitionResult } from '@/lib/transition-check';
 
@@ -126,7 +127,7 @@ export default function TransitionCheck() {
           </label>
           <label className="block">
             <span className={labelCls}>Date you plan to lodge your application</span>
-            <input type="date" className={inputCls} value={lodgeDate} onChange={e => setLodgeDate(e.target.value)} />
+            <DateInput className={inputCls} value={lodgeDate} onChange={setLodgeDate} />
           </label>
           <label className="block">
             <span className={labelCls}>Hours you work per week</span>
@@ -138,11 +139,11 @@ export default function TransitionCheck() {
           </label>
           <label className="block">
             <span className={labelCls}>First day of specified work <span className="text-slate-400 font-normal">(optional)</span></span>
-            <input type="date" className={inputCls} value={firstDay} onChange={e => setFirstDay(e.target.value)} />
+            <DateInput className={inputCls} value={firstDay} onChange={setFirstDay} />
           </label>
           <label className="block">
             <span className={labelCls}>Current visa expiry <span className="text-slate-400 font-normal">(optional)</span></span>
-            <input type="date" className={inputCls} value={visaExpiry} onChange={e => setVisaExpiry(e.target.value)} />
+            <DateInput className={inputCls} value={visaExpiry} onChange={setVisaExpiry} />
           </label>
         </div>
       )}

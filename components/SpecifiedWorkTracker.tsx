@@ -1,5 +1,6 @@
 'use client';
 
+import DateInput from '@/components/DateInput';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   computeTracker,
@@ -174,17 +175,17 @@ export default function SpecifiedWorkTracker() {
         </label>
         <label className="block">
           <span className={labelCls}>Visa expiry date <span className="text-slate-400 font-normal">(optional)</span></span>
-          <input
-            type="date"
+          <DateInput
             className={`${inputCls} mt-1`}
             value={settings.visaExpiry}
-            onChange={e => setSettings(s => ({ ...s, visaExpiry: e.target.value }))}
+            onChange={visaExpiry => setSettings(s => ({ ...s, visaExpiry }))}
           />
         </label>
         {settings.subclass === '417' && (
-          <label className="flex items-center gap-2 sm:mt-6">
+          <label className="flex min-h-11 items-center gap-3 sm:mt-5">
             <input
               type="checkbox"
+              className="h-5 w-5 flex-shrink-0"
               checked={settings.ukPassport}
               onChange={e => setSettings(s => ({ ...s, ukPassport: e.target.checked }))}
             />
@@ -283,7 +284,7 @@ export default function SpecifiedWorkTracker() {
                   <input className={`${inputCls} mt-1`} value={job.employer} onChange={e => updateJob(job.id, { employer: e.target.value })} />
                 </label>
                 <label className="block">
-                  <span className={labelCls}>Employer ABN</span>
+                  <span className={labelCls}>Employer ABN <span className="text-slate-400 font-normal">(optional)</span></span>
                   <input className={`${inputCls} mt-1`} inputMode="numeric" value={job.abn} onChange={e => updateJob(job.id, { abn: e.target.value })} />
                 </label>
                 <label className="block">
@@ -318,19 +319,22 @@ export default function SpecifiedWorkTracker() {
                 </label>
                 <label className="block">
                   <span className={labelCls}>Start date</span>
-                  <input type="date" className={`${inputCls} mt-1`} value={job.start} onChange={e => updateJob(job.id, { start: e.target.value })} />
+                  <DateInput className={`${inputCls} mt-1`} value={job.start} onChange={start => updateJob(job.id, { start })} />
                 </label>
                 <label className="block">
                   <span className={labelCls}>End date (or planned end)</span>
-                  <input type="date" className={`${inputCls} mt-1`} value={job.end} onChange={e => updateJob(job.id, { end: e.target.value })} />
+                  <DateInput className={`${inputCls} mt-1`} value={job.end} onChange={end => updateJob(job.id, { end })} />
                 </label>
                 <label className="block">
                   <span className={labelCls}>How you worked</span>
                   <select className={`${inputCls} mt-1`} value={job.mode} onChange={e => updateJob(job.id, { mode: e.target.value as WorkMode })}>
-                    <option value="full-time">Full-time (normal full hours for the job)</option>
+                    <option value="full-time">Full-time</option>
                     <option value="part-time">Part-time</option>
                     <option value="volunteer">Volunteer recovery work (declared bushfire or disaster area)</option>
                   </select>
+                  {job.mode === 'full-time' && (
+                    <span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">The normal full hours for that job.</span>
+                  )}
                 </label>
                 {job.mode === 'full-time' && (
                   <label className="block">
@@ -385,7 +389,7 @@ export default function SpecifiedWorkTracker() {
       </div>
 
       {/* Actions */}
-      <div className="flex flex-wrap gap-2">
+      <div className="grid gap-2 sm:flex sm:flex-wrap">
         <button
           type="button"
           onClick={() => setJobs(js => [...js, newJob()])}

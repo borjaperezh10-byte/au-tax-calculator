@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import MoneyKitCard from '@/components/MoneyKitCard';
 
 export const metadata: Metadata = {
     title: 'Australian Tax Guides (2026-27)',
@@ -275,6 +276,7 @@ export default function GuidesIndexPage() {
                 </li>
               ))}
             </ul>
+            {group.heading === 'Working holiday makers' && <MoneyKitCard className="mt-6" />}
           </section>
         ))}
 
