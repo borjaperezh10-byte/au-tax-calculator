@@ -29,7 +29,7 @@ export default function Page() {
       description={DESC}
       badge="Guide · Your pay"
       subtitle="The national minimum wage rose on 1 July 2026. Here is what a full-time, part-time and casual minimum wage worker keeps after tax, worked out with our calculator."
-      updated="November 2026"
+      updated="December 2026"
       quick="From 1 July 2026 the national minimum wage is $1,004.90 a week for a 38-hour week, or $52,254.80 a year. An Australian resident on that wage pays $6,196.44 income tax, less a $216.18 low income tax offset, plus a $1,045.10 Medicare levy. That leaves $45,229.44 a year, or about $869.80 a week. The employer also pays 12% super on top, about $6,270.58 a year."
       keyFacts={[
         'National minimum wage from 1 July 2026: $1,004.90 a week (38 hours) or $26.44 an hour.',
@@ -152,7 +152,7 @@ export default function Page() {
           <li>Your employer withholds tax each pay using the ATO tax tables, which round and spread the year differently.</li>
           <li>A HELP debt adds repayments once your repayment income passes the threshold; the minimum wage is below it in 2026-27.</li>
           <li>Not claiming the tax-free threshold, or having a second job, increases the tax withheld. See <In href="/guides/tax-on-a-second-job">tax on a second job</In>.</li>
-          <li>Award rates, penalty rates and overtime are often higher than the national minimum wage.</li>
+          <li>Award rates, penalty rates and overtime are often higher than the national minimum wage. Junior rates for workers under 21 are lower; if you are under 18, see <In href="/guides/tax-on-a-part-time-job-under-18">tax on a part-time job under 18</In>.</li>
         </ul>
         <p>
           Use the <In href="/">income tax calculator</In> with your own pay, or check each line with{' '}

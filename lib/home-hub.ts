@@ -33,6 +33,7 @@ export const HOME_HUB: HubGroup[] = [
       { href: '/guides/tax-on-unused-annual-leave', label: 'Tax on unused annual leave' },
       { href: '/guides/tax-on-redundancy-pay', label: 'Tax on redundancy pay' },
       { href: '/guides/tax-on-a-second-job', label: 'Tax on a second job' },
+      { href: '/guides/tax-on-a-part-time-job-under-18', label: 'Tax on a job when you are under 18' },
     ],
   },
   {

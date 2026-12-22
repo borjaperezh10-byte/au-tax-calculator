@@ -11,6 +11,15 @@ export const metadata: Metadata = {
 
 const ENTRIES = [
   {
+    date: '22 December 2026',
+    version: '2.19',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'New guide: tax on a part-time job when you are under 18. Wages are taxed at adult rates (excepted income), so a resident pays no income tax on up to $22,866 in 2026-27; weekly withholding with and without the tax-free threshold, a summer job refund example, two jobs at once, and the rule that under-18s only get the super guarantee in a week with more than 30 hours. Linked from the second job and minimum wage guides and the home page guide hub.',
+    ],
+  },
+  {
     date: '18 December 2026',
     version: '2.18',
     label: 'Update',
