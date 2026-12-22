@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
+import { useHandedOffSalary } from '@/lib/salary-handoff';
 import { fmtAUD } from '@/lib/tax';
 
 /* ------------------------------------------------------------------ *
@@ -56,6 +57,7 @@ export default function HecsHelpCalculator() {
   // Realistic example values so the tool shows a working result at rest.
   const [incomeStr, setIncomeStr] = useState('90,000');
   const [balanceStr, setBalanceStr] = useState('25,000');
+  useHandedOffSalary(useCallback((n: number) => setIncomeStr(n.toLocaleString('en-AU')), []));
 
   const income = parseNum(incomeStr);
   const balance = parseNum(balanceStr);

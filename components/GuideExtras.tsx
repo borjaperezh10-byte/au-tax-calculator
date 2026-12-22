@@ -37,15 +37,15 @@ export function GuideShare({ path, title }: { path: string; title: string }) {
           href={l.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full border border-slate-300 dark:border-slate-600 px-3 py-1 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+          className="rounded-full border border-slate-300 dark:border-slate-600 px-3.5 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
         >
           {l.label}
         </a>
       ))}
-      <a href={'mailto:?subject=' + t + '&body=' + u} className="rounded-full border border-slate-300 dark:border-slate-600 px-3 py-1 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+      <a href={'mailto:?subject=' + t + '&body=' + u} className="rounded-full border border-slate-300 dark:border-slate-600 px-3.5 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
         Email
       </a>
-      <CopyLinkButton url={SITE + path} className="rounded-full border border-slate-300 dark:border-slate-600 px-3 py-1 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" />
+      <CopyLinkButton url={SITE + path} className="rounded-full border border-slate-300 dark:border-slate-600 px-3.5 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" />
     </section>
   );
 }

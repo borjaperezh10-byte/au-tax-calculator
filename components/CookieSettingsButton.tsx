@@ -1,8 +1,9 @@
 'use client';
 
-import { OPEN_EVENT } from './ConsentBanner';
+import { ADS_ENABLED, OPEN_EVENT } from './ConsentBanner';
 
 export default function CookieSettingsButton({ className }: { className?: string }) {
+  if (!ADS_ENABLED) return null;
   return (
     <button
       type="button"

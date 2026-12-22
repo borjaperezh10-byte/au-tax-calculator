@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import MoneyKitCard from '@/components/MoneyKitCard';
+import NextSteps from '@/components/NextSteps';
 import SpecifiedWorkTools from '@/components/SpecifiedWorkTools';
 
 export const metadata: Metadata = {
@@ -128,19 +130,35 @@ export default function EightyEightDaysPage() {
 <p>
 <strong className="text-slate-900 dark:text-white">Quick answer:</strong> To qualify for a second Working Holiday visa you need 88 days of specified work in an eligible regional area, and 179 days for a third. The days are calendar days, full-time work counts every day and part-time counts as a proportion, and you cannot finish in less than three calendar months (six for 179 days).
 </p>
+<p>
+For a second visa, the 88 days apply if you finish them and lodge by 28 February 2027. From 1 March 2027 it takes 120 days and an invitation (417 and 462, except UK passport holders). <a href="#transition-check" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">Check whether you make the cutoff</a> or read <a href="/guides/next-year-regional-work-guarantee" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">the Next Year Regional Work Guarantee guide</a>.
+</p>
+<details>
+<summary className="cursor-pointer py-2 text-sm font-semibold text-blue-700 dark:text-blue-300">Postcodes, pay, UK passports and the source</summary>
 <ul className="list-disc pl-5 space-y-1 text-[14px]">
 <li>Your postcode must be on the eligible list for your visa and industry.</li>
 <li>The work must normally be paid under Australian law and awards.</li>
 <li>The tracker leaves out jobs whose industry or postcode does not count for your visa, and shows the earliest end date the 3 or 6 calendar month minimum allows.</li>
 <li>UK passport holders applying for a second or third 417 visa from 1 July 2024 do not need specified work.</li>
-<li>For a second visa, the 88 days apply if you finish them and lodge by 28 February 2027. From 1 March 2027 it takes 120 days and an invitation (417 and 462, except UK passport holders). <a href="#transition-check" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">Check whether you make the cutoff</a> or read <a href="/guides/next-year-regional-work-guarantee" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">the Next Year Regional Work Guarantee guide</a>.</li>
 <li>
 Source: <a href={OFFICIAL_417} target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline">Home Affairs, specified work (417)</a>.
 </li>
 </ul>
+</details>
 </section>
 
 <SpecifiedWorkTools />
+
+        <NextSteps
+          title="Check next"
+          steps={[
+            { href: '/working-holiday-maker', kicker: 'Tax', title: 'Your take-home pay', blurb: 'Working holiday makers pay 15% on the first $45,000. See your own figure.' },
+            { href: '/guides/specified-work-evidence', kicker: 'Evidence', title: 'What to keep for your visa', blurb: 'Payslips, bank statements, references and volunteer letters.' },
+            { href: '/guides/next-year-regional-work-guarantee', kicker: 'From 1 March 2027', title: 'The 120 days and the invitation', blurb: 'Registration, selection rounds and who is exempt.' },
+          ]}
+        />
+
+        <MoneyKitCard />
 
         {/* 88 vs 120 days */}
         <section>

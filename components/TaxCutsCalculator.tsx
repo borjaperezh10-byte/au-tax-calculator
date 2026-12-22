@@ -1,6 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
+import NextSteps from '@/components/NextSteps';
+import { useHandedOffSalary } from '@/lib/salary-handoff';
 import { compareTaxCuts, fmtAUD, type TaxCutYear, type TaxCutYearResult } from '@/lib/tax';
 
 /* ------------------------------------------------------------------ *
@@ -29,6 +31,7 @@ export default function TaxCutsCalculator() {
   const [salaryStr, setSalaryStr] = useState('80,000');
   const [expensesStr, setExpensesStr] = useState('0');
   const [help, setHelp] = useState(false);
+  useHandedOffSalary(useCallback((n: number) => setSalaryStr(n.toLocaleString('en-AU')), []));
 
   const salary = parseNum(salaryStr);
   const workExpenses = parseNum(expensesStr);
@@ -72,6 +75,7 @@ export default function TaxCutsCalculator() {
   }
 
   return (
+    <div className="space-y-6">
     <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 sm:p-6">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
@@ -117,12 +121,12 @@ export default function TaxCutsCalculator() {
             Uniforms, tools, laundry, working from home, car and similar. Leave out union fees, donations
             and tax agent fees: you claim those on top in every year.
           </p>
-          <label className="mt-3 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+          <label className="mt-2 flex min-h-11 items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
             <input
               type="checkbox"
               checked={help}
               onChange={e => setHelp(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300"
+              className="h-5 w-5 rounded border-slate-300"
             />
             I have a HECS-HELP debt
           </label>
@@ -197,6 +201,14 @@ export default function TaxCutsCalculator() {
         {help &&
           ' HELP is shown apart because it pays off your own debt. The 2027–28 repayment uses the 2026–27 thresholds, as the new ones are not published yet.'}
       </p>
+    </div>
+    <NextSteps
+      steps={[
+        { href: '/', salary, kicker: 'Take-home pay', title: 'See your full pay breakdown', blurb: 'This salary per week, fortnight and month, with super and salary sacrifice.' },
+        { href: '/hecs-help-repayment', salary, kicker: 'HECS-HELP', title: 'Work out your repayment', blurb: 'The yearly repayment on this income and how long your loan would take to clear.' },
+        { href: '/guides/instant-1000-work-deduction', kicker: 'Guide', title: 'The $1,000 work deduction', blurb: 'Who can claim it and when your actual expenses are worth more.' },
+      ]}
+    />
     </div>
   );
 }
