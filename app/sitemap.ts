@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { SALARY_PAGES_INDEXED } from '@/lib/tax';
+import { HOURLY_PAGES, SALARY_PAGES_INDEXED } from '@/lib/tax';
 
 const BASE_URL = 'https://www.auincometax.com';
 
@@ -21,6 +21,7 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   { path: '/working-holiday-maker', updated: '2026-12-22', freq: 'monthly', priority: 0.9 },
   { path: '/88-days-calculator', updated: '2026-12-22', freq: 'monthly', priority: 0.9 },
   { path: '/payday-super-calculator', updated: '2026-12-18', freq: 'monthly', priority: 0.9 },
+  { path: '/hourly-to-salary-calculator', updated: '2026-12-22', freq: 'monthly', priority: 0.9 },
   { path: '/hecs-help-repayment', updated: '2026-12-22', freq: 'yearly', priority: 0.9 },
   { path: '/leaving-australia-money-kit', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
 
@@ -30,7 +31,7 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   { path: '/weekly-tax-table', updated: '2026-12-17', freq: 'yearly', priority: 0.9 },
   { path: '/salary-table', updated: '2026-11-30', freq: 'yearly', priority: 0.8 },
   { path: '/glossary', updated: '2026-12-15', freq: 'monthly', priority: 0.8 },
-  { path: '/methodology', updated: '2026-12-15', freq: 'monthly', priority: 0.8 },
+  { path: '/methodology', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
 
   // Guides hub
   { path: '/guides', updated: '2026-12-22', freq: 'weekly', priority: 0.9 },
@@ -84,8 +85,11 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   { path: '/tax-disclaimer', updated: '2026-11-05', freq: 'yearly', priority: 0.4 },
 ];
 
-/** Salary pages share one template; their figures last changed on 13 November 2026. */
-const SALARY_PAGES_UPDATED = '2026-11-13';
+/** Salary pages share one template; their content last changed on 22 December 2026. */
+const SALARY_PAGES_UPDATED = '2026-12-22';
+
+/** Hourly rate pages (/hourly/NN). */
+const HOURLY_PAGES_UPDATED = '2026-12-22';
 
 const date = (d: string) => new Date(`${d}T00:00:00Z`);
 
@@ -104,5 +108,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...pages, ...salaryUrls];
+  const hourlyUrls = HOURLY_PAGES.map(rate => ({
+    url: `${BASE_URL}/hourly/${rate}`,
+    lastModified: date(HOURLY_PAGES_UPDATED),
+    changeFrequency: 'yearly' as const,
+    priority: 0.7,
+  }));
+
+  return [...pages, ...salaryUrls, ...hourlyUrls];
 }

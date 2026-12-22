@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { HOURLY_PAGES } from '@/lib/tax';
 import GuideArticle, { B, Callout, Ext, GuideSection, In, SimpleTable } from '@/components/GuideArticle';
 
 const PATH = '/guides/minimum-wage-after-tax';
@@ -62,6 +63,7 @@ export default function Page() {
       ]}
       related={[
         { href: '/', label: 'Income tax calculator' },
+        { href: '/hourly-to-salary-calculator', label: 'Hourly to salary calculator' },
         { href: '/salary/50000', label: '$50,000 after tax' },
         { href: '/guides/how-to-read-your-payslip', label: 'How to read your payslip' },
         { href: '/guides/marginal-vs-effective-tax-rate', label: 'Marginal vs effective tax rate' },
@@ -134,7 +136,18 @@ export default function Page() {
         <p className="text-xs text-slate-400">
           Worked out with our calculator&rsquo;s 2026-27 settings. In the part-time example the full $700 low income tax
           offset applies and income is below the calculator&rsquo;s Medicare levy low-income threshold, so no levy is
-          charged. Real hours usually vary across a year.
+          charged. The casual example assumes 52 paid weeks. Real hours usually vary across a year.
+        </p>
+        <p>
+          On a different rate? The <In href="/hourly-to-salary-calculator">hourly to salary calculator</In> separates the
+          casual loading and lets you set the weeks you work. There are also worked pages for{' '}
+          {HOURLY_PAGES.map((r, i) => (
+            <span key={r}>
+              {i > 0 && (i === HOURLY_PAGES.length - 1 ? ' and ' : ', ')}
+              <In href={`/hourly/${r}`}>${r}</In>
+            </span>
+          ))}{' '}
+          an hour.
         </p>
       </GuideSection>
 

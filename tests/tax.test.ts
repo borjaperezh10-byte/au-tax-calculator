@@ -326,3 +326,49 @@ test('transition: visa expiry, no hours, after the cutoff and bad input', () => 
   assert.equal(check({ lodgeDate: '2026-12-21' }), null);
   assert.equal(check({ fullTimeHours: 0 }), null);
 });
+
+test('hourly pay: permanent full time matches the salary calculator', async () => {
+  const { calcHourlyPay } = await import('../lib/tax.ts');
+  const r = calcHourlyPay({ rate: 30, hoursPerWeek: 38, weeksPaid: 52, casual: false, residency: 'resident', hecs: false });
+  assert.equal(r.annual.grossIncome, 59_280);
+  // By hand: tax 4,020 + 30% x 14,280 = 8,304; LITO 325 - 1.5% x 14,280 = 110.80; levy 1,185.60
+  assert.equal(r.annual.netIncome.toFixed(2), '49901.20');
+  assert.equal(r.netWeek.toFixed(2), '959.64');
+  assert.equal(r.netHour.toFixed(2), '25.25');
+  assert.equal(r.superYear.toFixed(2), '7113.60');
+  assert.equal(r.loadingPerHour, 0);
+});
+
+test('hourly pay: casual loading added on top or taken out of the rate', async () => {
+  const { calcHourlyPay, MIN_WAGE_HOURLY_2627, MIN_WAGE_CASUAL_HOURLY_2627 } = await import('../lib/tax.ts');
+  const base = { hoursPerWeek: 38, weeksPaid: 48, casual: true, residency: 'resident' as const, hecs: false };
+  const onTop = calcHourlyPay({ ...base, rate: 28 });
+  const included = calcHourlyPay({ ...base, rate: 35, loadingIncluded: true });
+  assert.equal(onTop.paidRate, 35);
+  assert.equal(included.baseRate, 28);
+  assert.equal(included.loadingPerHour, 7);
+  assert.equal(onTop.annual.netIncome, included.annual.netIncome);
+  assert.equal(onTop.annual.grossIncome, 63_840);
+  // Fair Work: the casual minimum is the minimum wage plus 25%
+  assert.equal((MIN_WAGE_HOURLY_2627 * 1.25).toFixed(2), MIN_WAGE_CASUAL_HOURLY_2627.toFixed(2));
+});
+
+test('hourly pay: working holiday rates, super cap and empty inputs', async () => {
+  const { calcHourlyPay } = await import('../lib/tax.ts');
+  const base = { casual: false, residency: 'resident' as const, hecs: false };
+  const whm = calcHourlyPay({ ...base, rate: 30, hoursPerWeek: 38, weeksPaid: 26, residency: 'working-holiday' });
+  assert.equal(whm.annual.netIncome.toFixed(2), (29_640 * 0.85).toFixed(2));
+  assert.equal(calcHourlyPay({ ...base, rate: 200, hoursPerWeek: 38, weeksPaid: 52 }).superYear, 270_830 * 0.12);
+  const empty = calcHourlyPay({ ...base, rate: 0, hoursPerWeek: 0, weeksPaid: 0 });
+  assert.equal(empty.netHour, 0);
+  assert.equal(empty.netWeek, 0);
+});
+
+test('earnings percentile: ABS points are exact and the ends return null', async () => {
+  const { approxEarningsPercentile } = await import('../lib/tax.ts');
+  assert.equal(approxEarningsPercentile(1_425 * 52), 50);
+  assert.equal(approxEarningsPercentile(3_000 * 52), 90);
+  assert.equal(Math.round(approxEarningsPercentile(90_000)!), 61);
+  assert.equal(approxEarningsPercentile(20_000), null);
+  assert.equal(approxEarningsPercentile(200_000), null);
+});

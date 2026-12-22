@@ -677,6 +677,107 @@ export function payTableAmounts(period: PayPeriod): number[] {
   return out;
 }
 
+// ─── HOURLY PAY (permanent and casual) ────────────────────────────────────────
+// Sources (checked 22 December 2026):
+// - Fair Work Ombudsman, minimum wage increase (1 July 2026): $26.44 an hour, $33.05 casual
+//   (25% loading included), $25.74 entry-level award rate for up to the first six months.
+// - Fair Work Ombudsman, National Employment Standards: 38-hour week, 4 weeks of paid annual
+//   leave and 10 days of paid sick and carer's leave for permanent staff, not for casuals.
+
+export const MIN_WAGE_HOURLY_2627 = 26.44;
+export const MIN_WAGE_CASUAL_HOURLY_2627 = 33.05;
+export const MIN_WAGE_ENTRY_HOURLY_2627 = 25.74;
+export const CASUAL_LOADING = 0.25;
+export const FULL_TIME_HOURS = 38;
+/** Paid weeks assumed for a casual who takes the four weeks off a permanent worker gets paid. */
+export const CASUAL_DEFAULT_WEEKS = 48;
+
+export interface HourlyPayInput {
+  /** Hourly rate before tax. */
+  rate: number;
+  hoursPerWeek: number;
+  /** Weeks paid in the year: 52 for permanent staff (leave is paid), usually fewer for casuals. */
+  weeksPaid: number;
+  casual: boolean;
+  /** Casuals only: true when `rate` already contains the 25% loading. */
+  loadingIncluded?: boolean;
+  residency: ResidencyType;
+  hecs: boolean;
+}
+
+export interface HourlyPayResult {
+  /** Hourly rate actually paid, casual loading included. */
+  paidRate: number;
+  /** Rate without the casual loading (same as paidRate for permanent staff). */
+  baseRate: number;
+  loadingPerHour: number;
+  grossWeek: number;
+  hoursPaid: number;
+  annual: TaxResult;
+  /** Take-home pay for each hour paid. */
+  netHour: number;
+  /** Take-home pay in a week that is paid. */
+  netWeek: number;
+  netFortnight: number;
+  /** Year's take-home divided by 12. */
+  netMonth: number;
+  /** 12% super guarantee, up to the maximum contributions base. */
+  superYear: number;
+}
+
+/** Yearly tax on an hourly rate, spread over the hours and weeks that are paid. */
+export function calcHourlyPay(i: HourlyPayInput): HourlyPayResult {
+  const rate = pos(i.rate);
+  const hours = pos(i.hoursPerWeek);
+  const weeks = Math.min(52, pos(i.weeksPaid));
+  const paidRate = i.casual && !i.loadingIncluded ? rate * (1 + CASUAL_LOADING) : rate;
+  const baseRate = i.casual ? paidRate / (1 + CASUAL_LOADING) : rate;
+  const grossWeek = paidRate * hours;
+  const annual = calculate(grossWeek * weeks, i.residency, i.hecs, true);
+  const hoursPaid = hours * weeks;
+  return {
+    paidRate,
+    baseRate,
+    loadingPerHour: paidRate - baseRate,
+    grossWeek,
+    hoursPaid,
+    annual,
+    netHour: hoursPaid > 0 ? annual.netIncome / hoursPaid : 0,
+    netWeek: weeks > 0 ? annual.netIncome / weeks : 0,
+    netFortnight: weeks > 0 ? (annual.netIncome / weeks) * 2 : 0,
+    netMonth: annual.netIncome / 12,
+    superYear: Math.min(annual.grossIncome, MAX_CONTRIBUTION_BASE_2627) * SUPER_GUARANTEE_RATE,
+  };
+}
+
+/** Hourly rates that have their own page (/hourly/NN). */
+export const HOURLY_PAGES = [25, 28, 30, 32, 35, 40, 45, 50];
+
+// ─── WHERE A SALARY SITS (ABS Employee earnings, August 2025) ────────────────
+// Source: ABS, Employee earnings, August 2025 (released 12 December 2025, latest available on
+// 22 December 2026). Weekly earnings before tax in the main job, all employees including
+// part-time. The full-time median is $1,741 a week and the median hourly rate $42.90.
+export const ABS_WEEKLY_PERCENTILES: readonly (readonly [number, number])[] = [
+  [10, 450], [25, 900], [50, 1_425], [75, 2_127], [90, 3_000],
+];
+export const ABS_MEDIAN_WEEKLY_ALL = 1_425;
+export const ABS_MEDIAN_WEEKLY_FULL_TIME = 1_741;
+export const ABS_MEDIAN_HOURLY = 42.9;
+
+/**
+ * Approximate percentile of a yearly salary among all employees, as a straight line between
+ * the percentiles the ABS publishes. Null outside the 10th to 90th range, where it has no data.
+ */
+export function approxEarningsPercentile(annual: number): number | null {
+  const weekly = annual / 52;
+  for (let k = 1; k < ABS_WEEKLY_PERCENTILES.length; k++) {
+    const [p0, w0] = ABS_WEEKLY_PERCENTILES[k - 1];
+    const [p1, w1] = ABS_WEEKLY_PERCENTILES[k];
+    if (weekly >= w0 && weekly <= w1) return p0 + ((weekly - w0) / (w1 - w0)) * (p1 - p0);
+  }
+  return null;
+}
+
 // ─── PAYDAY SUPER (from 1 July 2026) ──────────────────────────────────────────
 // Sources (checked 17 December 2026):
 // - ATO, What payments are qualifying earnings (updated 2 September 2026)
