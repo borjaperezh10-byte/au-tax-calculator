@@ -103,6 +103,7 @@ export type Cluster = (typeof CLUSTERS)[number];
 export const CALCULATOR_PATHS = new Set([
   '/',
   '/hecs-help-repayment',
+  '/hourly-to-salary-calculator',
   '/88-days-calculator',
   '/salary-table',
   '/tax-brackets',
