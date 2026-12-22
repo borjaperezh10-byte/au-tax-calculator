@@ -9,6 +9,13 @@ const ADSENSE_SRC =
   'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8059094828506918';
 export const OPEN_EVENT = 'open-consent-settings';
 
+/**
+ * The site shows no ads yet, so there is nothing to ask consent for. While this is false no
+ * banner appears and no AdSense script loads. Set it to true the day ads go live: the banner
+ * and the "Cookie settings" link in the footer come back.
+ */
+export const ADS_ENABLED: boolean = false;
+
 function readChoice(): 'granted' | 'denied' | null {
   try {
     const v = localStorage.getItem(STORAGE_KEY);
@@ -42,7 +49,7 @@ export default function ConsentBanner() {
   useEffect(() => installEventTracking(), []);
 
   useEffect(() => {
-    if (isAdmin) return;
+    if (isAdmin || !ADS_ENABLED) return;
     const choice = readChoice();
     if (choice === 'granted') loadAdSense();
     // Deferred so the banner is decided after hydration (no server/client mismatch).
