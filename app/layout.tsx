@@ -116,12 +116,14 @@ export const metadata: Metadata = {
 };
 
 
+// The first two fit on a phone; the rest appear from the md breakpoint up.
 const TRUST_SIGNALS = [
   'Updated for FY 2026–27',
   'Rates sourced from the ATO',
   'Free calculators, no signup',
   'No income data stored',
 ];
+const TRUST_SIGNALS_ON_PHONES = 2;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -172,23 +174,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   Two color variants swapped by theme for contrast — the artwork's
                   navy text is unreadable on a dark header, so a light-text version
                   renders in dark mode instead of recoloring via CSS filters. */}
-              <Image src="/logo-header.png" alt="AU Income Tax — Calculate with confidence" width={211} height={56} loading="eager" className="h-[56px] w-auto flex-shrink-0 dark:hidden" />
-              <Image src="/logo-header-dark.png" alt="AU Income Tax — Calculate with confidence" width={211} height={56} className="h-[56px] w-auto flex-shrink-0 hidden dark:block" />
+              <Image src="/logo-header.png" alt="AU Income Tax — Calculate with confidence" width={211} height={56} loading="eager" className="h-12 sm:h-14 w-auto flex-shrink-0 dark:hidden" />
+              <Image src="/logo-header-dark.png" alt="AU Income Tax — Calculate with confidence" width={211} height={56} className="h-12 sm:h-14 w-auto flex-shrink-0 hidden dark:block" />
             </a>
             <nav aria-label="Main navigation" className="hidden md:block">
               <SiteNav groups={NAV_GROUPS} links={NAV_TOP_LINKS} />
             </nav>
             <div className="flex items-center gap-1">
-              <MobileNav groups={NAV_GROUPS} links={NAV_TOP_LINKS} />
               <ThemeToggle />
+              <MobileNav groups={NAV_GROUPS} links={NAV_TOP_LINKS} />
             </div>
           </div>
 
           {/* Trust bar — verifiable claims only, each backed by a page on the site (Methodology / Privacy Policy) */}
           <div className="border-t border-slate-100 dark:border-slate-700/60 bg-slate-50/80 dark:bg-slate-900/40">
-            <div className="max-w-5xl mx-auto px-4 py-2 flex items-center gap-x-5 gap-y-1 overflow-x-auto overflow-y-hidden flex-nowrap">
-              {TRUST_SIGNALS.map(signal => (
-                <span key={signal} className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap flex-shrink-0">
+            <div className="max-w-5xl mx-auto px-4 py-2 flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-5">
+              {TRUST_SIGNALS.map((signal, i) => (
+                <span key={signal} className={`${i < TRUST_SIGNALS_ON_PHONES ? 'inline-flex' : 'hidden md:inline-flex'} items-center gap-1 sm:gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap`}>
                   <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="flex-shrink-0 text-emerald-500">
                     <circle cx="6" cy="6" r="6" fill="currentColor" />
                     <path d="M3.5 6.2L5.2 7.8L8.5 4.2" stroke="white" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
@@ -283,7 +285,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <a href="/about" className="font-semibold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400">
                   Borja Pérez
                 </a>
-                . Calculations are documented in full on our{' '}
+                , who is not a tax agent. Rates come from official tables and calculations are documented in full on our{' '}
                 <a href="/methodology" className="text-blue-500 hover:underline">methodology page</a>.
               </p>
               <p className="text-xs text-slate-400">
