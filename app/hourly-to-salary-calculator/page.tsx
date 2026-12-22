@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Fragment } from 'react';
 import HourlyPayCalculator from '@/components/HourlyPayCalculator';
+import Infographic from '@/components/Infographic';
 import { calcHourlyPay, CASUAL_DEFAULT_WEEKS, fmtAUD, HOURLY_PAGES } from '@/lib/tax';
 import { socialMeta } from '@/lib/site';
 
@@ -158,6 +159,12 @@ export default function HourlyToSalaryPage() {
             Australian resident, permanent job paid 52 weeks, tax-free threshold claimed, no HELP debt, no deductions.
           </p>
         </section>
+
+        <Infographic
+          file="hourly-rate-after-tax-australia-2026-27"
+          alt="Weekly take-home pay in Australia for 38 hours in 2026–27: $25 an hour is $833, $30 is $960, $35 is $1,087, $40 is $1,216, $45 is $1,345 and $50 is $1,474, with the 12% super paid on top of each."
+          caption="Hourly rates from $25 to $50 as weekly take-home pay, with the 12% super on top."
+        />
 
         <section>
           <h2 className={H2}>Casual or permanent: is the 25% loading worth it?</h2>

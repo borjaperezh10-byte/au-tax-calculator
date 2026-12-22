@@ -58,6 +58,7 @@ export const SEO_MILESTONES: Milestone[] = [
   { date: '2026-12-22', label: 'Hourly to salary calculator and 8 hourly rate pages', type: 'tool', url: '/hourly-to-salary-calculator' },
   { date: '2026-12-22', label: 'Free calculator widgets for other sites', type: 'tool', url: '/free-tax-calculator-widget' },
   { date: '2026-12-22', label: 'Salary pages: good salary and HELP comparison', type: 'update' },
+  { date: '2026-12-22', label: 'Infographics on 6 pages', type: 'update' },
 ];
 
 /** Milestones whose date falls inside [start, end] (inclusive, YYYY-MM-DD), oldest first. */
