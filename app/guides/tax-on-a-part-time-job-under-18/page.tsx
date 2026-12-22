@@ -17,6 +17,8 @@ const ATO_SUPER =
 const ATO_NLA =
   'https://www.ato.gov.au/individuals-and-families/your-tax-return/how-to-lodge-your-tax-return/lodge-a-non-lodgment-advice';
 const ATO_TFN = 'https://www.ato.gov.au/individuals-and-families/tax-file-number/apply-for-a-tfn/australian-residents-tfn-application';
+const ATO_TFN_EMPLOYER =
+  'https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/payg-withholding/payments-you-need-to-withhold-from/payments-to-employees/tax-file-number-and-withholding-declarations';
 const ATO_LI_2026_18 = 'https://www.ato.gov.au/law/view/pdf/ldt/li2026-018.pdf';
 const FWO_MIN_WAGES = 'https://www.fairwork.gov.au/pay-and-wages/minimum-wages';
 const APH_YOUNG_WORKERS = 'https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Economics/SuperAmendFairWork2026';
@@ -88,14 +90,15 @@ export default function Page() {
       ]}
       disclaimer={
         <p>
-          This guide is general information about the 2026-27 income year for Australian residents. Sources, checked 21
+          This guide is general information about the 2026-27 income year for Australian residents. Sources, checked 22
           December 2026: ATO <Ext href={ATO_MINORS}>your income if you are under 18</Ext> (updated 8 June 2026),{' '}
           <Ext href={ATO_MINOR_RATES}>tax rates if you are under 18</Ext> (2025-26 rates, updated 1 June 2026),{' '}
           <Ext href={ATO_RATES}>resident tax rates</Ext> (updated 13 August 2026),{' '}
           <Ext href={ATO_LITO}>low income tax offset</Ext> (updated 1 December 2026),{' '}
           <Ext href={ATO_SUPER}>super from your employer</Ext> (updated 1 July 2026),{' '}
           <Ext href={ATO_NLA}>non-lodgment advice</Ext> (updated 31 August 2026),{' '}
-          <Ext href={ATO_TFN}>TFN applications for residents</Ext> (updated 22 June 2026) and the withholding schedules
+          <Ext href={ATO_TFN}>TFN applications for residents</Ext> (updated 22 June 2026),{' '}
+          <Ext href={ATO_TFN_EMPLOYER}>TFN declarations for employers</Ext> (updated 11 June 2025) and the withholding schedules
           in <Ext href={ATO_LI_2026_18}>LI 2026/18</Ext> (from 1 July 2026). Withholding and tax figures come from our
           calculator, as described in our{' '}
           <a href="/methodology" className="text-blue-500 hover:underline">methodology</a>. It is not tax advice. See our{' '}
@@ -238,7 +241,9 @@ export default function Page() {
           <li>
             <B>Tax file number.</B> Free at any age. From 15 you can apply online with a myID at Strong identity strength;
             otherwise use the online form and finish at a participating Australia Post outlet within 30 days, or post the
-            paper form. Allow 28 days. Without a TFN your employer has to withhold far more tax.
+            paper form. Allow 28 days. If you have not given your employer a TFN declaration while you are under 18,{' '}
+            <Ext href={ATO_TFN_EMPLOYER}>nothing is withheld</Ext> on pay of up to $350 a week ($700 a fortnight or $1,517 a
+            month). Above that, with no TFN and no application under way, the employer must withhold at the top rate.
           </li>
           <li>
             <B>Junior pay rates.</B> Many awards pay a percentage of the adult rate under 21. Check yours with the{' '}

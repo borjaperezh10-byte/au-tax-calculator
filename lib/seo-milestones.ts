@@ -50,6 +50,7 @@ export const SEO_MILESTONES: Milestone[] = [
   { date: '2026-12-17', label: 'Home page guide hub, Popular guides footer, real sitemap dates', type: 'tech', url: '/' },
   { date: '2026-12-17', label: 'Fortnightly and weekly tax tables', type: 'tool', url: '/fortnightly-tax-table' },
   { date: '2026-12-18', label: 'Low income super tax offset (LISTO) guide', type: 'guide', url: '/guides/low-income-super-tax-offset' },
+  { date: '2026-12-22', label: 'Tax on a part-time job under 18 guide', type: 'guide', url: '/guides/tax-on-a-part-time-job-under-18' },
 ];
 
 /** Milestones whose date falls inside [start, end] (inclusive, YYYY-MM-DD), oldest first. */

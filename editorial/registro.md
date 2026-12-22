@@ -2,6 +2,7 @@
 
 | Fecha | URL | Tipo | PR | Difusión |
 |---|---|---|---|---|
+| 2026-12-22 | /guides/tax-on-a-part-time-job-under-18 | Guía nueva (también enlaces desde las guías de segundo empleo y salario mínimo, y el hub de portada) | #23 | pendiente |
 | 2026-12-18 | /payday-super-calculator y /guides/qualifying-earnings-payday-super | Herramienta y guía nuevas (también actualización de /guides/payday-super; Tarea 1.3 del plan maestro) | #20 | X: hecho 2026-12-21 02:33 Madrid, /guides/qualifying-earnings-payday-super (https://x.com/2105577329778950144/status/2134824425379733680); Pinterest: hecho 2026-12-19, /payday-super-calculator (https://www.pinterest.com/pin/1134344224965316287) |
 | 2026-12-18 | /guides/low-income-super-tax-offset | Guía nueva (LISTO: $500 ahora, $810 desde 2027-28; enlazada desde la guía WATO y el hub de portada) | #16 | X: hecho 2026-12-21 02:19 Madrid (https://x.com/2105577329778950144/status/2134820907839312268); Pinterest: hecho 2026-12-18 (https://www.pinterest.com/pin/1134344224965233161) |
 | 2026-12-17 | /fortnightly-tax-table y /weekly-tax-table | Herramienta nueva (tablas PAYG 2026-27 con fórmulas ATO; enlaces desde /tax-brackets, 2 guías, portada y menú; Tarea 1.2 del plan maestro) | #18 | X: hecho 2026-12-21 02:47 Madrid, /fortnightly-tax-table (https://x.com/2105577329778950144/status/2134827952126693428); Pinterest: hecho 2026-12-18, /fortnightly-tax-table (https://www.pinterest.com/pin/1134344224965233163); /weekly-tax-table sin post propio |
