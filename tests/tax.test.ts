@@ -213,3 +213,64 @@ test('admin: external referrers', () => {
   assert.equal(isExternalReferrer('www.reddit.com'), true);
   assert.equal(isExternalReferrer('bing.com'), true);
 });
+
+// ---- 2027 transition check (lib/transition-check.ts) ----
+import { checkTransition, type TransitionInput } from '../lib/transition-check.ts';
+
+const TODAY = '2026-12-22'; // 68 days before 28 February 2027
+const base: TransitionInput = {
+  daysDone: 45, hoursPerWeek: 38, fullTimeHours: 38, lodgeDate: '2027-02-28', firstDay: '', visaExpiry: '',
+};
+const check = (patch: Partial<TransitionInput>, today = TODAY) => checkTransition({ ...base, ...patch }, today);
+
+test('transition: full-time worker makes the 88-day cutoff', () => {
+  const r = check({});
+  assert.equal(r?.verdict, 'on-track');
+  assert.equal(r?.finish88, '2027-02-03'); // 43 more days
+  assert.equal(r?.remaining120, 75);
+  assert.equal(r?.daysByCutoff, 113);
+});
+
+test('transition: exactly 88 on 28 February is in, one day short is out', () => {
+  assert.equal(check({ daysDone: 20 })?.finish88, '2027-02-28');
+  assert.equal(check({ daysDone: 20 })?.verdict, 'on-track');
+  assert.equal(check({ daysDone: 19 })?.verdict, 'needs-120');
+  assert.equal(check({ daysDone: 19 })?.daysByCutoff, 87);
+});
+
+test('transition: Home Affairs example, 88 days done need 32 more for 120', () => {
+  const r = check({ daysDone: 88, lodgeDate: '2027-03-01' });
+  assert.equal(r?.verdict, 'move-date');
+  assert.equal(r?.remaining88, 0);
+  assert.equal(r?.remaining120, 32);
+});
+
+test('transition: planned date before the days are complete', () => {
+  assert.equal(check({ lodgeDate: '2027-02-02' })?.verdict, 'move-date');
+  assert.equal(check({ lodgeDate: '2027-02-03' })?.verdict, 'on-track');
+});
+
+test('transition: part-time counts in proportion and overtime adds nothing', () => {
+  const half = check({ hoursPerWeek: 19 });
+  assert.equal(half?.daysByCutoff, 79);
+  assert.equal(half?.verdict, 'needs-120');
+  assert.equal(check({ hoursPerWeek: 60 })?.finish88, check({})?.finish88);
+});
+
+test('transition: three calendar month minimum', () => {
+  const held = check({ daysDone: 20, firstDay: '2026-12-03' });
+  assert.equal(held?.finish88, '2027-03-02');
+  assert.equal(held?.verdict, 'needs-120');
+  assert.equal(held?.heldByMinimumPeriod, true);
+  assert.equal(check({ daysDone: 22, firstDay: '2026-12-01' })?.verdict, 'on-track');
+});
+
+test('transition: visa expiry, no hours, after the cutoff and bad input', () => {
+  assert.equal(check({ visaExpiry: '2027-02-10' })?.expiresBefore120, true);
+  assert.equal(check({ visaExpiry: '2027-02-10' })?.expiresBefore88, false);
+  assert.equal(check({ hoursPerWeek: 0 })?.finish88, null);
+  assert.equal(check({ hoursPerWeek: 0 })?.verdict, 'needs-120');
+  assert.equal(check({ daysDone: 100, lodgeDate: '2027-03-10' }, '2027-03-01')?.verdict, 'needs-120');
+  assert.equal(check({ lodgeDate: '2026-12-21' }), null);
+  assert.equal(check({ fullTimeHours: 0 }), null);
+});
