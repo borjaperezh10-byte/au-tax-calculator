@@ -12,6 +12,19 @@ export const metadata: Metadata = {
 const ENTRIES = [
   {
     date: '22 December 2026',
+    version: '2.27',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'Hourly to salary calculator: new layout with your take-home pay beside the form, quick buttons for common rates and the legal minimum. The figures are calculated as before.',
+      'Tax cuts calculator: quick salary and expense buttons, and take-home pay for each year.',
+      'Guides page: search box, topic filters and two columns.',
+      'Payday Super guide: a small calculator for the 12% super on one pay and the date your fund must receive it.',
+      'Guides on wide screens: an index of the page and the matching calculator beside the text.',
+    ],
+  },
+  {
+    date: '22 December 2026',
     version: '2.26',
     label: 'Update',
     labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
