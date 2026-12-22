@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import HecsHelpCalculator from '@/components/HecsHelpCalculator';
+import Infographic from '@/components/Infographic';
 
 export const metadata: Metadata = {
   title: 'HECS-HELP Repayment Calculator 2026-27',
@@ -116,6 +117,12 @@ export default function HecsHelpPage() {
             . These thresholds are indexed each year in line with average weekly earnings.
           </p>
         </section>
+
+        <Infographic
+          file="hecs-help-repayments-2026-27"
+          alt="HECS-HELP repayments for 2026–27: nothing up to $69,528, then 15c for each $1 above it. Yearly repayment on $70,000 is $71, on $80,000 $1,571, on $90,000 $3,071, on $100,000 $4,571 and on $120,000 $7,571."
+          caption="Compulsory HECS-HELP repayments for 2026–27, per year and per fortnight."
+        />
 
         {/* What counts as repayment income */}
         <section>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import GuideArticle, { B, Callout, Ext, GuideSection, In, SimpleTable } from '@/components/GuideArticle';
+import Infographic from '@/components/Infographic';
 
 const PATH = '/guides/qualifying-earnings-payday-super';
 const TITLE = 'Qualifying Earnings (QE) for Payday Super (2026-27)';
@@ -134,6 +135,12 @@ export default function Page() {
           summary of the ordinary time earnings rules; the ATO&rsquo;s tables are common examples, not a complete list.
         </p>
       </GuideSection>
+
+      <Infographic
+        file="payday-super-qualifying-earnings-2026-27"
+        alt="What counts as qualifying earnings for the 12% super guarantee: ordinary pay, casual loading, commissions, bonuses, leave taken and salary sacrificed to super. Overtime, reimbursements, unused leave paid out, redundancy pay and parental leave do not count. Super is due within 7 business days of payday."
+        caption="Qualifying earnings at a glance. Super must reach the fund within 7 business days of payday."
+      />
 
       <GuideSection title="Example 1: casual hospitality worker">
         <p>

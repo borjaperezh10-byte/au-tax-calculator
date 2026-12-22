@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import GuideArticle, { B, Callout, Ext, GuideSection, In, SimpleTable } from '@/components/GuideArticle';
+import Infographic from '@/components/Infographic';
 
 const PATH = '/guides/next-year-regional-work-guarantee';
 const TITLE = 'Next Year Regional Work Guarantee: 2nd and 3rd Working Holiday Visa Changes';
@@ -188,6 +189,12 @@ export default function Page() {
           not spelled out the equivalent for the 120 days, so we would plan for four.
         </p>
       </GuideSection>
+
+      <Infographic
+        file="working-holiday-australia-88-vs-120-days-2027"
+        alt="Working holiday visa timeline: registration opened on 1 December 2026, first invitation round in mid-January 2027, last day to apply with 88 days on 28 February 2027, and 120 days plus an invitation from 1 March 2027. Working holiday tax is 15% up to $45,000: earn $30,000 and keep $25,500."
+        caption="88 or 120 days for a second working holiday visa, and what you keep after tax in 2026–27."
+      />
 
       <GuideSection title="What changes for the third visa">
         <p>

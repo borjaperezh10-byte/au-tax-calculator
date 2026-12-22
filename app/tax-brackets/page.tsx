@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { socialMeta } from '@/lib/site';
+import Infographic from '@/components/Infographic';
 import { calculate, fmtAUD, SALARY_PAGES } from '@/lib/tax';
 
 export const metadata: Metadata = {
@@ -154,6 +155,12 @@ export default function TaxBracketsPage() {
             Low Income Tax Offset (LITO) up to $700 reduces tax payable for incomes below $66,667.
           </p>
         </section>
+
+        <Infographic
+          file="australian-tax-brackets-2026-27-and-2027-28"
+          alt="Australian resident tax brackets for 2026–27 and from 1 July 2027: nil to $18,200, then 15% falling to 14% up to $45,000, 30% to $135,000, 37% to $190,000 and 45% above. Plus the 2% Medicare levy and a low income tax offset of up to $700."
+          caption="Resident tax brackets for 2026–27 and 2027–28 on one page. The 14% rate starts on 1 July 2027."
+        />
 
         {/* Non-resident brackets */}
         <section>

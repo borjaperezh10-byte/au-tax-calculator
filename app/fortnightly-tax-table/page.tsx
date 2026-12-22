@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { socialMeta } from '@/lib/site';
 import PayTaxTable from '@/components/PayTaxTable';
+import Infographic from '@/components/Infographic';
 
 const PATH = '/fortnightly-tax-table';
 const TITLE = 'Fortnightly Tax Table Australia 2026–27 | PAYG Take-Home Pay';
@@ -98,6 +99,12 @@ export default function FortnightlyTaxTablePage() {
           </p>
           <PayTaxTable period="fortnightly" />
         </section>
+
+        <Infographic
+          file="fortnightly-pay-after-tax-australia-2026-27"
+          alt="Fortnightly take-home pay in Australia for 2026–27, for salaries from $50,000 to $150,000, with and without a HECS debt. For example, $80,000 a year is $2,455 a fortnight, or $2,395 with HECS, and $100,000 is $2,978, or $2,802 with HECS."
+          caption="Take-home pay per fortnight by yearly salary, for a resident who claims the tax-free threshold."
+        />
 
         <section>
           <h2 className={H2}>Withholding is not your final tax</h2>
