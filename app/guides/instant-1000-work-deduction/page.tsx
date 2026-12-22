@@ -104,7 +104,8 @@ a: 'No. The ATO lists gifts and donations, the cost of managing your tax affairs
           <li>You must be an individual and an <B>Australian resident for tax purposes</B>.</li>
           <li>
             You must earn <B>assessable labour income</B>, such as salary and wages, director fees or parental leave
-            pay. If you only earn other income, such as dividends or business income, it does not apply.
+            pay. If you only earn other income, such as dividends or business income, it does not apply. If you
+            work on an ABN, see <In href="/guides/sole-trader-abn-tax-and-super-guide">sole trader tax and super</In>.
           </li>
           <li>
             The maximum is the <B>lower of $1,000 or your total assessable labour income</B>. With $400 of wages, the

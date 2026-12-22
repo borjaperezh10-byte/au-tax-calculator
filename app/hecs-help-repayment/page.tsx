@@ -141,7 +141,9 @@ export default function HecsHelpPage() {
               because reportable super contributions are added back, sacrificing salary into super
               to drop your taxable income below the threshold does not necessarily reduce your HECS
               repayment — the sacrificed amount is counted back in. It&rsquo;s a common and expensive
-              surprise.
+              surprise. See{' '}
+              <a href="/guides/does-salary-sacrifice-reduce-hecs" className="text-blue-600 dark:text-blue-400 hover:underline">does salary sacrifice reduce HECS-HELP</a>{' '}
+              for figures with super, electric cars and petrol cars.
             </p>
           </div>
         </section>

@@ -12,6 +12,16 @@ export const metadata: Metadata = {
 const ENTRIES = [
   {
     date: '22 December 2026',
+    version: '2.21',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'New guide: does salary sacrifice reduce HECS-HELP? Super contributions are added back to repayment income, so the 2026-27 repayment does not change; the withholding gap at tax time, and how reportable fringe benefits from an electric or petrol car change the repayment, with figures for $75,000, $90,000 and $110,000.',
+      'New guide: sole trader (ABN) tax and super. How much of the profit goes to tax from $30,000 to $150,000, with and without a job or HELP debt, the small business income tax offset, GST at $75,000, PAYG instalments and the notice of intent for deductible super. Both guides are linked from the guides index, the home page hub and related pages.',
+    ],
+  },
+  {
+    date: '22 December 2026',
     version: '2.19',
     label: 'Update',
     labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',

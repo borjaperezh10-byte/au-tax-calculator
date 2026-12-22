@@ -34,6 +34,7 @@ export const HOME_HUB: HubGroup[] = [
       { href: '/guides/tax-on-redundancy-pay', label: 'Tax on redundancy pay' },
       { href: '/guides/tax-on-a-second-job', label: 'Tax on a second job' },
       { href: '/guides/tax-on-a-part-time-job-under-18', label: 'Tax on a job when you are under 18' },
+      { href: '/guides/sole-trader-abn-tax-and-super-guide', label: 'Sole trader (ABN) tax and super' },
     ],
   },
   {
@@ -45,6 +46,7 @@ export const HOME_HUB: HubGroup[] = [
       { href: '/guides/payday-super', label: 'Payday Super: what changes for you' },
       { href: '/guides/qualifying-earnings-payday-super', label: 'Qualifying earnings (QE) explained' },
       { href: '/guides/salary-sacrifice-explained', label: 'Salary sacrifice explained' },
+      { href: '/guides/does-salary-sacrifice-reduce-hecs', label: 'Does salary sacrifice reduce HECS?' },
       { href: '/guides/low-income-super-tax-offset', label: 'Low income super tax offset (LISTO)' },
     ],
   },
