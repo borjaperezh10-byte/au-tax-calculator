@@ -2,7 +2,7 @@
 
 | Fecha | URL | Tipo | PR | Difusión |
 |---|---|---|---|---|
-| 2026-12-22 | /88-days-calculator | Herramienta (comprobación 88 vs 120 días para 2027; enlaces con la guía del Guarantee, /working-holiday-maker, DASP y Money Kit; Tarea 1.4 del plan maestro) | #25 | pendiente |
+| 2026-12-22 | /88-days-calculator | Herramienta (comprobación 88 vs 120 días para 2027; enlaces con la guía del Guarantee, /working-holiday-maker, DASP y Money Kit; Tarea 1.4 del plan maestro) | #25 | X: programado 2026-12-23 02:47 Madrid (Buffer 6b2a90213bd3059e06ec7c6c); Pinterest: hecho 2026-12-22 (https://www.pinterest.com/pin/1134344224965575368) |
 | 2026-12-22 | /guides/tax-on-a-part-time-job-under-18 | Guía nueva (también enlaces desde las guías de segundo empleo y salario mínimo, y el hub de portada) | #23 | X: programado 2026-12-23 02:24 Madrid (Buffer 6b2a47bc62e8666bf396e0c3); Pinterest: hecho 2026-12-22 (https://www.pinterest.com/pin/1134344224965559150) |
 | 2026-12-18 | /payday-super-calculator y /guides/qualifying-earnings-payday-super | Herramienta y guía nuevas (también actualización de /guides/payday-super; Tarea 1.3 del plan maestro) | #20 | X: hecho 2026-12-21 02:33 Madrid, /guides/qualifying-earnings-payday-super (https://x.com/2105577329778950144/status/2134824425379733680); Pinterest: hecho 2026-12-19, /payday-super-calculator (https://www.pinterest.com/pin/1134344224965316287) |
 | 2026-12-18 | /guides/low-income-super-tax-offset | Guía nueva (LISTO: $500 ahora, $810 desde 2027-28; enlazada desde la guía WATO y el hub de portada) | #16 | X: hecho 2026-12-21 02:19 Madrid (https://x.com/2105577329778950144/status/2134820907839312268); Pinterest: hecho 2026-12-18 (https://www.pinterest.com/pin/1134344224965233161) |
