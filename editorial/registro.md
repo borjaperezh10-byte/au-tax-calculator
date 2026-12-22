@@ -2,7 +2,7 @@
 
 | Fecha | URL | Tipo | PR | Difusión |
 |---|---|---|---|---|
-| 2026-12-22 | /tax-cuts-calculator | Herramienta nueva (rebajas 2025-26, 2026-27 y 2027-28; enlaces desde /tax-brackets, 2 guías, portada y menú; Tarea 2.1 del plan maestro) | #PR | pendiente |
+| 2026-12-22 | /tax-cuts-calculator | Herramienta nueva (rebajas 2025-26, 2026-27 y 2027-28; enlaces desde /tax-brackets, 2 guías, portada y menú; Tarea 2.1 del plan maestro) | #27 | pendiente |
 | 2026-12-22 | /guides/does-salary-sacrifice-reduce-hecs y /guides/sole-trader-abn-tax-and-super-guide | Guías nuevas (enlaces desde 5 páginas, el índice y el hub de portada; Tarea 2.3 del plan maestro; la guía de horas extra es #24) | #26 | pendiente |
 | 2026-12-22 | /88-days-calculator | Herramienta (comprobación 88 vs 120 días para 2027; enlaces con la guía del Guarantee, /working-holiday-maker, DASP y Money Kit; Tarea 1.4 del plan maestro) | #25 | X: programado 2026-12-23 02:47 Madrid (Buffer 6b2a90213bd3059e06ec7c6c); Pinterest: hecho 2026-12-22 (https://www.pinterest.com/pin/1134344224965575368) |
 | 2026-12-22 | /guides/tax-on-a-part-time-job-under-18 | Guía nueva (también enlaces desde las guías de segundo empleo y salario mínimo, y el hub de portada) | #23 | X: programado 2026-12-23 02:24 Madrid (Buffer 6b2a47bc62e8666bf396e0c3); Pinterest: hecho 2026-12-22 (https://www.pinterest.com/pin/1134344224965559150) |
