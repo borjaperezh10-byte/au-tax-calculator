@@ -118,6 +118,12 @@ export default function TaxBracketsPage() {
             <strong>Next:</strong> from 1 July 2027 the rate falls again to 14% and a new offset of up to $250 starts for residents with work income. See{' '}
             <a href="/guides/working-australians-tax-offset" className="underline">the Working Australians tax offset and the 14% rate</a>.
           </p>
+          <a
+            href="/tax-cuts-calculator"
+            className="inline-block mt-4 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg px-4 py-2 transition-colors"
+          >
+            See what the tax cuts save you →
+          </a>
         </div>
 
         {/* Resident brackets */}

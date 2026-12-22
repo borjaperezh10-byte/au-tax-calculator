@@ -12,6 +12,15 @@ export const metadata: Metadata = {
 const ENTRIES = [
   {
     date: '22 December 2026',
+    version: '2.23',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'New tax cuts calculator (/tax-cuts-calculator): the same salary under the 2025-26, 2026-27 and 2027-28 rules, with the saving split between the lower rate (16% to 15% to 14%), the $1,000 standard work deduction and the $250 Working Australians tax offset, plus HELP repayments. Checked against the Budget 2026-27 examples and linked from the tax brackets page, the two related guides, the home page hub and the menu.',
+    ],
+  },
+  {
+    date: '22 December 2026',
     version: '2.22',
     label: 'Update',
     labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',

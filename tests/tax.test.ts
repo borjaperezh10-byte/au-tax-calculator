@@ -20,6 +20,58 @@ test('MLS ignores salary sacrifice reduction', () => {
   assert.ok(a > 0 && b > 0);
 });
 
+test('tax cuts: resident scale matches the ATO base amounts for 2025-26 and 2026-27', async () => {
+  const { calcResidentIncomeTax } = await import('../lib/tax.ts');
+  const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 0.005, `${a} vs ${b}`);
+  near(calcResidentIncomeTax(45_000, 0.16), 4_288);
+  near(calcResidentIncomeTax(135_000, 0.16), 31_288);
+  near(calcResidentIncomeTax(190_000, 0.16), 51_638);
+  near(calcResidentIncomeTax(45_000), 4_020);
+  near(calcResidentIncomeTax(135_000), 31_020);
+  near(calcResidentIncomeTax(190_000), 51_370);
+});
+
+test('tax cuts: savings match the Budget 2026-27 explainer cameos', async () => {
+  const { compareTaxCuts } = await import('../lib/tax.ts');
+  // [salary, 2027-28 less 2026-27 without the deduction, value of the $1,000 deduction in 2027-28]
+  const cameos = [[30_000, 368, 240], [49_296, 518, 335], [50_000, 518, 335], [74_100, 518, 320], [90_000, 518, 320], [200_000, 518, 470]];
+  for (const [salary, step, deduction] of cameos) {
+    const [, y27, y28] = compareTaxCuts({ salary, workExpenses: 0, help: false });
+    assert.equal(Math.round(y28.saving.rate + y28.saving.wato - y27.saving.rate), step);
+    assert.equal(Math.round(y28.saving.deduction), deduction);
+  }
+});
+
+test('tax cuts: 2026-27 agrees with the main calculator', async () => {
+  const { compareTaxCuts } = await import('../lib/tax.ts');
+  for (const salary of [20_000, 31_000, 50_000, 80_000, 140_000, 250_000]) {
+    const main = calculate(salary, true, true, true, 1_000);
+    const y = compareTaxCuts({ salary, workExpenses: 0, help: true })[1];
+    assert.ok(Math.abs(y.takeHome - main.netIncome) < 0.005, `${salary}`);
+  }
+});
+
+test('tax cuts: standard deduction, WATO and HELP rules', async () => {
+  const { compareTaxCuts } = await import('../lib/tax.ts');
+  const at = (salary: number, workExpenses: number, help = false) => compareTaxCuts({ salary, workExpenses, help });
+  // Own expenses below $1,000: only the gap is new. Above it: own claim, no gain.
+  assert.equal(Math.round(at(80_000, 300)[1].saving.deduction), 224);
+  const big = at(80_000, 1_500)[1];
+  assert.equal(big.deduction, 1_500);
+  assert.equal(big.usesStandardDeduction, false);
+  assert.equal(big.saving.deduction, 0);
+  assert.equal(at(400, 0)[1].deduction, 400);
+  // Effective tax-free threshold with LITO and WATO in the Budget explainer: $24,985
+  const taxAt = (taxable: number) => at(taxable + 1_000, 0)[2].incomeTax;
+  assert.equal(taxAt(24_985), 0);
+  assert.ok(taxAt(24_995) > 0);
+  // Never a negative tax or a refund of the offset
+  assert.equal(at(20_000, 0)[2].saving.total, at(20_000, 0)[0].totalTax);
+  // HELP 2025-26 (ATO Table 2) and 2026-27 (Table 1), on taxable income
+  assert.deepEqual(at(101_000, 1_000, true).map(y => y.help), [4_950, 4_571, 4_571]);
+  assert.equal(at(0, 0, true)[2].takeHome, 0);
+});
+
 test('LISTO: 15% of concessional contributions, capped, with a cliff at the threshold', async () => {
   const { calcLISTO } = await import('../lib/tax.ts');
   // ATO example (Julie): ATI $31,000, contributions $3,360 -> $500 maximum

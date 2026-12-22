@@ -1,0 +1,202 @@
+'use client';
+
+import { useState } from 'react';
+import { compareTaxCuts, fmtAUD, type TaxCutYear, type TaxCutYearResult } from '@/lib/tax';
+
+/* ------------------------------------------------------------------ *
+ * Tax cuts calculator: the same salary under the 2025-26, 2026-27 and
+ * 2027-28 rules. Logic, sources and assumptions in lib/tax.ts.
+ * ------------------------------------------------------------------ */
+
+const SLIDER = { min: 30_000, max: 250_000, step: 1_000 };
+
+const YEAR_NOTE: Record<TaxCutYear, { label: string; note: string }> = {
+  '2025-26': { label: '2025–26', note: 'Before the changes: 16% rate' },
+  '2026-27': { label: '2026–27', note: 'Now: 15% rate, $1,000 deduction' },
+  '2027-28': { label: '2027–28', note: 'From 1 July 2027: 14% rate, $250 offset' },
+};
+
+function parseNum(v: string): number {
+  const n = parseFloat(v.replace(/[^0-9.]/g, ''));
+  return Number.isFinite(n) ? n : 0;
+}
+
+/** Whole dollars, without "-$0" for amounts that round to nothing. */
+const money = (n: number) => fmtAUD(Math.round(n) || 0);
+const minus = (n: number) => (Math.round(n) > 0 ? `−${money(n)}` : '$0');
+
+export default function TaxCutsCalculator() {
+  const [salaryStr, setSalaryStr] = useState('80,000');
+  const [expensesStr, setExpensesStr] = useState('0');
+  const [help, setHelp] = useState(false);
+
+  const salary = parseNum(salaryStr);
+  const workExpenses = parseNum(expensesStr);
+  const years = compareTaxCuts({ salary, workExpenses, help });
+  const [, now, next] = years;
+
+  const rows: { label: string; value: (y: TaxCutYearResult) => string; strong?: boolean }[] = [
+    { label: 'Work deduction used', value: y => money(y.deduction) },
+    { label: 'Taxable income', value: y => money(y.taxableIncome) },
+    { label: 'Tax before offsets', value: y => money(y.grossTax) },
+    { label: 'Low income tax offset', value: y => minus(y.lito) },
+    { label: 'Working Australians tax offset', value: y => (y.year === '2027-28' ? minus(y.wato) : 'n/a') },
+    { label: 'Medicare levy', value: y => money(y.medicareLevy) },
+    { label: 'Income tax and Medicare levy', value: y => money(y.totalTax), strong: true },
+    ...(help ? [{ label: 'HELP repayment', value: (y: TaxCutYearResult) => money(y.help) }] : []),
+    { label: 'Take-home pay', value: y => money(y.takeHome), strong: true },
+  ];
+
+  const parts: { label: string; value: (y: TaxCutYearResult) => string; strong?: boolean }[] = [
+    { label: 'Lower rate on $18,201 to $45,000', value: y => money(y.saving.rate) },
+    { label: '$1,000 standard deduction', value: y => money(y.saving.deduction) },
+    { label: '$250 Working Australians tax offset', value: y => (y.year === '2027-28' ? money(y.saving.wato) : 'n/a') },
+    { label: 'Total tax saved a year', value: y => money(y.saving.total), strong: true },
+  ];
+
+  const inputCls =
+    'w-full rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 pl-7 pr-3 py-2 text-sm font-mono tabular-nums text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500';
+  const labelCls = 'block text-sm font-medium text-slate-600 dark:text-slate-300 mb-1';
+  const th = 'px-1.5 sm:px-3 py-2 font-semibold text-slate-600 dark:text-slate-300';
+  const cell = 'px-1.5 sm:px-3 py-2 text-right font-mono tabular-nums whitespace-nowrap';
+
+  let deductionNote: string;
+  if (workExpenses > 1_000) {
+    deductionNote = `You are better off claiming your actual ${money(workExpenses)} of expenses than the $1,000 standard deduction. You need written evidence for all of them, and the standard deduction adds nothing on top.`;
+  } else if (workExpenses === 1_000) {
+    deductionNote = 'Your expenses equal the $1,000 standard deduction, so the tax is the same either way. Taking the standard deduction means no receipts.';
+  } else if (workExpenses === 0) {
+    deductionNote = 'The standard deduction gives you up to $1,000 without receipts. You claimed nothing before, so all of it is new.';
+  } else {
+    deductionNote = `The standard deduction gives you up to $1,000 without receipts. It replaces your ${money(workExpenses)} claim, so only the difference is new.`;
+  }
+
+  return (
+    <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 sm:p-6">
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="tc-salary" className={labelCls}>Salary before tax, per year</label>
+          <div className="relative">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">$</span>
+            <input
+              id="tc-salary"
+              inputMode="decimal"
+              className={inputCls}
+              value={salaryStr}
+              onChange={e => setSalaryStr(e.target.value)}
+            />
+          </div>
+          <input
+            type="range"
+            aria-label="Salary slider"
+            aria-valuetext={money(salary)}
+            className="mt-3 w-full accent-blue-600"
+            {...SLIDER}
+            value={Math.min(SLIDER.max, Math.max(SLIDER.min, salary))}
+            onChange={e => setSalaryStr(Number(e.target.value).toLocaleString('en-AU'))}
+          />
+          <div className="flex justify-between text-[11px] text-slate-400">
+            <span>$30,000</span>
+            <span>$250,000</span>
+          </div>
+        </div>
+        <div>
+          <label htmlFor="tc-expenses" className={labelCls}>Work expenses you usually claim</label>
+          <div className="relative">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">$</span>
+            <input
+              id="tc-expenses"
+              inputMode="decimal"
+              className={inputCls}
+              value={expensesStr}
+              onChange={e => setExpensesStr(e.target.value)}
+              aria-describedby="tc-expenses-hint"
+            />
+          </div>
+          <p id="tc-expenses-hint" className="text-[11px] text-slate-400 mt-1">
+            Uniforms, tools, laundry, working from home, car and similar. Leave out union fees, donations
+            and tax agent fees: you claim those on top in every year.
+          </p>
+          <label className="mt-3 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+            <input
+              type="checkbox"
+              checked={help}
+              onChange={e => setHelp(e.target.checked)}
+              className="h-4 w-4 rounded border-slate-300"
+            />
+            I have a HECS-HELP debt
+          </label>
+        </div>
+      </div>
+
+      <div className="mt-6 grid gap-3 sm:grid-cols-3" aria-live="polite">
+        {years.map(y => {
+          const isBase = y.year === '2025-26';
+          return (
+            <div
+              key={y.year}
+              className={`rounded-xl p-4 ${isBase ? 'bg-slate-50 dark:bg-slate-900' : 'bg-emerald-50 dark:bg-emerald-950'}`}
+            >
+              <p className="text-sm font-semibold text-slate-900 dark:text-white">{YEAR_NOTE[y.year].label}</p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">{YEAR_NOTE[y.year].note}</p>
+              <p className="mt-3 text-2xl font-bold text-slate-900 dark:text-white font-mono tabular-nums">
+                {money(y.totalTax)}
+              </p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">income tax and Medicare levy</p>
+              <p
+                className={`mt-2 text-sm font-semibold ${isBase ? 'text-slate-500 dark:text-slate-400' : 'text-emerald-700 dark:text-emerald-300'}`}
+              >
+                {isBase ? 'Starting point' : `${money(y.saving.total)} less than 2025–26`}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+
+      <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">{deductionNote}</p>
+      <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+        Going from 2026–27 to 2027–28 saves you another{' '}
+        <strong className="text-slate-900 dark:text-white">{money(now.totalTax - next.totalTax)}</strong> a year.
+      </p>
+
+      {[
+        { title: 'Where the saving comes from, compared with 2025–26', body: parts, cols: [now, next] },
+        { title: 'Your tax in each year', body: rows, cols: years },
+      ].map(t => (
+        <div key={t.title} className="mt-6 overflow-x-auto">
+          <table className="w-full text-xs sm:text-sm border border-slate-200 dark:border-slate-700">
+            <caption className="text-left text-sm font-semibold text-slate-900 dark:text-white pb-2">{t.title}</caption>
+            <thead>
+              <tr className="bg-slate-50 dark:bg-slate-900">
+                <th scope="col" className={`${th} text-left`}>Per year</th>
+                {t.cols.map(y => (
+                  <th key={y.year} scope="col" className={`${th} text-right whitespace-nowrap`}>{YEAR_NOTE[y.year].label}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="text-slate-700 dark:text-slate-300">
+              {t.body.map(r => (
+                <tr
+                  key={r.label}
+                  className={`border-t border-slate-200 dark:border-slate-700 ${r.strong ? 'font-semibold text-slate-900 dark:text-white' : ''}`}
+                >
+                  <th scope="row" className={`px-1.5 sm:px-3 py-2 text-left ${r.strong ? 'font-semibold' : 'font-normal'}`}>{r.label}</th>
+                  {t.cols.map(y => (
+                    <td key={y.year} className={cell}>{r.value(y)}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+
+      <p className="text-[11px] text-slate-400 mt-4">
+        Estimate for an Australian resident for the full year whose only income is salary or wages, with private
+        hospital cover (no Medicare levy surcharge). Figures are rounded to the dollar.
+        {help &&
+          ' HELP is shown apart because it pays off your own debt. The 2027–28 repayment uses the 2026–27 thresholds, as the new ones are not published yet.'}
+      </p>
+    </div>
+  );
+}
