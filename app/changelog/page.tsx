@@ -12,6 +12,15 @@ export const metadata: Metadata = {
 const ENTRIES = [
   {
     date: '22 December 2026',
+    version: '2.24',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'New free widgets for other websites (/free-tax-calculator-widget): a 2026-27 income tax calculator and a working holiday tax calculator that anyone can embed with one block of HTML. No ads or cookies inside. The terms of use and the privacy policy now cover them.',
+    ],
+  },
+  {
+    date: '22 December 2026',
     version: '2.23',
     label: 'Update',
     labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
