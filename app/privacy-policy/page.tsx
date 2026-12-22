@@ -64,7 +64,7 @@ export default function PrivacyPolicyPage() {
             <div className="border border-slate-200 dark:border-slate-700 rounded-xl p-4">
               <h3 className="font-semibold text-slate-800 dark:text-slate-200 mb-2">Anonymous usage counts</h3>
               <p>
-                To learn which tools are useful, the site counts a few actions anonymously: using a calculator, clicking from a guide to a calculator, clicking a link to the Money Kit, and accepting or rejecting cookies. We store only the number of times each action happened per day and per page. We do not use cookies or browser storage for this, and we do not store your IP address, your device details, an identifier or anything you enter into the calculators. The counts are kept by Upstash (our database provider) and deleted after about 13 months.
+                To learn which tools are useful, the site counts a few actions anonymously: using a calculator, clicking from a guide to a calculator, clicking a link to the Money Kit, and accepting or rejecting cookies. When one of our free calculator widgets loads on another website, we also count the load and the name of that website. We store only the number of times each action happened per day and per page or website. We do not use cookies or browser storage for this, and we do not store your IP address, your device details, an identifier or anything you enter into the calculators. The counts are kept by Upstash (our database provider) and deleted after about 13 months.
               </p>
             </div>
       <div className="border border-slate-200 dark:border-slate-700 rounded-xl p-4">

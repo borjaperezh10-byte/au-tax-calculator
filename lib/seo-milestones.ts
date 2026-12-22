@@ -56,6 +56,7 @@ export const SEO_MILESTONES: Milestone[] = [
   { date: '2026-12-22', label: 'Sole trader tax and super guide', type: 'guide', url: '/guides/sole-trader-abn-tax-and-super-guide' },
   { date: '2026-12-22', label: 'Tax cuts calculator 2026-28', type: 'tool', url: '/tax-cuts-calculator' },
   { date: '2026-12-22', label: 'Hourly to salary calculator and 8 hourly rate pages', type: 'tool', url: '/hourly-to-salary-calculator' },
+  { date: '2026-12-22', label: 'Free calculator widgets for other sites', type: 'tool', url: '/free-tax-calculator-widget' },
   { date: '2026-12-22', label: 'Salary pages: good salary and HELP comparison', type: 'update' },
   { date: '2026-12-22', label: 'Infographics on 6 pages', type: 'update' },
 ];

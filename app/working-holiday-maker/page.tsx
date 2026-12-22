@@ -111,7 +111,8 @@ export default function WorkingHolidayMakerPage() {
           <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">Calculate your take-home pay</h2>
           <TaxCalculator initialSalary={45_000} initialResidency="working-holiday" />
           <p className="text-xs text-slate-400 mt-2 pl-1">
-            Select &ldquo;Working Holiday&rdquo; under Tax residency above to apply WHM rates.
+            Select &ldquo;Working Holiday&rdquo; under Tax residency above to apply WHM rates. Do you run a website?{' '}
+            <a href="/free-tax-calculator-widget" className="text-blue-500 hover:underline">Add this calculator to it for free</a>.
           </p>
         </section>
 

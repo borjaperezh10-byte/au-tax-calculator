@@ -59,6 +59,9 @@ export default function TermsOfUsePage() {
             <li>Use the Service in any way that violates applicable laws or regulations</li>
             <li>Misrepresent calculator results as official ATO calculations</li>
           </ul>
+          <p>
+            As an exception, you may embed the calculators offered on our <a href="/free-tax-calculator-widget" className="text-blue-600 dark:text-blue-400 hover:underline">free widget page</a> on any website, including commercial ones, using the code on that page. Do not alter how the widget works, hide the link inside it, or present it as an ATO tool or as your own tax advice. The widgets are provided under these Terms, and we may change or withdraw them.
+          </p>
         </section>
 
         <section className="text-sm text-slate-600 dark:text-slate-400 space-y-3">

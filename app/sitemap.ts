@@ -23,6 +23,7 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   { path: '/payday-super-calculator', updated: '2026-12-18', freq: 'monthly', priority: 0.9 },
   { path: '/hourly-to-salary-calculator', updated: '2026-12-22', freq: 'monthly', priority: 0.9 },
   { path: '/hecs-help-repayment', updated: '2026-12-22', freq: 'yearly', priority: 0.9 },
+  { path: '/free-tax-calculator-widget', updated: '2026-12-22', freq: 'monthly', priority: 0.7 },
   { path: '/leaving-australia-money-kit', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
 
   // Reference tables

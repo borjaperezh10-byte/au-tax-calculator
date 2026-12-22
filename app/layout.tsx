@@ -6,6 +6,8 @@ import MobileNav from '@/components/MobileNav';
 import SiteNav from '@/components/SiteNav';
 import { FOOTER_POPULAR_GUIDES, NAV_GROUPS, NAV_TOP_LINKS } from '@/lib/nav';
 import './globals.css';
+import SiteFonts from '@/components/SiteFonts';
+import SiteOnly from '@/components/SiteOnly';
 import ThemeToggle from '@/components/ThemeToggle';
 import { LAST_REVIEWED } from '@/lib/site';
 
@@ -14,6 +16,8 @@ import { LAST_REVIEWED } from '@/lib/site';
 const THEME_BOOT_SCRIPT = `
 (function () {
   try {
+    // Embedded widgets are always light, whatever the visitor's settings.
+    if (location.pathname.indexOf('/embed/') === 0) return;
     var stored = localStorage.getItem('theme');
     var isDark = stored === 'dark' || ((stored === 'system' || !stored) && window.matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.classList.toggle('dark', isDark);
@@ -125,6 +129,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Set initial theme class before paint — avoids a flash of the wrong theme */}
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+        <SiteOnly>
         {/* Site-wide structured data: named author/publisher (E-E-A-T) */}
         <script
           type="application/ld+json"
@@ -142,16 +147,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           data-cf-beacon='{"token": "e37a6c8e41624b568583a441031261ea"}'
         />
         <meta name="p:domain_verify" content="3d0f7514aea3861be4c217a656e83e54" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* Root App Router layout: the font loads on every page (rule targets pages/_document). */}
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
-          rel="stylesheet"
-        />
+        </SiteOnly>
+        <SiteFonts />
       </head>
       <body className="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 antialiased">
+        <SiteOnly>
         {/* Skip to main content — accessibility */}
         <a
           href="#main-content"
@@ -199,11 +199,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </div>
         </header>
+        </SiteOnly>
 
         <div id="main-content">
           {children}
         </div>
 
+        <SiteOnly>
         {/* Vercel Web Analytics: cookieless, no personal data */}
         <script
           dangerouslySetInnerHTML={{
@@ -264,6 +266,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <p className="text-xs font-semibold tracking-widest uppercase text-slate-400 mb-3">Site</p>
                 <ul className="space-y-2" role="list">
                   <li><a href="/about" className="text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400">About</a></li>
+                  <li><a href="/free-tax-calculator-widget" className="text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400">Free Widget</a></li>
                   <li><a href="/contact" className="text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400">Contact</a></li>
                   <li><a href="/privacy-policy" className="text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400">Privacy Policy</a></li>
                   <li><CookieSettingsButton className="text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400" /></li>
@@ -307,6 +310,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </footer>
         <ConsentBanner />
+        </SiteOnly>
       </body>
     </html>
   );

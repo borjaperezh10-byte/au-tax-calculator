@@ -372,3 +372,26 @@ test('earnings percentile: ABS points are exact and the ends return null', async
   assert.equal(approxEarningsPercentile(20_000), null);
   assert.equal(approxEarningsPercentile(200_000), null);
 });
+
+test('embed widget: same yearly tax as the main calculator, spread over the pays', async () => {
+  const { calcEmbedPay } = await import('../lib/tax.ts');
+  const base = { hoursPerWeek: 38, weeksPaid: 52, residency: 'resident', hecs: true } as const;
+  const year = calcEmbedPay({ ...base, amount: 80_000, per: 'annual' });
+  const main = calculate(80_000, 'resident', true, true);
+  assert.equal(year.period.net, main.netIncome);
+  assert.equal(Math.round(year.year.hecs), 1_571); // 15% of 80,000 − 69,528
+  assert.equal(year.year.super, 9_600);
+  const fortnight = calcEmbedPay({ ...base, amount: 80_000 / 26, per: 'fortnightly' });
+  assert.ok(Math.abs(fortnight.period.net * 26 - main.netIncome) < 0.01);
+});
+
+test('embed widget: working holiday pay by the hour uses the weeks worked', async () => {
+  const { calcEmbedPay } = await import('../lib/tax.ts');
+  const whm = { amount: 30, per: 'hour', hoursPerWeek: 38, residency: 'working-holiday', hecs: false } as const;
+  const half = calcEmbedPay({ ...whm, weeksPaid: 26 }); // $29,640, all at 15%
+  assert.equal(half.shownPer, 'weekly');
+  assert.ok(Math.abs(half.period.net - 969) < 0.01);
+  const full = calcEmbedPay({ ...whm, weeksPaid: 52 }); // $59,280: 6,750 + 30% of 14,280
+  assert.ok(Math.abs(full.year.tax - 11_034) < 0.01);
+  assert.deepEqual(calcEmbedPay({ ...whm, weeksPaid: 0 }).period, { gross: 0, net: 0, tax: 0, hecs: 0, super: 0 });
+});

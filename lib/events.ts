@@ -35,6 +35,11 @@ export function cleanPath(p: unknown): string {
   return /^\/[A-Za-z0-9\-_/.~%]*$/.test(path) ? path : '';
 }
 
+/** Keeps a plain host name, at most 100 characters. */
+export function cleanHost(h: unknown): string {
+  return typeof h === 'string' && h.length <= 100 && /^[a-z0-9.-]+$/i.test(h) ? h.toLowerCase() : '';
+}
+
 const BOT_UA = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|monitor|curl|wget|python|node-fetch|axios/i;
 export function isBotUserAgent(ua: string | null): boolean {
   return !ua || BOT_UA.test(ua);
