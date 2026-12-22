@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async headers() {
+    // The widgets are meant to be framed by any site.
+    return [
+      { source: '/embed/:path*', headers: [{ key: 'Content-Security-Policy', value: 'frame-ancestors *' }] },
+    ];
+  },
   async redirects() {
     return [
       // The take-home pay reference page was merged into the salary table.

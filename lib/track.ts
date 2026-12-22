@@ -3,13 +3,29 @@
 import { CALCULATOR_PATHS } from './admin-metrics';
 import type { EventName } from './events';
 
+function send(event: { n: EventName; p?: string; h?: string }): void {
+  const body = JSON.stringify(event);
+  if (navigator.sendBeacon) navigator.sendBeacon('/api/e', new Blob([body], { type: 'application/json' }));
+  else void fetch('/api/e', { method: 'POST', body, keepalive: true, headers: { 'Content-Type': 'application/json' } });
+}
+
 /** Sends one anonymous event with navigator.sendBeacon. Nothing is stored in the browser. */
 export function track(name: EventName, path: string = window.location.pathname): void {
   try {
     if (path === '/admin' || path.startsWith('/admin/')) return;
-    const body = JSON.stringify({ n: name, p: path });
-    if (navigator.sendBeacon) navigator.sendBeacon('/api/e', new Blob([body], { type: 'application/json' }));
-    else void fetch('/api/e', { method: 'POST', body, keepalive: true, headers: { 'Content-Type': 'application/json' } });
+    send({ n: name, p: path });
+  } catch {
+    /* analytics must never break the page */
+  }
+}
+
+/** Counts a widget load with the host of the site that frames it. Our own preview page is not counted. */
+export function trackEmbedLoaded(): void {
+  try {
+    if (window.self === window.top) return;
+    const host = document.referrer ? new URL(document.referrer).hostname : '';
+    if (host === window.location.hostname) return;
+    send({ n: 'embed_loaded', h: host });
   } catch {
     /* analytics must never break the page */
   }

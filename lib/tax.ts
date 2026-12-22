@@ -904,3 +904,58 @@ export function addPaydaySuperBusinessDays(iso: string, n: number): string {
 export function paydaySuperDueDate(payday: string, firstContribution: boolean): string {
   return addPaydaySuperBusinessDays(payday, firstContribution ? 20 : 7);
 }
+
+// ─── EMBEDDABLE WIDGETS (/embed/*) ────────────────────────────────────────────
+
+/** What the amount typed in the widget is paid per. */
+export type EmbedPer = 'hour' | 'weekly' | 'fortnightly' | 'annual';
+
+export interface EmbedPayInput {
+  /** Pay before tax for each `per`. */
+  amount: number;
+  per: EmbedPer;
+  /** Only used when the amount is per hour. */
+  hoursPerWeek: number;
+  /** Weeks paid in the income year, at most 52. Not used for annual amounts. */
+  weeksPaid: number;
+  residency: ResidencyType;
+  hecs: boolean;
+}
+
+export interface EmbedPayAmounts {
+  gross: number;
+  net: number;
+  /** Income tax after offsets, plus the Medicare levy. */
+  tax: number;
+  hecs: number;
+  super: number;
+}
+
+export interface EmbedPayResult {
+  /** Period the `period` amounts refer to: an hourly rate is shown per week. */
+  shownPer: Exclude<EmbedPer, 'hour'>;
+  period: EmbedPayAmounts;
+  year: EmbedPayAmounts;
+}
+
+/** Tax on the whole year's pay, spread evenly over the pays received. Assumes private hospital cover (no surcharge). */
+export function calcEmbedPay(i: EmbedPayInput): EmbedPayResult {
+  const weeks = Math.min(52, pos(i.weeksPaid));
+  const shownPer = i.per === 'hour' ? 'weekly' : i.per;
+  const pays = shownPer === 'annual' ? 1 : shownPer === 'fortnightly' ? weeks / 2 : weeks;
+  const perPay = pos(i.amount) * (i.per === 'hour' ? pos(i.hoursPerWeek) : 1);
+  const r = calculate(perPay * pays, i.residency, i.hecs, true);
+  const year: EmbedPayAmounts = {
+    gross: r.grossIncome,
+    net: r.netIncome,
+    tax: r.netIncomeTax + r.medicareLevy,
+    hecs: r.hecsRepayment,
+    super: Math.min(r.grossIncome, MAX_CONTRIBUTION_BASE_2627) * SUPER_GUARANTEE_RATE,
+  };
+  const share = (n: number) => (pays > 0 ? n / pays : 0);
+  return {
+    shownPer,
+    period: { gross: share(year.gross), net: share(year.net), tax: share(year.tax), hecs: share(year.hecs), super: share(year.super) },
+    year,
+  };
+}
