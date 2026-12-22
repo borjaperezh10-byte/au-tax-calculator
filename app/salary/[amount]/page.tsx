@@ -192,19 +192,6 @@ export default async function SalaryPage({ params }: Props) {
     { label: 'Take-home pay', a: r.netIncome, b: scenarioHelp.netIncome },
   ]
 
-  // Quick stats for the static header
-  const stats = [
-    { label: 'Annual take-home', value: fmtAUD(r.netIncome) },
-    { label: 'Monthly take-home', value: fmtAUD(r.netIncome / 12) },
-    { label: 'Fortnightly take-home', value: fmtAUD(r.netIncome / 26) },
-    { label: 'Weekly take-home', value: fmtAUD(r.netIncome / 52) },
-    { label: 'Hourly take-home (38h/wk)', value: fmtAUD(r.netIncome / 52 / 38) },
-    { label: 'Income tax', value: fmtAUD(r.netIncomeTax) },
-    { label: 'Medicare levy', value: fmtAUD(r.medicareLevy) },
-    { label: 'Effective tax rate', value: r.effectiveRate.toFixed(1) + '%' },
-    { label: 'Marginal tax rate', value: r.marginalRate + '%' },
-  ];
-
   const datasetLd = {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
@@ -239,22 +226,15 @@ export default async function SalaryPage({ params }: Props) {
             ${k},000 Salary in Australia — After Tax 2026-27
           </h1>
           <p className="text-slate-500 dark:text-slate-400 mt-2">
-            Take-home pay, tax breakdown and deductions on a ${(salary).toLocaleString('en-AU')} annual salary
+            A ${salary.toLocaleString('en-AU')} salary leaves{' '}
+            <strong className="text-slate-900 dark:text-white">{fmtAUD(r.netIncome)} a year after tax</strong>:{' '}
+            {fmtAUD(r.netIncome / 12)} a month, {fmtAUD(r.netIncome / 26)} a fortnight or {fmtAUD(r.netIncome / 52)} a
+            week. Income tax is {fmtAUD(r.netIncomeTax)} and the Medicare levy {fmtAUD(r.medicareLevy)}.
           </p>
         </div>
       </div>
 
       <div className="max-w-4xl mx-auto px-4 py-8">
-        {/* Quick stats — static, no JS */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-          {stats.map(({ label, value }) => (
-            <div key={label} className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4">
-              <p className="text-xs text-slate-400 mb-1">{label}</p>
-              <p className="font-mono font-bold text-slate-900 dark:text-white tabular-nums">{value}</p>
-            </div>
-          ))}
-        </div>
-
         {/* Interactive calculator with this salary pre-loaded */}
         <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-300 mb-4">
           Adjust and calculate
@@ -507,22 +487,28 @@ export default async function SalaryPage({ params }: Props) {
               <thead>
                 <tr className="text-left text-xs text-slate-500 dark:text-slate-400">
                   <th className="px-3 py-2 font-medium" />
-                  <th className="px-3 py-2 font-medium text-right">No debt, per year</th>
-                  <th className="px-3 py-2 font-medium text-right">With HELP, per year</th>
-                  <th className="px-3 py-2 font-medium text-right">No debt, per fortnight</th>
-                  <th className="px-3 py-2 font-medium text-right">With HELP, per fortnight</th>
+                  <th scope="col" className="px-3 py-2 font-medium text-right">No debt</th>
+                  <th scope="col" className="px-3 py-2 font-medium text-right">With HELP</th>
                 </tr>
               </thead>
-              <tbody>
-                {helpRows.map(row => (
-                  <tr key={row.label} className="border-t border-slate-200 dark:border-slate-700">
-                    <td className="px-3 py-2 text-slate-700 dark:text-slate-300">{row.label}</td>
-                    {[row.a, row.b, row.a / 26, row.b / 26].map((v, i) => (
-                      <td key={i} className="px-3 py-2 font-mono tabular-nums text-right text-slate-900 dark:text-white">{fmtAUD(v)}</td>
-                    ))}
+              {[
+                { period: 'Per fortnight', parts: 26 },
+                { period: 'Per year', parts: 1 },
+              ].map(({ period, parts }) => (
+                <tbody key={period}>
+                  <tr className="border-t border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-800">
+                    <th scope="rowgroup" colSpan={3} className="px-3 py-2 text-left font-semibold text-slate-900 dark:text-white">{period}</th>
                   </tr>
-                ))}
-              </tbody>
+                  {helpRows.map(row => (
+                    <tr key={row.label} className="border-t border-slate-200 dark:border-slate-700">
+                      <td className="px-3 py-2 text-slate-700 dark:text-slate-300">{row.label}</td>
+                      {[row.a, row.b].map((v, i) => (
+                        <td key={i} className="px-3 py-2 font-mono tabular-nums text-right text-slate-900 dark:text-white">{fmtAUD(v / parts)}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
             </table>
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-300 mt-4 leading-relaxed">
