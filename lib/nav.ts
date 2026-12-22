@@ -16,6 +16,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: 'Calculators',
     links: [
       { href: '/', label: 'Income Tax Calculator' },
+      { href: '/tax-cuts-calculator', label: 'Tax Cuts Calculator' },
       { href: '/working-holiday-maker', label: 'Working Holiday Tax' },
       { href: '/88-days-calculator', label: '88 Days Tracker' },
       { href: '/hecs-help-repayment', label: 'HECS-HELP Repayment' },

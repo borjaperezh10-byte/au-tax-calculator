@@ -16,6 +16,7 @@ export const HOME_HUB: HubGroup[] = [
   {
     title: 'Tax changes 2026-27 and 2027-28',
     links: [
+      { href: '/tax-cuts-calculator', label: 'Tax cuts calculator (2026-27 vs 2027-28)' },
       { href: '/tax-brackets', label: 'Tax brackets 2026-27' },
       { href: '/guides/working-australians-tax-offset', label: 'The $250 offset and the 14% rate (2027-28)' },
       { href: '/guides/instant-1000-work-deduction', label: 'The $1,000 instant work deduction' },

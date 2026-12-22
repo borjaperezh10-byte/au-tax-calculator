@@ -17,6 +17,7 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   { path: '/', updated: '2026-12-22', freq: 'monthly', priority: 1.0 },
 
   // Calculators and tools
+  { path: '/tax-cuts-calculator', updated: '2026-12-22', freq: 'monthly', priority: 0.9 },
   { path: '/working-holiday-maker', updated: '2026-12-22', freq: 'monthly', priority: 0.9 },
   { path: '/88-days-calculator', updated: '2026-12-22', freq: 'monthly', priority: 0.9 },
   { path: '/payday-super-calculator', updated: '2026-12-18', freq: 'monthly', priority: 0.9 },
@@ -24,7 +25,7 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   { path: '/leaving-australia-money-kit', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
 
   // Reference tables
-  { path: '/tax-brackets', updated: '2026-12-17', freq: 'monthly', priority: 0.9 },
+  { path: '/tax-brackets', updated: '2026-12-22', freq: 'monthly', priority: 0.9 },
   { path: '/fortnightly-tax-table', updated: '2026-12-17', freq: 'yearly', priority: 0.9 },
   { path: '/weekly-tax-table', updated: '2026-12-17', freq: 'yearly', priority: 0.9 },
   { path: '/salary-table', updated: '2026-11-30', freq: 'yearly', priority: 0.8 },
@@ -37,7 +38,7 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   // Guides: the basics and your pay
   { path: '/guides/how-australian-income-tax-works', updated: '2026-12-08', freq: 'monthly', priority: 0.8 },
   { path: '/guides/marginal-vs-effective-tax-rate', updated: '2026-12-15', freq: 'monthly', priority: 0.8 },
-  { path: '/guides/working-australians-tax-offset', updated: '2026-12-18', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/working-australians-tax-offset', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
   { path: '/guides/medicare-levy-and-surcharge', updated: '2026-11-30', freq: 'monthly', priority: 0.8 },
   { path: '/guides/how-to-read-your-payslip', updated: '2026-12-17', freq: 'monthly', priority: 0.8 },
   { path: '/guides/salary-sacrifice-explained', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
