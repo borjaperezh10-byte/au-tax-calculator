@@ -12,6 +12,17 @@ export const metadata: Metadata = {
 const ENTRIES = [
   {
     date: '22 December 2026',
+    version: '2.22',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'New hourly to salary calculator (/hourly-to-salary-calculator): take-home pay per hour, week, fortnight, month and year for permanent and casual staff, with the 25% casual loading shown separately, unpaid weeks for casuals, working holiday and foreign resident rates, HELP and 12% super.',
+      'New pages for $25, $28, $30, $32, $35, $40, $45 and $50 an hour: 38 and 20 hours a week, permanent and casual, and what each rate means against the minimum wage, the HELP threshold or the median hourly rate. Linked from the minimum wage guide.',
+      'Salary pages: two new sections. One compares the salary with the ABS median and percentiles and shows what is left after housing for one person and for a family of four; the other shows take-home pay with and without a HELP debt.',
+    ],
+  },
+  {
+    date: '22 December 2026',
     version: '2.21',
     label: 'Update',
     labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
