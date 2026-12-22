@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import NextSteps from '@/components/NextSteps';
-import { salaryHref } from '@/lib/salary-link';
 import {
   calcHourlyPay,
   CASUAL_DEFAULT_WEEKS,
@@ -202,9 +201,9 @@ export default function HourlyPayCalculator() {
       steps={[
         isWhm
           ? { href: '/88-days-calculator', kicker: 'Visa 417 and 462', title: 'Count your 88 days', blurb: 'Log your regional jobs and check the 28 February 2027 cutoff.' }
-          : { href: salaryHref('/', r.annual.grossIncome), kicker: 'Full year', title: 'See the full pay breakdown', blurb: 'This yearly pay with salary sacrifice, deductions and super.' },
+          : { href: '/', salary: r.annual.grossIncome, kicker: 'Full year', title: 'See the full pay breakdown', blurb: 'This yearly pay with salary sacrifice, deductions and super.' },
         residency === 'resident'
-          ? { href: salaryHref('/tax-cuts-calculator', r.annual.grossIncome), kicker: 'Tax cuts', title: 'Compare with 2027–28', blurb: 'What the 14% rate and the $250 offset change on this pay.' }
+          ? { href: '/tax-cuts-calculator', salary: r.annual.grossIncome, kicker: 'Tax cuts', title: 'Compare with 2027–28', blurb: 'What the 14% rate and the $250 offset change on this pay.' }
           : { href: '/tax-brackets', kicker: 'Rates', title: 'See the 2026–27 brackets', blurb: 'The rates behind this result.' },
         { href: '/payday-super-calculator', kicker: 'Super', title: 'Check your Payday Super', blurb: 'The 12% super on one pay and the date your fund must receive it.' },
       ]}

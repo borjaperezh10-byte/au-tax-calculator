@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from 'react';
 import NextSteps from '@/components/NextSteps';
-import { salaryHref, useSalaryFromLink } from '@/lib/salary-link';
+import { useHandedOffSalary } from '@/lib/salary-handoff';
 import { compareTaxCuts, fmtAUD, type TaxCutYear, type TaxCutYearResult } from '@/lib/tax';
 
 /* ------------------------------------------------------------------ *
@@ -31,7 +31,7 @@ export default function TaxCutsCalculator() {
   const [salaryStr, setSalaryStr] = useState('80,000');
   const [expensesStr, setExpensesStr] = useState('0');
   const [help, setHelp] = useState(false);
-  useSalaryFromLink(useCallback((n: number) => setSalaryStr(n.toLocaleString('en-AU')), []));
+  useHandedOffSalary(useCallback((n: number) => setSalaryStr(n.toLocaleString('en-AU')), []));
 
   const salary = parseNum(salaryStr);
   const workExpenses = parseNum(expensesStr);
@@ -204,8 +204,8 @@ export default function TaxCutsCalculator() {
     </div>
     <NextSteps
       steps={[
-        { href: salaryHref('/', salary), kicker: 'Take-home pay', title: 'See your full pay breakdown', blurb: 'This salary per week, fortnight and month, with super and salary sacrifice.' },
-        { href: salaryHref('/hecs-help-repayment', salary), kicker: 'HECS-HELP', title: 'Work out your repayment', blurb: 'The yearly repayment on this income and how long your loan would take to clear.' },
+        { href: '/', salary, kicker: 'Take-home pay', title: 'See your full pay breakdown', blurb: 'This salary per week, fortnight and month, with super and salary sacrifice.' },
+        { href: '/hecs-help-repayment', salary, kicker: 'HECS-HELP', title: 'Work out your repayment', blurb: 'The yearly repayment on this income and how long your loan would take to clear.' },
         { href: '/guides/instant-1000-work-deduction', kicker: 'Guide', title: 'The $1,000 work deduction', blurb: 'Who can claim it and when your actual expenses are worth more.' },
       ]}
     />

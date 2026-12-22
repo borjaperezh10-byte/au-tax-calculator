@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import NextSteps, { type NextStep } from '@/components/NextSteps';
-import { salaryHref, useSalaryFromLink } from '@/lib/salary-link';
+import { useHandedOffSalary } from '@/lib/salary-handoff';
 import {
   calculate,
   fmtAUD,
@@ -34,7 +34,7 @@ export default function TaxCalculator({ initialSalary = 80_000, initialResidency
   const [salary, setSalary]             = useState(initialSalary);
   // What is being typed. When the field loses focus it goes back to the formatted salary.
   const [draft, setDraft]               = useState<string | null>(null);
-  useSalaryFromLink(setSalary);
+  useHandedOffSalary(setSalary);
   const [period, setPeriod]             = useState<Period>('annual');
   const [residency, setResidency]       = useState<ResidencyType>(initialResidency);
   const [hecs, setHecs]                 = useState(false);
@@ -74,8 +74,8 @@ export default function TaxCalculator({ initialSalary = 80_000, initialResidency
       ]
     : isResident
       ? [
-          { href: salaryHref('/tax-cuts-calculator', salary), kicker: 'Tax cuts', title: 'Compare with 2027–28', blurb: 'What the 14% rate, the $1,000 deduction and the $250 offset change on this salary.' },
-          { href: salaryHref('/hecs-help-repayment', salary), kicker: 'HECS-HELP', title: 'Work out your repayment', blurb: 'The yearly repayment on this income and how long your loan would take to clear.' },
+          { href: '/tax-cuts-calculator', salary, kicker: 'Tax cuts', title: 'Compare with 2027–28', blurb: 'What the 14% rate, the $1,000 deduction and the $250 offset change on this salary.' },
+          { href: '/hecs-help-repayment', salary, kicker: 'HECS-HELP', title: 'Work out your repayment', blurb: 'The yearly repayment on this income and how long your loan would take to clear.' },
           { href: '/hourly-to-salary-calculator', kicker: 'Hourly and casual', title: 'Convert an hourly rate', blurb: 'Take-home pay from an hourly rate, with or without casual loading.' },
         ]
       : [

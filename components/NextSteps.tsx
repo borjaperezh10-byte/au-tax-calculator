@@ -1,8 +1,14 @@
+'use client';
+
+import { handOffSalary } from '@/lib/salary-handoff';
+
 export interface NextStep {
   href: string;
   kicker: string;
   title: string;
   blurb: string;
+  /** Opens the next calculator with this salary already filled in. */
+  salary?: number;
 }
 
 /** Two or three links shown right under a calculator result. */
@@ -15,6 +21,9 @@ export default function NextSteps({ steps, title = 'Check next with your numbers
           <li key={s.href}>
             <a
               href={s.href}
+              onClick={() => {
+                if (s.salary) handOffSalary(s.href, s.salary);
+              }}
               className="block h-full rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-blue-400 dark:border-slate-700 dark:bg-slate-800"
             >
               <span className="block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{s.kicker}</span>
