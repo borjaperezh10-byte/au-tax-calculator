@@ -94,6 +94,9 @@ export default function TaxReturnGuidePage() {
 <p>
 <strong className="text-slate-900 dark:text-white">Quick answer:</strong> If you lodge your own 2025-26 tax return, it is due by 31 October 2026, which falls on a Saturday, so the ATO says the due date moves to the next business day, Monday 2 November 2026. Still aim to lodge a few days early. A registered tax agent can lodge later if you are on their lodgment program. Most refunds from a return lodged online through myTax are issued within about two weeks.
 </p>
+<p>
+Enter your salary in the <a href="/tax-cuts-calculator" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">tax cuts calculator</a> to see the tax for 2025-26, the year you are lodging.
+</p>
 <ul className="list-disc pl-5 space-y-1 text-[14px]">
 <li>Wait until your income statement shows as tax ready in myGov before you lodge.</li>
 <li>Paper returns are slower: most refunds are issued within around 50 business days.</li>
@@ -362,6 +365,8 @@ With 31 October close, a few minutes of preparation usually saves a second attem
             <a href="/guides/tax-deductions-for-employees" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">Tax deductions for employees</a>
             <a href="/guides/tax-on-a-second-job" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">Tax on a second job</a>
             <a href="/guides/how-to-read-your-payslip" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">How to read your payslip</a>
+            <a href="/guides/sole-trader-abn-tax-and-super-guide" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">Sole trader tax and super</a>
+            <a href="/guides/tax-on-a-part-time-job-under-18" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">Tax on a part-time job under 18</a>
           </div>
         </section>
       </div>

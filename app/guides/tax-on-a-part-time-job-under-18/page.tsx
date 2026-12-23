@@ -42,6 +42,11 @@ export default function Page() {
       subtitle="A casual job after school or a summer job over the holidays: how much tax comes out of your pay, why you usually get it all back, and when you get super."
       updated="December 2026"
       quick="Wages from a job are taxed at the normal adult rates even if you are under 18. The higher rates for minors only apply to unearned income such as interest or trust distributions. An Australian resident with only job income pays no income tax on up to $22,866 in 2026-27, thanks to the $18,200 tax-free threshold and the $700 low income tax offset. Any tax your employer withholds below that comes back when you lodge a tax return. Employers only have to pay super for under-18s in a week when they work more than 30 hours."
+      calculator={
+        <>
+          Enter your expected yearly wages in the <In href="/">income tax calculator</In> to see the tax for the year.
+        </>
+      }
       keyFacts={[
         'The ATO treats wages as excepted income: a minor pays the same rates as an adult on them.',
         'Residents pay no income tax on job income up to $22,866 in 2026-27 ($18,200 threshold plus the $700 low income tax offset).',

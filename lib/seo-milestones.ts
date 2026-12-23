@@ -62,6 +62,7 @@ export const SEO_MILESTONES: Milestone[] = [
   { date: '2026-12-22', label: 'Mobile UX update: home, 88 days and salary pages', type: 'update' },
   { date: '2026-12-22', label: 'Guides search and index, new hourly calculator layout', type: 'update' },
   { date: '2026-12-23', label: 'Tax on overtime guide', type: 'guide', url: '/guides/tax-on-overtime' },
+  { date: '2026-12-23', label: 'Calculator links near the top of 33 guides', type: 'update' },
 ];
 
 /** Milestones whose date falls inside [start, end] (inclusive, YYYY-MM-DD), oldest first. */

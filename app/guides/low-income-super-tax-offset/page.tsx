@@ -33,6 +33,11 @@ export default function Page() {
       subtitle="If you earn $37,000 or less, the ATO pays back the tax on your super contributions, up to $500 a year. From 1 July 2027 the limit rises to $45,000 and the payment to $810. Here is how much you get at each salary, the cliff at the threshold, and who is left out."
       updated="December 2026"
       quick="The low income super tax offset (LISTO) is a payment of 15% of your before-tax super contributions, up to $500 a year, made by the ATO into your super fund if your adjusted taxable income is $37,000 or less. It refunds the 15% tax your fund pays on those contributions. From 1 July 2027 (the 2027-28 year) the income limit rises to $45,000 and the maximum to $810; this is law. There is no phase-out: one dollar over the limit and you get nothing. Anyone who held a temporary visa during the year, such as a working holiday maker, is not eligible, except New Zealand citizens."
+      calculator={
+        <>
+          Turn on employer super in the <In href="/">income tax calculator</In> to see the 12% paid on top of your salary.
+        </>
+      }
       keyFacts={[
         'LISTO = 15% of your concessional (before-tax) super contributions, including your employer’s super guarantee, rounded to the cent.',
         '2026-27: adjusted taxable income of $37,000 or less; maximum $500, minimum $10.',

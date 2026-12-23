@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import GuideArticle, { B, Ext, GuideSection, In, SimpleTable } from '@/components/GuideArticle';
+import GuideArticle, { B, Callout, Ext, GuideSection, In, SimpleTable } from '@/components/GuideArticle';
 
 const PATH = '/guides/help-loan-repayments-explained';
 const TITLE = 'HELP Loan Repayments 2026-27: How They Are Worked Out';
@@ -76,6 +76,11 @@ is not tax or financial advice and does not consider your circumstances. Rules c
 </p>
 }
 >
+      <Callout>
+        <B>HECS-HELP calculator.</B> Enter your repayment income to{' '}
+        <In href="/hecs-help-repayment">see your 2026-27 repayment</In>.
+      </Callout>
+
 <GuideSection title="The 2026-27 repayment table">
 <p>
 Study and training loans such as <B>HELP</B> are repaid through the tax system once your income passes a

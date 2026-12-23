@@ -45,6 +45,11 @@ export default function Page() {
       subtitle="Most backpackers on a 417 or 462 visa are foreign residents for tax purposes, but your visa label does not decide it. Here is how the ATO looks at it and why it matters at tax time."
       updated="October 2026 · Checked against the ATO on 27 October 2026"
       quick="Most working holiday makers (subclass 417 and 462) are foreign residents for tax purposes, according to the ATO. You can still become an Australian resident for tax if you pass the resides test or the 183-day test, and that can happen part-way through the year. For most WHMs the tax rate does not change either way, but WHMs who are Australian residents and nationals of Chile, Finland, Germany, Israel, Japan, Norway, Turkey or the United Kingdom may be taxed as a resident instead."
+      calculator={
+        <>
+          Switch between resident and working holiday rates in the <In href="/working-holiday-maker">working holiday tax calculator</In> to compare the tax.
+        </>
+      }
       keyFacts={[
         'Residency for tax is not the same as visa status; the ATO looks at your purpose and how you actually live.',
         'Foreign residents have no tax-free threshold and do not pay the Medicare levy (an exemption is claimed in the return).',

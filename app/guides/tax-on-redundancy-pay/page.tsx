@@ -36,6 +36,11 @@ export default function Page() {
       subtitle="If your job is made redundant, part of your payout can be tax-free. Here is how the 2026-27 tax-free limit works, how the rest is taxed, and why the same payment can cost far more tax when the redundancy is not genuine."
       updated="December 2026"
       quick="A genuine redundancy payment is tax-free up to a limit: in 2026-27 that is $13,598 plus $6,801 for each complete year of service. Anything above the limit is an employment termination payment (ETP), taxed at 32% if you are under your preservation age (60 for most people) or 17% if you are 60 or over, up to the $270,000 ETP cap. Unused annual and long service leave are not part of the redundancy payment and are taxed separately."
+      calculator={
+        <>
+          For the tax on your normal salary this year, use the <In href="/">income tax calculator</In>; the redundancy payment has its own rates.
+        </>
+      }
       keyFacts={[
         'Tax-free limit for 2026-27: $13,598 plus $6,801 for each complete year of service (it was $13,100 plus $6,552 in 2025-26).',
         'The part above the limit is an ETP: 32% under preservation age, 17% at or over it, up to the 2026-27 ETP cap of $270,000; 47% above the cap.',

@@ -41,6 +41,11 @@ export default function Page() {
       subtitle="Sacrificing salary cuts your income tax, but your study loan repayment is worked out on a wider income figure. Here is what gets added back for super, electric cars and petrol cars, with 2026-27 numbers."
       updated="December 2026"
       quick="No, not if you sacrifice into super. The ATO adds reportable super contributions back when it works out your repayment income, so on a $90,000 salary the 2026-27 repayment is $3,071 whether you sacrifice $10,000 or nothing. An electric car that is exempt from fringe benefits tax can make the repayment go up, because a grossed-up value of the car is added to your income."
+      calculator={
+        <>
+          Enter your repayment income in the <In href="/hecs-help-repayment">HECS-HELP repayment calculator</In> to see your 2026-27 repayment.
+        </>
+      }
       keyFacts={[
         'Repayment income = taxable income + reportable super contributions + reportable fringe benefits + net investment losses + exempt foreign employment income.',
         'The 2026-27 repayment starts at $69,528 and is 15 cents for each dollar above it, up to $129,717.',

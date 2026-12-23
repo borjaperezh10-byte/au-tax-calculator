@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import GuideArticle, { B, Callout, Ext, GuideSection, In, SimpleTable } from '@/components/GuideArticle';
+import GuideArticle, { B, Ext, GuideSection, In, SimpleTable } from '@/components/GuideArticle';
 import Infographic from '@/components/Infographic';
 
 const PATH = '/guides/qualifying-earnings-payday-super';
@@ -37,6 +37,11 @@ export default function Page() {
       subtitle="Since 1 July 2026 the 12% super guarantee is worked out on qualifying earnings, payday by payday. Here is every common payment, line by line, with three worked fortnightly payslips."
       updated="December 2026"
       quick="Qualifying earnings (QE) are the payments the 12% super guarantee is calculated on from 1 July 2026. They are ordinary time earnings plus all commissions and any salary sacrificed to super. Ordinary pay, casual loading, shift penalties, paid leave, bonuses and payment in lieu of notice count; overtime, reimbursements, parental leave pay and unused leave paid out when you leave do not. Super on each payday must reach the fund within 7 business days."
+      calculator={
+        <>
+          Enter the parts of one pay into the <In href="/payday-super-calculator">Payday Super calculator</In> to see its qualifying earnings, the 12% super guarantee and the date the fund must receive it.
+        </>
+      }
       keyFacts={[
         'QE replaced ordinary time earnings (OTE) as the super guarantee base on 1 July 2026; the rate is still 12%.',
         'All commissions are QE, and salary sacrificed to super counts as QE and does not reduce the 12%.',
@@ -85,12 +90,6 @@ export default function Page() {
         </p>
       }
     >
-      <Callout>
-        <B>Check a pay in seconds.</B> Enter the parts of one pay into the{' '}
-        <In href="/payday-super-calculator">Payday Super calculator</In> to see its qualifying earnings, the 12%
-        super guarantee and the date the fund must receive it.
-      </Callout>
-
       <GuideSection title="From OTE to qualifying earnings">
         <p>
           Until 30 June 2026 the super guarantee was 12% of <B>ordinary time earnings</B> (OTE), paid every quarter.

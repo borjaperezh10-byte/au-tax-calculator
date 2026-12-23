@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import GuideArticle, { B, Ext, GuideSection, In } from '@/components/GuideArticle';
+import GuideArticle, { B, Callout, Ext, GuideSection, In } from '@/components/GuideArticle';
 import { OFFICIAL } from '@/lib/specified-work';
 
 const PATH = '/guides/uk-working-holiday-specified-work-exemption';
@@ -71,6 +71,11 @@ a: 'Yes. Home Affairs says all other WHM program settings continue to apply to U
         { href: '/guides/specified-work-evidence', label: 'What evidence to keep' },
       ]}
     >
+      <Callout>
+        <B>Working holiday tax calculator.</B> On a second or third 417 visa,{' '}
+        <In href="/working-holiday-maker">see what you keep of your pay</In>.
+      </Callout>
+
       <GuideSection title="The exemption">
         <p>
           If you apply for a <B>second or third Working Holiday visa (subclass 417)</B> on or after{' '}

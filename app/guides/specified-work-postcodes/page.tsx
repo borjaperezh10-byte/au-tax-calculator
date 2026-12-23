@@ -28,6 +28,11 @@ export default function Page() {
       subtitle="Your work only counts if the postcode where you physically worked is on the eligible list for your visa and your industry. Check it here."
       updated="November 2026"
 quick="A postcode counts only if it is on the Home Affairs list for your visa and your industry, and what is checked is where you physically worked, not your employer's office. Farm work in a regional town often counts, but a bar job there usually does not, because tourism and hospitality need Northern, Remote or Very Remote Australia."
+calculator={
+  <>
+    Once your postcode is on the list, log the job in the <In href="/88-days-calculator">88 days calculator</In>.
+  </>
+}
 keyFacts={[
 'Tourism and hospitality: Northern, Remote or Very Remote Australia, plus postcodes 4406, 4416, 4498 and 7215.',
 'All postcodes in South Australia, Tasmania and the Northern Territory are regional.',

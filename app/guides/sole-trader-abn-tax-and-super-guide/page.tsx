@@ -44,6 +44,11 @@ export default function Page() {
       subtitle="Nobody withholds tax from your invoices. Here is how much of your profit goes to tax at each income level in 2026-27, when GST and PAYG instalments start, and how super works when you pay it yourself."
       updated="December 2026"
       quick="As a sole trader you pay tax on your profit at the normal individual rates, plus the 2% Medicare levy. For a resident with only ABN income in 2026-27 that is about 9% of a $45,000 profit, 14% of $60,000, 19% of $80,000 and 22% of $100,000. If you also have a job, set aside closer to 30% of the profit, because it sits on top of your wages. Keep GST separate: you must register once your GST turnover is $75,000 or more, or from your first trip if you drive ride-share."
+      calculator={
+        <>
+          Enter your expected profit, plus any wages, in the <In href="/">income tax calculator</In> to estimate your tax for the year.
+        </>
+      }
       keyFacts={[
         'Tax is on profit (income minus business expenses), not on what you invoice.',
         'A sole trader must lodge a tax return even if income is below the $18,200 tax-free threshold.',

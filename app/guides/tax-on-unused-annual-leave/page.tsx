@@ -37,6 +37,11 @@ export default function Page() {
       subtitle="Your final pay usually includes the annual leave you never took. Here is how that payout is taxed, why your employer may withhold more or less than you finally owe, and what changes after a redundancy or on a working holiday visa."
       updated="December 2026"
       quick="If you resign or are dismissed, unused annual leave you built up after 17 August 1993 is added to your income and taxed at your marginal rate when you lodge, like extra salary. Your employer withholds tax on it with ATO Schedule 7, which spreads the payout over a year of your normal pay. After a genuine redundancy, invalidity or an early retirement scheme, the ATO sets withholding at a flat 32%. Working holiday makers have it withheld under their own table, Schedule 15."
+      calculator={
+        <>
+          Enter your expected income for the whole year in the <In href="/">income tax calculator</In> to see your real tax rate.
+        </>
+      }
       keyFacts={[
         'Your employer must pay out unused annual leave when your job ends, including leave loading if you would have received it while on leave (Fair Work Ombudsman).',
         'Resignation, dismissal or retirement: leave accrued after 17 August 1993 is taxed at your marginal rate and appears in your gross payments.',

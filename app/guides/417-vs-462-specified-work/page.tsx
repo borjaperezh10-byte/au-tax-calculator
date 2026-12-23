@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import GuideArticle, { B, Ext, GuideSection, In, SimpleTable } from '@/components/GuideArticle';
+import GuideArticle, { B, Callout, Ext, GuideSection, In, SimpleTable } from '@/components/GuideArticle';
 import { OFFICIAL } from '@/lib/specified-work';
 
 const PATH = '/guides/417-vs-462-specified-work';
@@ -61,6 +61,11 @@ source={{ href: OFFICIAL.specified417, label: 'Home Affairs, specified work (417
         { href: '/guides/working-holiday-6-month-employer-limit', label: 'The 6-month employer limit' },
       ]}
     >
+      <Callout>
+        <B>88 days calculator.</B> Pick your visa and log your jobs to{' '}
+        <In href="/88-days-calculator">see which days count</In>.
+      </Callout>
+
       <GuideSection title="Side by side">
         <SimpleTable
           head={['Industry', 'Subclass 417', 'Subclass 462']}

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { B, Callout, In } from '@/components/GuideArticle';
 import { GuideBreadcrumbLd, GuideShare } from '@/components/GuideExtras';
 
 export const metadata: Metadata = {
@@ -111,6 +112,11 @@ Source: <a href="https://www.ato.gov.au/individuals-and-families/super-for-indiv
 </li>
 </ul>
 </section>
+
+        <Callout>
+          <B>Income tax calculator.</B> Turn on salary sacrifice to{' '}
+          <In href="/">see the effect on your take-home pay</In>.
+        </Callout>
 
 {/* Intro */}
         <section className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">
@@ -355,6 +361,7 @@ Source: <a href="https://www.ato.gov.au/individuals-and-families/super-for-indiv
             <a href="/guides/how-australian-income-tax-works" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">How income tax works</a>
             <a href="/hecs-help-repayment" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">HECS-HELP repayment</a>
             <a href="/tax-brackets" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">Tax brackets 2026-27</a>
+            <a href="/guides/low-income-super-tax-offset" className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors">Low income super tax offset</a>
           </div>
         </section>
       </div>

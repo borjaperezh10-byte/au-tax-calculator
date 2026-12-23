@@ -30,6 +30,11 @@ export default function Page() {
       subtitle="Normally you lodge after 30 June. If you are leaving Australia for good, the ATO may let you lodge early. Here is who can, who has to wait, and what to set up before you fly."
       updated="November 2026"
       quick="If you leave Australia permanently before 30 June and will not earn any more Australian income (other than interest, dividends and royalties), the ATO may accept your tax return early. Early returns are lodged on the paper form and take about 50 business days to process. You must wait for the normal period, 1 July to 31 October, if you are not leaving permanently, will keep earning Australian income, or have a HELP, AASL or VET Student Loan debt."
+      calculator={
+        <>
+          Enter your income for the year in the <In href="/working-holiday-maker">working holiday tax calculator</In> and compare it with the tax withheld from your pay.
+        </>
+      }
       keyFacts={[
         'Early lodgement is for people leaving Australia permanently before 30 June, with no further Australian-sourced income except interest, dividends and royalties.',
         'It is done on the paper tax return form. The ATO says processing takes 50 business days, about ten weeks.',

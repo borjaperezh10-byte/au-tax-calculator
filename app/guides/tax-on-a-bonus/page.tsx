@@ -30,6 +30,11 @@ export default function Page() {
       subtitle="A Christmas or annual bonus is not taxed at a special rate. Here is how your employer works out the tax to withhold, what you actually pay once you lodge, and how much of a $5,000 bonus you keep."
       updated="December 2026"
       quick="A bonus is ordinary income. It is added to your other income for the year and taxed at your marginal rate when you lodge your return, so on a $80,000 salary you keep about $3,400 of a $5,000 bonus. What your employer withholds on payday is only an estimate: for a bonus covering more than one pay period, the ATO's Schedule 5 spreads it across the year and caps the withholding at 47% of the bonus. The 47% is a ceiling, not a tax rate."
+      calculator={
+        <>
+          Run your salary with and without the bonus in the <In href="/">income tax calculator</In> to see what it really costs in tax.
+        </>
+      }
       keyFacts={[
         'There is no separate bonus tax rate. A bonus is taxed with the rest of your income at your marginal rate.',
         'Withholding on an annual bonus uses ATO Schedule 5, Method A: the bonus is spread over the pay periods in a year to find the extra tax.',
@@ -66,6 +71,7 @@ export default function Page() {
         { href: '/guides/how-to-read-your-payslip', label: 'How to read your payslip' },
         { href: '/guides/help-loan-repayments-explained', label: 'HELP loan repayments' },
         { href: '/guides/medicare-levy-and-surcharge', label: 'Medicare levy and surcharge' },
+        { href: '/guides/tax-on-redundancy-pay', label: 'Tax on redundancy pay' },
         { href: '/', label: 'Income tax calculator' },
       ]}
       disclaimer={
