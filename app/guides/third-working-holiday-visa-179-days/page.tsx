@@ -69,6 +69,11 @@ a: 'No. You can spread the work over the stay of your second visa and over sever
         { href: '/guides/working-holiday-6-month-employer-limit', label: 'The 6-month employer limit' },
       ]}
     >
+      <Callout>
+        <B>179 days calculator.</B> Log your jobs to{' '}
+        <In href="/88-days-calculator">see how many of the 179 days you have</In>.
+      </Callout>
+
       <GuideSection title="The requirement">
         <Callout>
           <B>Change announced on 17 November 2026:</B> the third visa still needs six months of specified work, but from

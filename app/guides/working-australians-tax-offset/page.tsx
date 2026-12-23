@@ -34,6 +34,11 @@ export default function Page() {
       subtitle="Two tax cuts for workers start on 1 July 2027 and both are already law. Here is what each one does, who misses out and how much less tax you pay in 2027-28 than in 2026-27."
       updated="December 2026"
       quick="From 1 July 2027 the rate on income between $18,201 and $45,000 falls from 15% to 14%, which saves up to $268 a year. On top of that, Australian residents with work income get the new Working Australians tax offset (WATO) of up to $250. Together, a resident earning $50,000 or more from work pays $518 less income tax in 2027-28 than in 2026-27. Both measures are law, and the offset comes through your tax return, not your payslip."
+      calculator={
+        <>
+          Enter your salary in the <In href="/tax-cuts-calculator">tax cuts calculator</In> to see what the 14% rate and the $250 offset save you.
+        </>
+      }
       keyFacts={[
         'Resident rate on $18,201 to $45,000: 16% in 2025-26, 15% in 2026-27 and 14% from 1 July 2027. The 30%, 37% and 45% rates do not change.',
         'The Working Australians tax offset (WATO) is worth up to $250 a year from the 2027-28 income year.',
@@ -92,11 +97,6 @@ export default function Page() {
         </p>
       }
     >
-      <Callout>
-        <B>Tax cuts calculator.</B> Enter your salary to see what the 14% rate and the $250 offset save you.{' '}
-        <In href="/tax-cuts-calculator">Compare your tax in 2025-26, 2026-27 and 2027-28</In>.
-      </Callout>
-
       <GuideSection title="Two cuts, one date: 1 July 2027">
         <p>
           Two separate measures start in the same income year. The first is the last step of the legislated cuts to the

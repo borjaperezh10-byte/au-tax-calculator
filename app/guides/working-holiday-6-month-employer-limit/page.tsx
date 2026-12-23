@@ -66,6 +66,11 @@ source={{ href: SIX_MONTH_OFFICIAL.limitation, label: 'Home Affairs, 6 month wor
         { href: '/guides/417-vs-462-specified-work', label: '417 vs 462 specified work' },
       ]}
     >
+      <Callout>
+        <B>88 days calculator.</B> Log your jobs and it{' '}
+        <In href="/88-days-calculator">warns you when one passes 6 months</In>.
+      </Callout>
+
       <GuideSection title="Check when your 6 months end">
         <SixMonthChecker />
       </GuideSection>

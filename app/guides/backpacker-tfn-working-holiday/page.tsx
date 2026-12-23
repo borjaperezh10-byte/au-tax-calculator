@@ -37,6 +37,11 @@ export default function Page() {
       subtitle="A TFN is how the tax system identifies you, and your employer uses it to decide how much tax to withhold. Here is how to apply, what to expect and what happens if you have not got one yet."
       updated="November 2026 · Checked against the ATO on 3 November 2026"
       quick="If you are on a working holiday (subclass 417) or Work and Holiday (subclass 462) visa, you can apply for a tax file number online, for free, once you are in Australia. The ATO says you should receive it within 28 days of it receiving your completed application, posted to an Australian address. It matters because an employer registered for working holiday makers withholds a flat 15% on the first $45,000 if you give them your TFN, while the ATO says 45% applies if you have not quoted a TFN."
+      calculator={
+        <>
+          Enter your pay in the <In href="/working-holiday-maker">working holiday tax calculator</In> to see the tax at working holiday rates.
+        </>
+      }
       keyFacts={[
         'Applying is free, done online, and you must be in Australia with a valid work rights visa.',
         'The ATO says to expect your TFN within 28 days of a complete application, posted to an Australian postal address.',

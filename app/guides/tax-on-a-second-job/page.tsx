@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { B, Callout, In } from '@/components/GuideArticle';
 import { GuideBreadcrumbLd, GuideShare } from '@/components/GuideExtras';
 
 export const metadata: Metadata = {
@@ -113,6 +114,11 @@ Source: the ATO&rsquo;s{' '}
 </li>
 </ul>
 </section>
+
+        <Callout>
+          <B>Income tax calculator.</B> Add both jobs together and{' '}
+          <In href="/">see the tax on your total income</In>.
+        </Callout>
 
 {/* Intro */}
         <section className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">

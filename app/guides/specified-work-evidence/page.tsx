@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import GuideArticle, { B, Ext, GuideSection, In } from '@/components/GuideArticle';
+import GuideArticle, { B, Callout, Ext, GuideSection, In } from '@/components/GuideArticle';
 import { OFFICIAL } from '@/lib/specified-work';
 
 const PATH = '/guides/specified-work-evidence';
@@ -69,6 +69,11 @@ a: 'Home Affairs says applicants should include evidence showing how the work su
         { href: '/guides/working-holiday-6-month-employer-limit', label: 'The 6-month employer limit' },
       ]}
     >
+      <Callout>
+        <B>88 days calculator.</B> Log each job as you go and{' '}
+        <In href="/88-days-calculator">keep a running count of your days</In>.
+      </Callout>
+
       <GuideSection title="The evidence Home Affairs lists">
         <p>For second and third visas, the official pages list evidence such as:</p>
         <ul className="list-disc pl-5 space-y-1">

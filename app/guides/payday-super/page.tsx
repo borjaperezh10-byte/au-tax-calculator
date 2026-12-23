@@ -34,6 +34,11 @@ badge="Guide · Super"
 subtitle="Since 1 July 2026 your employer has to pay your super with each payday instead of once a quarter. Here is what that means and what to check on your payslip."
 updated="December 2026"
 quick="From 1 July 2026 your employer must pay your super guarantee for each payday, and your super fund must receive it within 7 business days after you are paid. Before that it could wait until 28 days after the end of the quarter. The rate is still 12%, but it is now calculated on qualifying earnings, which include all commissions and salary sacrificed amounts that would otherwise have been qualifying earnings."
+calculator={
+  <>
+    For a pay with overtime, bonuses or leave, use the <In href="/payday-super-calculator">Payday Super calculator</In>.
+  </>
+}
 keyFacts={[
 'Deadline: the contribution must reach your super fund within 7 business days after payday, with some exceptions such as new employees.',
 'Rate: still 12%, now applied to qualifying earnings instead of ordinary time earnings.',
@@ -73,6 +78,7 @@ related={[
 { href: '/guides/departing-australia-super-dasp', label: 'Claim your super when you leave (DASP)' },
 { href: '/guides/working-holiday-maker-tax', label: 'Working holiday maker tax' },
 { href: '/guides/tax-deductions-for-employees', label: 'Tax deductions for employees' },
+{ href: '/guides/low-income-super-tax-offset', label: 'Low income super tax offset' },
 { href: '/glossary', label: 'Tax glossary' },
 ]}
 disclaimer={

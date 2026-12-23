@@ -12,6 +12,16 @@ export const metadata: Metadata = {
 const ENTRIES = [
   {
     date: '23 December 2026',
+    version: '2.29',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'Guides: every guide now links to the matching calculator or tax table near the top. No figures or tax rules changed.',
+      'More links to the guides on the low income super tax offset, sole traders, part-time jobs under 18 and redundancy pay.',
+    ],
+  },
+  {
+    date: '23 December 2026',
     version: '2.28',
     label: 'Update',
     labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',

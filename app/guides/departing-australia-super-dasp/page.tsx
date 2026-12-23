@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { B, Callout, In } from '@/components/GuideArticle';
 import { GuideBreadcrumbLd, GuideShare } from '@/components/GuideExtras';
 
 export const metadata: Metadata = {
@@ -133,6 +134,11 @@ export default function DaspGuidePage() {
             </li>
           </ul>
         </section>
+
+        <Callout>
+          <B>Working holiday tax calculator.</B> Turn on employer super to{' '}
+          <In href="/working-holiday-maker">see the 12% super on your pay</In>.
+        </Callout>
 
         {/* What is a DASP */}
         <section>

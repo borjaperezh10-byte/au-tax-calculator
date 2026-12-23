@@ -81,6 +81,11 @@ export default function Page() {
         </p>
       }
     >
+      <Callout>
+        <B>Hourly pay calculator.</B> Enter your rate and hours to{' '}
+        <In href="/hourly-to-salary-calculator">see your pay after tax</In>.
+      </Callout>
+
       <GuideSection title="The minimum wage from 1 July 2026">
         <p>
           The Fair Work Ombudsman says the national minimum wage is <B>$1,004.90 a week</B> for a 38-hour week, or{' '}

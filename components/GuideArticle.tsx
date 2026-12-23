@@ -26,6 +26,7 @@ interface Props {
   faqs: Faq[];
   related: RelatedLink[];
   quick?: string; // direct answer shown first, for search and AI assistants
+  calculator?: ReactNode; // one line with a calculator link, under the quick answer; for guides whose key facts are too long to leave it near the top
   keyFacts?: string[];
   source?: { href: string; label: string };
   disclaimer?: ReactNode;
@@ -167,6 +168,7 @@ export default function GuideArticle(props: Props) {
 <p>
 <strong className="text-slate-900 dark:text-white">Quick answer:</strong> {props.quick}
 </p>
+{props.calculator && <p>{props.calculator}</p>}
 {((props.keyFacts && props.keyFacts.length > 0) || props.source) && (
 <ul className="list-disc pl-5 space-y-1 text-[14px]">
 {props.keyFacts?.map(k => (

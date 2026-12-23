@@ -75,16 +75,16 @@ a: 'Home Affairs says you should agree the number of working hours with your emp
       ]}
     >
       <section className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">
+        <Callout>
+          Want the number for your own jobs? Log them in the <In href="/88-days-calculator">88 days calculator</In>{' '}
+          — it applies the rules below and checks your postcode.
+        </Callout>
         <p>
           To get a second Working Holiday visa you need <B>88 days</B> of specified work; for a third, <B>179 days</B>.
           Those numbers are not &ldquo;88 shifts&rdquo;. They are <B>calendar days</B>, and the way Home Affairs
           counts them depends on whether you work full-time or part-time. Get this wrong and you can end up a few
           weeks short when you apply.
         </p>
-        <Callout>
-          Want the number for your own jobs? Log them in the <In href="/88-days-calculator">88 days calculator</In>{' '}
-          — it applies the rules below and checks your postcode.
-        </Callout>
         <Callout>
           <B>Change announced on 17 November 2026:</B> from 1 March 2027 the second visa requirement rises from 88
           to 120 days, and second and third visa applicants (except UK passport holders) will need an invitation. If you

@@ -34,6 +34,11 @@ export default function Page() {
       subtitle="Registration opened on 1 December 2026. From 1 March 2027 second and third working holiday visas (subclasses 417 and 462) need an invitation, and the second visa needs 120 days of specified work. How to register, the selection dates and what the 28 February 2027 deadline means."
       updated="December 2026"
       quick="Registration opened on 1 December 2026. You register in ImmiAccount, choose one of four forms (second or third, 417 or 462) and pay a non-refundable AUD 25 fee. Selection is random; the first rounds are on 18 January and 15 February 2027, and an invitation (your Next Year Regional Work Guarantee) gives you 12 months from the date it is issued to apply, starting no earlier than 1 March 2027. If you finish your specified work and lodge a valid application by 23:59 AEDT on 28 February 2027, you can still apply directly without registering. UK passport holders are exempt."
+      calculator={
+        <>
+          Enter your dates in the <In href="/88-days-calculator#transition-check">88 or 120 days check</In> to see which rule applies to you.
+        </>
+      }
       keyFacts={[
         'Registration opened 1 December 2026 in ImmiAccount and closes 30 June 2027. The fee is AUD 25, non-refundable.',
         'Selection is random and automated, in monthly rounds per category. The first rounds are 18 January and 15 February 2027.',

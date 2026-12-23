@@ -2,6 +2,7 @@
 
 | Fecha | URL | Tipo | PR | Difusión |
 |---|---|---|---|---|
+| 2026-12-23 | 33 guías de /guides | Actualización (enlace a la calculadora al principio y más enlaces a LISTO, autónomos, menores de 18 y redundancy) | #34 | no aplica |
 | 2026-12-23 | /guides/tax-on-overtime | Guía nueva (enlaces desde las guías de bonus, QE, tipo marginal y salario mínimo, y el hub de portada) | #24 | X: programado 2026-12-24 02:08 Madrid (Buffer 6b2ba30ebb9e79a598e826a6); Pinterest: hecho 2026-12-23 (https://www.pinterest.com/pin/1134344224965640596) |
 | 2026-12-22 | /hourly-to-salary-calculator, /tax-cuts-calculator, /guides, /guides/payday-super e índice lateral en todas las guías | Actualización (segunda fase de la auditoría de UX) | #32 | no aplica |
 | 2026-12-22 | /, /88-days-calculator, /salary/*, /guides y calculadoras | Actualización (mejoras de experiencia móvil de la auditoría de UX; aviso de cookies y AdSense apagados con ADS_ENABLED) | #31 | no aplica |
