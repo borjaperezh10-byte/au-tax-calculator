@@ -35,11 +35,11 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   { path: '/methodology', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
 
   // Guides hub
-  { path: '/guides', updated: '2026-12-22', freq: 'weekly', priority: 0.9 },
+  { path: '/guides', updated: '2026-12-23', freq: 'weekly', priority: 0.9 },
 
   // Guides: the basics and your pay
   { path: '/guides/how-australian-income-tax-works', updated: '2026-12-08', freq: 'monthly', priority: 0.8 },
-  { path: '/guides/marginal-vs-effective-tax-rate', updated: '2026-12-15', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/marginal-vs-effective-tax-rate', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
   { path: '/guides/working-australians-tax-offset', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
   { path: '/guides/medicare-levy-and-surcharge', updated: '2026-11-30', freq: 'monthly', priority: 0.8 },
   { path: '/guides/how-to-read-your-payslip', updated: '2026-12-17', freq: 'monthly', priority: 0.8 },
@@ -47,13 +47,14 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   { path: '/guides/does-salary-sacrifice-reduce-hecs', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
   { path: '/guides/tax-on-a-second-job', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
   { path: '/guides/tax-on-a-part-time-job-under-18', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
-  { path: '/guides/qualifying-earnings-payday-super', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/qualifying-earnings-payday-super', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
   { path: '/guides/payday-super', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
   { path: '/guides/low-income-super-tax-offset', updated: '2026-12-18', freq: 'monthly', priority: 0.8 },
-  { path: '/guides/tax-on-a-bonus', updated: '2026-12-10', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/tax-on-a-bonus', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/tax-on-overtime', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
   { path: '/guides/tax-on-unused-annual-leave', updated: '2026-12-16', freq: 'monthly', priority: 0.8 },
   { path: '/guides/tax-on-redundancy-pay', updated: '2026-12-16', freq: 'monthly', priority: 0.8 },
-  { path: '/guides/minimum-wage-after-tax', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/minimum-wage-after-tax', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
   { path: '/guides/help-loan-repayments-explained', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
 
   // Guides: tax time

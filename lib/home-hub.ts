@@ -32,6 +32,7 @@ export const HOME_HUB: HubGroup[] = [
       { href: '/hourly-to-salary-calculator', label: 'Hourly to salary calculator' },
       { href: '/guides/minimum-wage-after-tax', label: 'Minimum wage after tax' },
       { href: '/guides/tax-on-a-bonus', label: 'Tax on a bonus' },
+      { href: '/guides/tax-on-overtime', label: 'Is overtime taxed more?' },
       { href: '/guides/tax-on-unused-annual-leave', label: 'Tax on unused annual leave' },
       { href: '/guides/tax-on-redundancy-pay', label: 'Tax on redundancy pay' },
       { href: '/guides/tax-on-a-second-job', label: 'Tax on a second job' },

@@ -192,6 +192,10 @@ export default function Page() {
           <li>
             <B>The 47% figure</B> appears in payroll systems as a limit. Seeing it does not mean the bonus was taxed at 47%.
           </li>
+          <li>
+            <B>Overtime is not a bonus either.</B> It is added to the pay it belongs to and withheld with the normal table;
+            see <In href="/guides/tax-on-overtime">tax on overtime</In>.
+          </li>
         </ul>
         <p>
           Check each line with <In href="/guides/how-to-read-your-payslip">how to read your payslip</In>, and estimate

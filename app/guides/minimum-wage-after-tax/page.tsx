@@ -165,7 +165,7 @@ export default function Page() {
           <li>Your employer withholds tax each pay using the ATO tax tables, which round and spread the year differently.</li>
           <li>A HELP debt adds repayments once your repayment income passes the threshold; the minimum wage is below it in 2026-27.</li>
           <li>Not claiming the tax-free threshold, or having a second job, increases the tax withheld. See <In href="/guides/tax-on-a-second-job">tax on a second job</In>.</li>
-          <li>Award rates, penalty rates and overtime are often higher than the national minimum wage. Junior rates for workers under 21 are lower; if you are under 18, see <In href="/guides/tax-on-a-part-time-job-under-18">tax on a part-time job under 18</In>.</li>
+          <li>Award rates, penalty rates and overtime are often higher than the national minimum wage; see <In href="/guides/tax-on-overtime">how overtime is taxed</In>. Junior rates for workers under 21 are lower; if you are under 18, see <In href="/guides/tax-on-a-part-time-job-under-18">tax on a part-time job under 18</In>.</li>
         </ul>
         <p>
           Use the <In href="/">income tax calculator</In> with your own pay, or check each line with{' '}

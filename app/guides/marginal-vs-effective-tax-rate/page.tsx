@@ -255,7 +255,7 @@ Source: <a href="https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian
         <section>
           <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">Common mistakes</h2>
           <div className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">
-            <ul className="list-disc pl-5 space-y-2"><li>Applying the bracket rate to the whole salary. On $90,000 the tax is about 21.5% of income, not 30%.</li><li>Judging a bonus or overtime by the tax withheld from that one payslip. Withholding is an estimate; the return settles the real figure.</li><li>Leaving out the 2% Medicare levy and any HELP repayment when working out what a raise is worth.</li><li>Comparing job offers by marginal rate. Compare take-home pay instead, for example with the <a href="/" className="text-blue-600 dark:text-blue-400 hover:underline">calculator</a>.</li></ul>
+            <ul className="list-disc pl-5 space-y-2"><li>Applying the bracket rate to the whole salary. On $90,000 the tax is about 21.5% of income, not 30%.</li><li>Judging a bonus or overtime by the tax withheld from that one payslip. Withholding is an estimate; the return settles the real figure. See <a href="/guides/tax-on-overtime" className="text-blue-600 dark:text-blue-400 hover:underline">tax on overtime</a> for examples.</li><li>Leaving out the 2% Medicare levy and any HELP repayment when working out what a raise is worth.</li><li>Comparing job offers by marginal rate. Compare take-home pay instead, for example with the <a href="/" className="text-blue-600 dark:text-blue-400 hover:underline">calculator</a>.</li></ul>
           </div>
         </section>
 
