@@ -31,19 +31,18 @@ export default function Page() {
       headline={TITLE}
       description={DESC}
       badge="Guide · Your pay"
-      subtitle="Extra shifts over Christmas or a busy month of overtime: what your employer withholds, what you really pay once you lodge, and why overtime usually earns you no super."
+      subtitle="What is withheld from an overtime pay, what you really owe for the year, and why overtime usually earns no super."
       updated="December 2026"
-      quick="No. Overtime is ordinary income, taxed at your marginal rate like the rest of your pay. Your employer adds it to that pay and withholds with the normal ATO tax table, and for most people the extra withheld is close to the real tax: on a $67,600 salary, $600 of overtime has $192 withheld and costs $192 in tax for the year (32%). The share looks higher only when your income sits where the low income tax offset phases out or near a bracket edge. Overtime outside your ordinary hours is usually not qualifying earnings, so it earns no 12% super."
+      quick="No. Overtime is taxed at your marginal rate, like the rest of your pay. Your employer withholds with the normal ATO tax table on the total pay. On a $67,600 salary, $600 of overtime has $192 withheld and costs $192 in tax for the year (32%)."
       keyFacts={[
-        'There is no overtime tax rate. Overtime is added to your other income and taxed at your marginal rate.',
-        'Overtime paid in a pay period, or one period late, is withheld with the normal tax table on the total pay for that period (ATO Schedule 5 rules).',
-        'Only overtime that should have been paid in an earlier period is a back payment, withheld with Schedule 5 Method A.',
-        'For a resident on about $67,000 to $135,000 the extra withheld on overtime is almost exactly the 32% it costs (30% plus Medicare levy).',
-        'Overtime outside ordinary hours set by an award or agreement is not qualifying earnings, so no super guarantee is due on it.',
+        'There is no separate overtime tax rate.',
+        'Overtime paid in the normal pay cycle, even one period later, uses the normal tax table.',
+        'Overtime owed from an earlier period is a back payment (Schedule 5).',
+        'Overtime outside ordinary hours set by an award or agreement earns no 12% super guarantee.',
       ]}
       source={{
         href: ATO_LI_2026_18,
-        label: 'ATO, Taxation Administration (Withholding Schedules) Instrument 2026 (LI 2026/18), Schedules 1 and 5, from 1 July 2026',
+        label: 'ATO, withholding schedules LI 2026/18, from 1 July 2026',
       }}
       faqs={[
         {
@@ -81,7 +80,7 @@ export default function Page() {
       ]}
       disclaimer={
         <p>
-          This guide is general information about the 2026-27 income year. Sources, checked 21 December 2026: the ATO
+          This guide is general information about the 2026-27 income year. Sources, checked 23 December 2026: the ATO
           withholding schedules in <Ext href={ATO_LI_2026_18}>LI 2026/18</Ext> (Schedule 1 formulas and Schedule 5 rules
           for back payments, from 1 July 2026), ATO <Ext href={ATO_RATES}>resident tax rates</Ext> (updated 13 August
           2026), <Ext href={ATO_LITO}>low income tax offset</Ext> (updated 1 December 2026) and{' '}
@@ -92,6 +91,11 @@ export default function Page() {
         </p>
       }
     >
+      <Callout>
+        <B>Income tax calculator.</B> Add the overtime you expect to your salary and{' '}
+        <In href="/">see your tax and take-home pay for 2026-27</In>.
+      </Callout>
+
       <GuideSection title="There is no overtime tax rate">
         <p>
           Overtime is part of your salary and wages for the year. When you lodge, the ATO adds it to everything else you
@@ -107,7 +111,7 @@ export default function Page() {
       <GuideSection title="How your employer withholds tax on overtime">
         <p>
           The ATO&rsquo;s withholding instrument for 2026-27 sets the rule. Overtime paid in the period you worked it is
-          simply part of that pay. Overtime paid <B>one pay period late</B> is also treated as part of the normal pay
+          simply part of that pay. Overtime that payroll normally pays <B>one pay period late</B> is also treated as part of the normal pay
           cycle, not as a back payment. In both cases the employer works out the tax on the <B>total pay</B> for the
           period with the normal tax table (Schedule 1).
         </p>

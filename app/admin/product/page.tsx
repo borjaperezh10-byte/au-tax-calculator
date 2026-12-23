@@ -151,7 +151,7 @@ export default async function ProductPage() {
         {hasEmbeds && (
           <section className={BOX}>
             <h2 className={H2}>Embeds</h2>
-            <p className={NOTE}>Sites that loaded an embedded widget, by Referer host.</p>
+            <p className={NOTE}>Sites that loaded an embedded widget, by host. Our own preview page is not counted.</p>
             <table className="w-full text-sm">
               <tbody className="text-slate-700 dark:text-slate-300">
                 {paths.embed_loaded.map(([k, v]) => (
@@ -166,7 +166,7 @@ export default async function ProductPage() {
         )}
         {!hasEmbeds && (
           <p className="text-xs text-slate-400">
-            Embeds: the counter is ready, but the site has no embeddable widget yet, so this section stays hidden until one exists.
+            Embeds: no other site has loaded a widget from /free-tax-calculator-widget in this period.
           </p>
         )}
       </div>

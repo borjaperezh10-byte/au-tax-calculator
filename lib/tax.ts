@@ -41,12 +41,14 @@ export const PERIOD_LABELS: Record<Period, string> = {
 
 // ─── RESIDENT INCOME TAX (before offsets) ─────────────────────────────────────
 // Source: ATO tax rates 2026-27 | ato.gov.au/tax-rates-and-codes
-export function calcResidentIncomeTax(income: number): number {
+/** @param firstRate rate on $18,201–$45,000: 15% in 2026-27 (16% in 2025-26, 14% from 1 July 2027). */
+export function calcResidentIncomeTax(income: number, firstRate = 0.15): number {
   if (income <= 18_200)  return 0;
-  if (income <= 45_000)  return (income - 18_200) * 0.15;
-  if (income <= 135_000) return 4_020 + (income - 45_000) * 0.30;
-  if (income <= 190_000) return 31_020 + (income - 135_000) * 0.37;
-  return 51_370 + (income - 190_000) * 0.45;
+  if (income <= 45_000)  return (income - 18_200) * firstRate;
+  const first = 26_800 * firstRate; // $4,020 at 15%
+  if (income <= 135_000) return first + (income - 45_000) * 0.30;
+  if (income <= 190_000) return first + 27_000 + (income - 135_000) * 0.37;
+  return first + 47_350 + (income - 190_000) * 0.45;
 }
 
 // ─── NON-RESIDENT INCOME TAX ──────────────────────────────────────────────────
@@ -354,6 +356,115 @@ export const WHM_BRACKETS_2627 = [
   { range: '$190,001+',           rate: '45%', note: '' },
 ];
 
+// ─── TAX CUTS COMPARISON: 2025-26, 2026-27 AND 2027-28 ────────────────────────
+// Sources (checked 22 December 2026):
+// - ATO, Tax rates: Australian residents (updated 13 August 2026): 16% and 15% rates
+// - ATO, Personal income tax: new tax cuts (updated 13 May 2026, "now law"): 14% from 1 July 2027
+// - ATO, Standard deduction for work-related expenses (updated 2 November 2026)
+// - Treasury Laws Amendment (Tax Reform No. 1) Act 2026 (C2026A00049): ITAA 1997 s 25-130
+//   (standard deduction) and ss 61-155 and 61-160 (Working Australians tax offset, WATO)
+// - ATO, Study and training support loans thresholds (updated 30 June 2026)
+// The Medicare levy uses the 2025-26 thresholds in every year and HELP uses the 2026-27 thresholds
+// for 2027-28: the later figures are not published yet.
+
+export type TaxCutYear = '2025-26' | '2026-27' | '2027-28';
+
+export const TAX_CUT_SETTINGS: Record<
+  TaxCutYear,
+  { firstRate: number; standardDeduction: number; wato: number; helpYear: '2025-26' | '2026-27' }
+> = {
+  '2025-26': { firstRate: 0.16, standardDeduction: 0, wato: 0, helpYear: '2025-26' },
+  '2026-27': { firstRate: 0.15, standardDeduction: 1_000, wato: 0, helpYear: '2026-27' },
+  '2027-28': { firstRate: 0.14, standardDeduction: 1_000, wato: 250, helpYear: '2026-27' },
+};
+
+/** HELP repayment for 2025-26 (ATO Table 2); calcHECS covers 2026-27. */
+export function calcHECS2526(repaymentIncome: number): number {
+  if (repaymentIncome <= 67_000) return 0;
+  if (repaymentIncome <= 125_000) return Math.round((repaymentIncome - 67_000) * 0.15);
+  if (repaymentIncome <= 179_285) return Math.round(8_700 + (repaymentIncome - 125_000) * 0.17);
+  return Math.round(repaymentIncome * 0.10);
+}
+
+export interface TaxCutInput {
+  /** Gross salary or wages for the year: the only income modelled. */
+  salary: number;
+  /** Work expenses the person can claim, of the kind that reduces the standard deduction. */
+  workExpenses: number;
+  help: boolean;
+}
+
+export interface TaxCutYearResult {
+  year: TaxCutYear;
+  /** Deduction used: own expenses, or the standard deduction when it is higher. */
+  deduction: number;
+  usesStandardDeduction: boolean;
+  taxableIncome: number;
+  /** Before offsets. */
+  grossTax: number;
+  /** Offsets actually used (they cannot take the tax below nil). */
+  lito: number;
+  wato: number;
+  incomeTax: number;
+  medicareLevy: number;
+  /** Income tax plus Medicare levy, without HELP. */
+  totalTax: number;
+  help: number;
+  takeHome: number;
+  /** Tax saved against 2025-26, by measure. The three parts add up to `total`. */
+  saving: { rate: number; deduction: number; wato: number; total: number };
+}
+
+function residentTax(taxable: number, firstRate: number, watoMax: number) {
+  const grossTax = calcResidentIncomeTax(taxable, firstRate);
+  const lito = Math.min(grossTax, calcLITO(taxable, 'resident'));
+  // s 61-160: lesser of $250 and the basic tax on net labour income, which here is all the
+  // taxable income. Non-refundable, so also limited to the tax left after LITO.
+  const wato = Math.min(watoMax, grossTax - lito);
+  const incomeTax = grossTax - lito - wato;
+  const medicareLevy = calcMedicareLevy(taxable, 'resident');
+  return { grossTax, lito, wato, incomeTax, medicareLevy, totalTax: incomeTax + medicareLevy };
+}
+
+/** One year of the comparison on /tax-cuts-calculator (full-year resident, salary only, no MLS). */
+export function calcTaxCutYear(input: TaxCutInput, year: TaxCutYear): TaxCutYearResult {
+  const salary = pos(input.salary);
+  const own = Math.min(salary, pos(input.workExpenses));
+  const base = TAX_CUT_SETTINGS['2025-26'];
+  const s = TAX_CUT_SETTINGS[year];
+
+  const standard = Math.min(s.standardDeduction, salary);
+  const deduction = Math.max(own, standard);
+  const taxableIncome = salary - deduction;
+  const result = residentTax(taxableIncome, s.firstRate, s.wato);
+
+  // Add one measure at a time: rate, then deduction, then WATO.
+  const before = residentTax(salary - own, base.firstRate, 0).totalTax;
+  const withRate = residentTax(salary - own, s.firstRate, 0).totalTax;
+  const withDeduction = residentTax(taxableIncome, s.firstRate, 0).totalTax;
+
+  const help = !input.help ? 0 : s.helpYear === '2025-26' ? calcHECS2526(taxableIncome) : calcHECS(taxableIncome);
+  return {
+    year,
+    deduction,
+    usesStandardDeduction: standard > own,
+    taxableIncome,
+    ...result,
+    help,
+    takeHome: salary - result.totalTax - help,
+    saving: {
+      rate: before - withRate,
+      deduction: withRate - withDeduction,
+      wato: withDeduction - result.totalTax,
+      total: before - result.totalTax,
+    },
+  };
+}
+
+export function compareTaxCuts(input: TaxCutInput): TaxCutYearResult[] {
+  return (Object.keys(TAX_CUT_SETTINGS) as TaxCutYear[]).map(y => calcTaxCutYear(input, y));
+}
+
 // ─── PAYG WITHHOLDING (what your employer takes out of each pay) ─────────────
 // Source: ATO Schedule 1 – Statement of formulas for calculating amounts to be
 // withheld (NAT 1004), Schedule 8 – study and training support loans
@@ -566,6 +677,107 @@ export function payTableAmounts(period: PayPeriod): number[] {
   return out;
 }
 
+// ─── HOURLY PAY (permanent and casual) ────────────────────────────────────────
+// Sources (checked 22 December 2026):
+// - Fair Work Ombudsman, minimum wage increase (1 July 2026): $26.44 an hour, $33.05 casual
+//   (25% loading included), $25.74 entry-level award rate for up to the first six months.
+// - Fair Work Ombudsman, National Employment Standards: 38-hour week, 4 weeks of paid annual
+//   leave and 10 days of paid sick and carer's leave for permanent staff, not for casuals.
+
+export const MIN_WAGE_HOURLY_2627 = 26.44;
+export const MIN_WAGE_CASUAL_HOURLY_2627 = 33.05;
+export const MIN_WAGE_ENTRY_HOURLY_2627 = 25.74;
+export const CASUAL_LOADING = 0.25;
+export const FULL_TIME_HOURS = 38;
+/** Paid weeks assumed for a casual who takes the four weeks off a permanent worker gets paid. */
+export const CASUAL_DEFAULT_WEEKS = 48;
+
+export interface HourlyPayInput {
+  /** Hourly rate before tax. */
+  rate: number;
+  hoursPerWeek: number;
+  /** Weeks paid in the year: 52 for permanent staff (leave is paid), usually fewer for casuals. */
+  weeksPaid: number;
+  casual: boolean;
+  /** Casuals only: true when `rate` already contains the 25% loading. */
+  loadingIncluded?: boolean;
+  residency: ResidencyType;
+  hecs: boolean;
+}
+
+export interface HourlyPayResult {
+  /** Hourly rate actually paid, casual loading included. */
+  paidRate: number;
+  /** Rate without the casual loading (same as paidRate for permanent staff). */
+  baseRate: number;
+  loadingPerHour: number;
+  grossWeek: number;
+  hoursPaid: number;
+  annual: TaxResult;
+  /** Take-home pay for each hour paid. */
+  netHour: number;
+  /** Take-home pay in a week that is paid. */
+  netWeek: number;
+  netFortnight: number;
+  /** Year's take-home divided by 12. */
+  netMonth: number;
+  /** 12% super guarantee, up to the maximum contributions base. */
+  superYear: number;
+}
+
+/** Yearly tax on an hourly rate, spread over the hours and weeks that are paid. */
+export function calcHourlyPay(i: HourlyPayInput): HourlyPayResult {
+  const rate = pos(i.rate);
+  const hours = pos(i.hoursPerWeek);
+  const weeks = Math.min(52, pos(i.weeksPaid));
+  const paidRate = i.casual && !i.loadingIncluded ? rate * (1 + CASUAL_LOADING) : rate;
+  const baseRate = i.casual ? paidRate / (1 + CASUAL_LOADING) : rate;
+  const grossWeek = paidRate * hours;
+  const annual = calculate(grossWeek * weeks, i.residency, i.hecs, true);
+  const hoursPaid = hours * weeks;
+  return {
+    paidRate,
+    baseRate,
+    loadingPerHour: paidRate - baseRate,
+    grossWeek,
+    hoursPaid,
+    annual,
+    netHour: hoursPaid > 0 ? annual.netIncome / hoursPaid : 0,
+    netWeek: weeks > 0 ? annual.netIncome / weeks : 0,
+    netFortnight: weeks > 0 ? (annual.netIncome / weeks) * 2 : 0,
+    netMonth: annual.netIncome / 12,
+    superYear: Math.min(annual.grossIncome, MAX_CONTRIBUTION_BASE_2627) * SUPER_GUARANTEE_RATE,
+  };
+}
+
+/** Hourly rates that have their own page (/hourly/NN). */
+export const HOURLY_PAGES = [25, 28, 30, 32, 35, 40, 45, 50];
+
+// ─── WHERE A SALARY SITS (ABS Employee earnings, August 2025) ────────────────
+// Source: ABS, Employee earnings, August 2025 (released 12 December 2025, latest available on
+// 22 December 2026). Weekly earnings before tax in the main job, all employees including
+// part-time. The full-time median is $1,741 a week and the median hourly rate $42.90.
+export const ABS_WEEKLY_PERCENTILES: readonly (readonly [number, number])[] = [
+  [10, 450], [25, 900], [50, 1_425], [75, 2_127], [90, 3_000],
+];
+export const ABS_MEDIAN_WEEKLY_ALL = 1_425;
+export const ABS_MEDIAN_WEEKLY_FULL_TIME = 1_741;
+export const ABS_MEDIAN_HOURLY = 42.9;
+
+/**
+ * Approximate percentile of a yearly salary among all employees, as a straight line between
+ * the percentiles the ABS publishes. Null outside the 10th to 90th range, where it has no data.
+ */
+export function approxEarningsPercentile(annual: number): number | null {
+  const weekly = annual / 52;
+  for (let k = 1; k < ABS_WEEKLY_PERCENTILES.length; k++) {
+    const [p0, w0] = ABS_WEEKLY_PERCENTILES[k - 1];
+    const [p1, w1] = ABS_WEEKLY_PERCENTILES[k];
+    if (weekly >= w0 && weekly <= w1) return p0 + ((weekly - w0) / (w1 - w0)) * (p1 - p0);
+  }
+  return null;
+}
+
 // ─── PAYDAY SUPER (from 1 July 2026) ──────────────────────────────────────────
 // Sources (checked 17 December 2026):
 // - ATO, What payments are qualifying earnings (updated 2 September 2026)
@@ -691,4 +903,59 @@ export function addPaydaySuperBusinessDays(iso: string, n: number): string {
  *  20 for the first contribution for a new (or rehired) employee or to a new fund. */
 export function paydaySuperDueDate(payday: string, firstContribution: boolean): string {
   return addPaydaySuperBusinessDays(payday, firstContribution ? 20 : 7);
+}
+
+// ─── EMBEDDABLE WIDGETS (/embed/*) ────────────────────────────────────────────
+
+/** What the amount typed in the widget is paid per. */
+export type EmbedPer = 'hour' | 'weekly' | 'fortnightly' | 'annual';
+
+export interface EmbedPayInput {
+  /** Pay before tax for each `per`. */
+  amount: number;
+  per: EmbedPer;
+  /** Only used when the amount is per hour. */
+  hoursPerWeek: number;
+  /** Weeks paid in the income year, at most 52. Not used for annual amounts. */
+  weeksPaid: number;
+  residency: ResidencyType;
+  hecs: boolean;
+}
+
+export interface EmbedPayAmounts {
+  gross: number;
+  net: number;
+  /** Income tax after offsets, plus the Medicare levy. */
+  tax: number;
+  hecs: number;
+  super: number;
+}
+
+export interface EmbedPayResult {
+  /** Period the `period` amounts refer to: an hourly rate is shown per week. */
+  shownPer: Exclude<EmbedPer, 'hour'>;
+  period: EmbedPayAmounts;
+  year: EmbedPayAmounts;
+}
+
+/** Tax on the whole year's pay, spread evenly over the pays received. Assumes private hospital cover (no surcharge). */
+export function calcEmbedPay(i: EmbedPayInput): EmbedPayResult {
+  const weeks = Math.min(52, pos(i.weeksPaid));
+  const shownPer = i.per === 'hour' ? 'weekly' : i.per;
+  const pays = shownPer === 'annual' ? 1 : shownPer === 'fortnightly' ? weeks / 2 : weeks;
+  const perPay = pos(i.amount) * (i.per === 'hour' ? pos(i.hoursPerWeek) : 1);
+  const r = calculate(perPay * pays, i.residency, i.hecs, true);
+  const year: EmbedPayAmounts = {
+    gross: r.grossIncome,
+    net: r.netIncome,
+    tax: r.netIncomeTax + r.medicareLevy,
+    hecs: r.hecsRepayment,
+    super: Math.min(r.grossIncome, MAX_CONTRIBUTION_BASE_2627) * SUPER_GUARANTEE_RATE,
+  };
+  const share = (n: number) => (pays > 0 ? n / pays : 0);
+  return {
+    shownPer,
+    period: { gross: share(year.gross), net: share(year.net), tax: share(year.tax), hecs: share(year.hecs), super: share(year.super) },
+    year,
+  };
 }

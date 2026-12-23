@@ -12,11 +12,103 @@ export const metadata: Metadata = {
 const ENTRIES = [
   {
     date: '23 December 2026',
+    version: '2.28',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'New guide: tax on overtime. Overtime has no special rate: it is withheld with the normal table on the total pay (or with Schedule 5 when it is a back payment), and the extra tax withheld is compared with the real cost at five salaries for 2026-27. Also why overtime outside ordinary hours earns no super while public holiday penalties do. Linked from the bonus, qualifying earnings, marginal rate and minimum wage guides and the home page guide hub.',
+    ],
+  },
+  {
+    date: '22 December 2026',
+    version: '2.27',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'Hourly to salary calculator: new layout with your take-home pay beside the form, quick buttons for common rates and the legal minimum. The figures are calculated as before.',
+      'Tax cuts calculator: quick salary and expense buttons, and take-home pay for each year.',
+      'Guides page: search box, topic filters and two columns.',
+      'Payday Super guide: a small calculator for the 12% super on one pay and the date your fund must receive it.',
+      'Guides on wide screens: an index of the page and the matching calculator beside the text.',
+    ],
+  },
+  {
+    date: '22 December 2026',
+    version: '2.26',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'Easier to use on phones: the salary field is on the first screen of the home page, the header no longer cuts off, small grey text has more contrast and buttons are larger.',
+      'The main calculator always shows weekly, fortnightly and monthly take-home pay, and links under each result open the next calculator with your salary filled in.',
+      '88 days calculator: a shorter summary, dates written out in words and an optional ABN. Salary pages: the HECS-HELP comparison now fits on a phone.',
+      'The cookie banner is off while the site shows no ads. No advertising cookies are set.',
+    ],
+  },
+  {
+    date: '22 December 2026',
+    version: '2.25',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'Six one-page infographics, each on its own page: tax brackets for 2026-27 and 2027-28, fortnightly pay after tax, HECS-HELP repayments, qualifying earnings for Payday Super, hourly rates after tax, and 88 or 120 days for a second working holiday visa. The pay and tax figures come from the same code as our calculators.',
+    ],
+  },
+  {
+    date: '22 December 2026',
+    version: '2.24',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'New free widgets for other websites (/free-tax-calculator-widget): a 2026-27 income tax calculator and a working holiday tax calculator that anyone can embed with one block of HTML. No ads or cookies inside. The terms of use and the privacy policy now cover them.',
+    ],
+  },
+  {
+    date: '22 December 2026',
+    version: '2.23',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'New tax cuts calculator (/tax-cuts-calculator): the same salary under the 2025-26, 2026-27 and 2027-28 rules, with the saving split between the lower rate (16% to 15% to 14%), the $1,000 standard work deduction and the $250 Working Australians tax offset, plus HELP repayments. Checked against the Budget 2026-27 examples and linked from the tax brackets page, the two related guides, the home page hub and the menu.',
+    ],
+  },
+  {
+    date: '22 December 2026',
+    version: '2.22',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'New hourly to salary calculator (/hourly-to-salary-calculator): take-home pay per hour, week, fortnight, month and year for permanent and casual staff, with the 25% casual loading shown separately, unpaid weeks for casuals, working holiday and foreign resident rates, HELP and 12% super.',
+      'New pages for $25, $28, $30, $32, $35, $40, $45 and $50 an hour: 38 and 20 hours a week, permanent and casual, and what each rate means against the minimum wage, the HELP threshold or the median hourly rate. Linked from the minimum wage guide.',
+      'Salary pages: two new sections. One compares the salary with the ABS median and percentiles and shows what is left after housing for one person and for a family of four; the other shows take-home pay with and without a HELP debt.',
+    ],
+  },
+  {
+    date: '22 December 2026',
+    version: '2.21',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'New guide: does salary sacrifice reduce HECS-HELP? Super contributions are added back to repayment income, so the 2026-27 repayment does not change; the withholding gap at tax time, and how reportable fringe benefits from an electric or petrol car change the repayment, with figures for $75,000, $90,000 and $110,000.',
+      'New guide: sole trader (ABN) tax and super. How much of the profit goes to tax from $30,000 to $150,000, with and without a job or HELP debt, the small business income tax offset, GST at $75,000, PAYG instalments and the notice of intent for deductible super. Both guides are linked from the guides index, the home page hub and related pages.',
+    ],
+  },
+  {
+    date: '22 December 2026',
     version: '2.20',
     label: 'Update',
     labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
     changes: [
-      'New guide: tax on overtime. Overtime has no special rate: it is withheld with the normal table on the total pay (or with Schedule 5 when it is a back payment), and the extra tax withheld is compared with the real cost at five salaries for 2026-27. Also why overtime outside ordinary hours earns no super while public holiday penalties do. Linked from the bonus and qualifying earnings guides and the home page guide hub.',
+      '88 days calculator: new 2027 transition check. Enter the days you have, your weekly hours and the date you plan to lodge, and it estimates whether you complete 88 days by 28 February 2027 or how many more you need for the 120 days that apply from 1 March 2027.',
+      'Next Year Regional Work Guarantee guide: Home Affairs now says the 120 days are calendar days, not shifts. Links added to the new check, the DASP guide and the working holiday calculator.',
+    ],
+  },
+  {
+    date: '22 December 2026',
+    version: '2.19',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'New guide: tax on a part-time job when you are under 18. Wages are taxed at adult rates (excepted income), so a resident pays no income tax on up to $22,866 in 2026-27; weekly withholding with and without the tax-free threshold, a summer job refund example, two jobs at once, and the rule that under-18s only get the super guarantee in a week with more than 30 hours. Linked from the second job and minimum wage guides and the home page guide hub.',
     ],
   },
   {

@@ -6,6 +6,8 @@ import MobileNav from '@/components/MobileNav';
 import SiteNav from '@/components/SiteNav';
 import { FOOTER_POPULAR_GUIDES, NAV_GROUPS, NAV_TOP_LINKS } from '@/lib/nav';
 import './globals.css';
+import SiteFonts from '@/components/SiteFonts';
+import SiteOnly from '@/components/SiteOnly';
 import ThemeToggle from '@/components/ThemeToggle';
 import { LAST_REVIEWED } from '@/lib/site';
 
@@ -14,6 +16,8 @@ import { LAST_REVIEWED } from '@/lib/site';
 const THEME_BOOT_SCRIPT = `
 (function () {
   try {
+    // Embedded widgets are always light, whatever the visitor's settings.
+    if (location.pathname.indexOf('/embed/') === 0) return;
     var stored = localStorage.getItem('theme');
     var isDark = stored === 'dark' || ((stored === 'system' || !stored) && window.matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.classList.toggle('dark', isDark);
@@ -112,12 +116,14 @@ export const metadata: Metadata = {
 };
 
 
+// The first two fit on a phone; the rest appear from the md breakpoint up.
 const TRUST_SIGNALS = [
   'Updated for FY 2026–27',
   'Rates sourced from the ATO',
   'Free calculators, no signup',
   'No income data stored',
 ];
+const TRUST_SIGNALS_ON_PHONES = 2;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -125,6 +131,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Set initial theme class before paint — avoids a flash of the wrong theme */}
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+        <SiteOnly>
         {/* Site-wide structured data: named author/publisher (E-E-A-T) */}
         <script
           type="application/ld+json"
@@ -142,16 +149,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           data-cf-beacon='{"token": "e37a6c8e41624b568583a441031261ea"}'
         />
         <meta name="p:domain_verify" content="3d0f7514aea3861be4c217a656e83e54" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* Root App Router layout: the font loads on every page (rule targets pages/_document). */}
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
-          rel="stylesheet"
-        />
+        </SiteOnly>
+        <SiteFonts />
       </head>
       <body className="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 antialiased">
+        <SiteOnly>
         {/* Skip to main content — accessibility */}
         <a
           href="#main-content"
@@ -172,23 +174,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   Two color variants swapped by theme for contrast — the artwork's
                   navy text is unreadable on a dark header, so a light-text version
                   renders in dark mode instead of recoloring via CSS filters. */}
-              <Image src="/logo-header.png" alt="AU Income Tax — Calculate with confidence" width={211} height={56} loading="eager" className="h-[56px] w-auto flex-shrink-0 dark:hidden" />
-              <Image src="/logo-header-dark.png" alt="AU Income Tax — Calculate with confidence" width={211} height={56} className="h-[56px] w-auto flex-shrink-0 hidden dark:block" />
+              <Image src="/logo-header.png" alt="AU Income Tax — Calculate with confidence" width={211} height={56} loading="eager" className="h-12 sm:h-14 w-auto flex-shrink-0 dark:hidden" />
+              <Image src="/logo-header-dark.png" alt="AU Income Tax — Calculate with confidence" width={211} height={56} className="h-12 sm:h-14 w-auto flex-shrink-0 hidden dark:block" />
             </a>
             <nav aria-label="Main navigation" className="hidden md:block">
               <SiteNav groups={NAV_GROUPS} links={NAV_TOP_LINKS} />
             </nav>
             <div className="flex items-center gap-1">
-              <MobileNav groups={NAV_GROUPS} links={NAV_TOP_LINKS} />
               <ThemeToggle />
+              <MobileNav groups={NAV_GROUPS} links={NAV_TOP_LINKS} />
             </div>
           </div>
 
           {/* Trust bar — verifiable claims only, each backed by a page on the site (Methodology / Privacy Policy) */}
           <div className="border-t border-slate-100 dark:border-slate-700/60 bg-slate-50/80 dark:bg-slate-900/40">
-            <div className="max-w-5xl mx-auto px-4 py-2 flex items-center gap-x-5 gap-y-1 overflow-x-auto overflow-y-hidden flex-nowrap">
-              {TRUST_SIGNALS.map(signal => (
-                <span key={signal} className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap flex-shrink-0">
+            <div className="max-w-5xl mx-auto px-4 py-2 flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-5">
+              {TRUST_SIGNALS.map((signal, i) => (
+                <span key={signal} className={`${i < TRUST_SIGNALS_ON_PHONES ? 'inline-flex' : 'hidden md:inline-flex'} items-center gap-1 sm:gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap`}>
                   <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="flex-shrink-0 text-emerald-500">
                     <circle cx="6" cy="6" r="6" fill="currentColor" />
                     <path d="M3.5 6.2L5.2 7.8L8.5 4.2" stroke="white" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
@@ -199,11 +201,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </div>
         </header>
+        </SiteOnly>
 
         <div id="main-content">
           {children}
         </div>
 
+        <SiteOnly>
         {/* Vercel Web Analytics: cookieless, no personal data */}
         <script
           dangerouslySetInnerHTML={{
@@ -264,6 +268,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <p className="text-xs font-semibold tracking-widest uppercase text-slate-400 mb-3">Site</p>
                 <ul className="space-y-2" role="list">
                   <li><a href="/about" className="text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400">About</a></li>
+                  <li><a href="/free-tax-calculator-widget" className="text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400">Free Widget</a></li>
                   <li><a href="/contact" className="text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400">Contact</a></li>
                   <li><a href="/privacy-policy" className="text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400">Privacy Policy</a></li>
                   <li><CookieSettingsButton className="text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400" /></li>
@@ -280,7 +285,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <a href="/about" className="font-semibold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400">
                   Borja Pérez
                 </a>
-                . Calculations are documented in full on our{' '}
+                , who is not a tax agent. Rates come from official tables and calculations are documented in full on our{' '}
                 <a href="/methodology" className="text-blue-500 hover:underline">methodology page</a>.
               </p>
               <p className="text-xs text-slate-400">
@@ -307,6 +312,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </footer>
         <ConsentBanner />
+        </SiteOnly>
       </body>
     </html>
   );

@@ -94,6 +94,11 @@ export default function MethodologyPage() {
         url: 'https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/average-weekly-earnings-australia/latest-release',
         text: 'ABS — Average Weekly Earnings, Australia, May 2026 (full-time adult ordinary time earnings: $2,083.70 a week, about $108,352 a year; a mean, not a median)',
       },
+      {
+        label: 'Median earnings and percentiles (salary and hourly pages)',
+        url: 'https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/employee-earnings/aug-2025',
+        text: 'ABS — Employee earnings, August 2025 (median weekly earnings $1,425 for all employees and $1,741 full time; median hourly rate $42.90)',
+      },
             ].map(({ label, url, text }) => (
               <div key={label} className="flex gap-3">
                 <span className="text-blue-400 flex-shrink-0 font-mono text-xs mt-0.5">→</span>

@@ -1,6 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import IncomeBar from '@/components/IncomeBar';
+import NextSteps, { type NextStep } from '@/components/NextSteps';
+import Toggle from '@/components/Toggle';
+import { useHandedOffSalary } from '@/lib/salary-handoff';
 import {
   calculate,
   fmtAUD,
@@ -30,6 +34,9 @@ const RESIDENCY_OPTIONS: { value: ResidencyType; label: string; title: string }[
 
 export default function TaxCalculator({ initialSalary = 80_000, initialResidency = 'resident' }: { initialSalary?: number; initialResidency?: ResidencyType }) {
   const [salary, setSalary]             = useState(initialSalary);
+  // What is being typed. When the field loses focus it goes back to the formatted salary.
+  const [draft, setDraft]               = useState<string | null>(null);
+  useHandedOffSalary(setSalary);
   const [period, setPeriod]             = useState<Period>('annual');
   const [residency, setResidency]       = useState<ResidencyType>(initialResidency);
   const [hecs, setHecs]                 = useState(false);
@@ -51,17 +58,29 @@ export default function TaxCalculator({ initialSalary = 80_000, initialResidency
   const d = (n: number) => forPeriod(n, period);
   const f = (n: number) => fmtAUD(d(n));
 
-  const taxPct  = salary > 0 ? (result.netIncomeTax / salary * 100) : 0;
-  const medPct  = salary > 0 ? ((result.medicareLevy + result.medicareLevySurcharge) / salary * 100) : 0;
-  const hecsPct = salary > 0 ? (result.hecsRepayment / salary * 100) : 0;
-  const sacPct  = salary > 0 && showSacrifice ? (salarySacrifice / salary * 100) : 0;
-  const netPct  = salary > 0 ? (Math.max(0, result.netIncome) / salary * 100) : 100;
-
   const hourlyNet = result.netIncome / PERIOD_DIVISORS.hourly;
   const isWHM = residency === 'working-holiday';
   const isResident = residency === 'resident';
 
+  const nextSteps: NextStep[] = isWHM
+    ? [
+        { href: '/88-days-calculator', kicker: 'Visa 417 and 462', title: 'Count your 88 days', blurb: 'Log your regional jobs and check the 28 February 2027 cutoff.' },
+        { href: '/guides/departing-australia-super-dasp', kicker: 'Super', title: 'Claim your super when you leave', blurb: 'How the departing Australia payment (DASP) works and how it is taxed.' },
+        { href: '/leaving-australia-money-kit', kicker: 'Kit · A$29', title: 'Leaving Australia Money Kit', blurb: '108-page guide and Excel planner for your final tax return and super claim.' },
+      ]
+    : isResident
+      ? [
+          { href: '/tax-cuts-calculator', salary, kicker: 'Tax cuts', title: 'Compare with 2027–28', blurb: 'What the 14% rate, the $1,000 deduction and the $250 offset change on this salary.' },
+          { href: '/hecs-help-repayment', salary, kicker: 'HECS-HELP', title: 'Work out your repayment', blurb: 'The yearly repayment on this income and how long your loan would take to clear.' },
+          { href: '/hourly-to-salary-calculator', kicker: 'Hourly and casual', title: 'Convert an hourly rate', blurb: 'Take-home pay from an hourly rate, with or without casual loading.' },
+        ]
+      : [
+          { href: '/tax-brackets', kicker: 'Rates', title: 'See the 2026–27 brackets', blurb: 'The rates behind this result, for residents and foreign residents.' },
+          { href: '/hourly-to-salary-calculator', kicker: 'Hourly and casual', title: 'Convert an hourly rate', blurb: 'Take-home pay from an hourly rate, with or without casual loading.' },
+        ];
+
   return (
+    <div className="space-y-6">
     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
       {/* ── INPUT ── */}
       <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
@@ -76,12 +95,15 @@ export default function TaxCalculator({ initialSalary = 80_000, initialResidency
             <span className="absolute left-4 top-1/2 -translate-y-1/2 text-xl font-semibold text-slate-400" aria-hidden="true">$</span>
             <input
               id="salary-input"
-              type="number"
-              value={salary || ''}
-              onChange={e => setSalary(parseFloat(e.target.value) || 0)}
-              min={0}
-              max={9_999_999}
-              step={1000}
+              type="text"
+              inputMode="decimal"
+              autoComplete="off"
+              value={draft ?? (salary ? salary.toLocaleString('en-AU') : '')}
+              onChange={e => {
+                setDraft(e.target.value);
+                setSalary(Math.min(9_999_999, parseFloat(e.target.value.replace(/[^0-9.]/g, '')) || 0));
+              }}
+              onBlur={() => setDraft(null)}
               className="w-full pl-9 pr-4 py-3.5 text-2xl font-mono font-semibold text-slate-900 dark:text-white bg-slate-50 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-600 rounded-xl focus:outline-none focus:border-blue-500 transition-colors"
               aria-label="Annual gross salary in Australian dollars"
             />
@@ -109,13 +131,13 @@ export default function TaxCalculator({ initialSalary = 80_000, initialResidency
         </div>
 
         {/* Quick-select */}
-        <div className="flex flex-wrap gap-1.5 mb-5" role="group" aria-label="Quick salary amounts">
+        <div className="grid grid-cols-5 gap-1.5 mb-5" role="group" aria-label="Quick salary amounts">
           {QUICK_SALARIES.map(s => (
             <button
               key={s}
               onClick={() => setSalary(s)}
               aria-pressed={salary === s}
-              className={`text-xs font-semibold px-2.5 py-1 rounded-lg border transition-all ${
+              className={`min-h-11 text-xs font-semibold rounded-lg border transition-all ${
                 salary === s
                   ? 'bg-blue-500 text-white border-blue-500'
                   : 'bg-slate-50 dark:bg-slate-900 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:border-blue-300'
@@ -139,7 +161,7 @@ export default function TaxCalculator({ initialSalary = 80_000, initialResidency
                 key={key}
                 onClick={() => setPeriod(key)}
                 aria-pressed={period === key}
-                className={`py-2 text-xs font-semibold rounded-lg transition-all ${
+                className={`min-h-11 text-xs font-semibold rounded-lg transition-all ${
                   period === key
                     ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-sm'
                     : 'text-slate-500 dark:text-slate-400 hover:text-slate-700'
@@ -161,7 +183,7 @@ export default function TaxCalculator({ initialSalary = 80_000, initialResidency
                 onClick={() => setResidency(value)}
                 title={title}
                 aria-pressed={residency === value}
-                className={`py-2 text-xs font-medium rounded-xl border-2 transition-all ${
+                className={`min-h-11 py-2 text-xs font-medium rounded-xl border-2 transition-all ${
                   residency === value
                     ? 'border-blue-500 bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300'
                     : 'border-slate-200 dark:border-slate-600 text-slate-500 hover:border-slate-300'
@@ -200,13 +222,13 @@ export default function TaxCalculator({ initialSalary = 80_000, initialResidency
               desc="Avoids Medicare Levy Surcharge (>$105K)"
             />
           )}
-          <Toggle
+          {isResident && <Toggle
             id="workded"
             checked={workDeduction}
             onChange={setWorkDed}
             name="Claim $1,000 standard work deduction"
-            desc="Residents only, from 1 July 2026: up to $1,000 without receipts (nil if you claim more actual expenses)"
-          />
+            desc="From 1 July 2026: up to $1,000 without receipts (nil if you claim more actual expenses)"
+          />}
           <Toggle
             id="super"
             checked={showSuper}
@@ -253,16 +275,24 @@ export default function TaxCalculator({ initialSalary = 80_000, initialResidency
 
         {/* Hero */}
         <div className="bg-emerald-50 dark:bg-emerald-950 border-2 border-emerald-500 rounded-2xl p-5 mb-5 text-center">
-          <p className="text-xs font-semibold tracking-widest uppercase text-emerald-600 dark:text-emerald-400 mb-1">Take-home pay</p>
+          <p className="text-xs font-semibold tracking-widest uppercase text-emerald-700 dark:text-emerald-400 mb-1">Take-home pay</p>
           <p className="font-mono text-4xl font-bold text-emerald-700 dark:text-emerald-300 leading-none" aria-live="polite" aria-atomic="true">
             {fmtAUD(d(result.netIncome))}
           </p>
-          <p className="text-sm text-emerald-600 dark:text-emerald-400 mt-1">{PERIOD_LABELS[period]}</p>
+          <p className="text-sm text-emerald-700 dark:text-emerald-400 mt-1">{PERIOD_LABELS[period]}</p>
           {period !== 'hourly' && (
-            <p className="text-xs text-emerald-500 dark:text-emerald-500 mt-1 font-mono">
+            <p className="text-xs text-emerald-700 dark:text-emerald-400 mt-1 font-mono">
               = {fmtAUD(hourlyNet)}/hr
             </p>
           )}
+          <dl className="mt-3 grid grid-cols-3 gap-2 border-t border-emerald-200 pt-3 dark:border-emerald-800">
+            {(['weekly', 'fortnightly', 'monthly'] as const).map(p => (
+              <div key={p}>
+                <dt className="text-xs text-emerald-700 dark:text-emerald-400">{PERIOD_TABS.find(t => t.key === p)?.label}</dt>
+                <dd className="font-mono text-sm font-bold tabular-nums text-emerald-800 dark:text-emerald-200">{fmtAUD(forPeriod(result.netIncome, p))}</dd>
+              </div>
+            ))}
+          </dl>
           <div className="flex justify-center gap-3 mt-3 flex-wrap">
             <span className="text-xs font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-600 rounded-full px-3 py-1">
               Effective: <strong>{result.effectiveRate.toFixed(1)}%</strong>
@@ -274,22 +304,16 @@ export default function TaxCalculator({ initialSalary = 80_000, initialResidency
         </div>
 
         {/* Bar chart */}
-        <div className="mb-5" role="img" aria-label="Income breakdown bar chart">
-          <div className="flex h-3 rounded-full overflow-hidden bg-slate-100 dark:bg-slate-700 mb-2">
-            <div className="bg-red-500 h-full transition-all duration-300" style={{ width: `${taxPct}%` }} />
-            <div className="bg-blue-500 h-full transition-all duration-300" style={{ width: `${medPct}%` }} />
-            {hecs && isResident && <div className="bg-violet-500 h-full transition-all duration-300" style={{ width: `${hecsPct}%` }} />}
-            {showSacrifice && <div className="bg-amber-400 h-full transition-all duration-300" style={{ width: `${sacPct}%` }} />}
-            <div className="bg-emerald-500 h-full transition-all duration-300" style={{ width: `${netPct}%` }} />
-          </div>
-          <div className="flex flex-wrap gap-3 text-xs text-slate-500 dark:text-slate-400" aria-hidden="true">
-            <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-emerald-500 inline-block" />Take-home</span>
-            <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-red-500 inline-block" />Tax</span>
-            {isResident && <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-blue-500 inline-block" />Medicare</span>}
-            {hecs && isResident && <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-violet-500 inline-block" />HECS</span>}
-            {showSacrifice && <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-amber-400 inline-block" />Sacrifice</span>}
-          </div>
-        </div>
+        <IncomeBar
+          total={salary}
+          segments={[
+            { label: 'Take-home', amount: result.netIncome, color: 'bg-emerald-500' },
+            { label: 'Tax', amount: result.netIncomeTax, color: 'bg-red-500' },
+            ...(isResident ? [{ label: 'Medicare', amount: result.medicareLevy + result.medicareLevySurcharge, color: 'bg-blue-500' }] : []),
+            ...(hecs && isResident ? [{ label: 'HECS', amount: result.hecsRepayment, color: 'bg-violet-500' }] : []),
+            ...(showSacrifice ? [{ label: 'Sacrifice', amount: salarySacrifice, color: 'bg-amber-400' }] : []),
+          ]}
+        />
 
         {/* Breakdown */}
         <div className="space-y-0.5" aria-label="Tax breakdown details">
@@ -324,41 +348,14 @@ export default function TaxCalculator({ initialSalary = 80_000, initialResidency
         {/* FY badge */}
         <p className="text-xs text-slate-400 mt-4 text-center">
           ATO 2026-27 rates ·{' '}
-          <a href="/methodology" className="text-blue-400 hover:underline">How we calculate</a>
+          <a href="/methodology" className="text-blue-600 dark:text-blue-400 hover:underline">How we calculate</a>
           {' '}·{' '}
-          <a href="/tax-brackets" className="text-blue-400 hover:underline">Tax brackets</a>
+          <a href="/tax-brackets" className="text-blue-600 dark:text-blue-400 hover:underline">Tax brackets</a>
         </p>
       </div>
     </div>
-  );
-}
-
-function Toggle({
-  id, checked, onChange, name, desc,
-}: {
-  id: string; checked: boolean; onChange: (v: boolean) => void; name: string; desc: string;
-}) {
-  return (
-    <label
-      htmlFor={`toggle-${id}`}
-      className="flex items-center justify-between gap-3 p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer hover:border-slate-300 transition-colors"
-    >
-      <div>
-        <p className="text-sm font-medium text-slate-800 dark:text-slate-200">{name}</p>
-        <p className="text-xs text-slate-400 mt-0.5">{desc}</p>
-      </div>
-      <div className="relative flex-shrink-0">
-        <input
-          id={`toggle-${id}`}
-          type="checkbox"
-          className="sr-only peer"
-          checked={checked}
-          onChange={e => onChange(e.target.checked)}
-        />
-        <div className="w-10 h-6 bg-slate-300 peer-checked:bg-blue-500 rounded-full transition-colors" />
-        <div className="absolute top-1 left-1 w-4 h-4 bg-white rounded-full shadow transition-transform peer-checked:translate-x-4" />
-      </div>
-    </label>
+    <NextSteps steps={nextSteps} />
+    </div>
   );
 }
 

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import GuideBrowser, { type GuideGroup } from '@/components/GuideBrowser';
 
 export const metadata: Metadata = {
     title: 'Australian Tax Guides (2026-27)',
@@ -15,10 +16,7 @@ export const metadata: Metadata = {
   },
 };
 
-type Guide = { href: string; title: string; blurb: string };
-type Group = { heading: string; intro: string; guides: Guide[] };
-
-const GROUPS: Group[] = [
+const GROUPS: GuideGroup[] = [
   {
     heading: 'The basics',
     intro: 'How the system works before you look at your own numbers.',
@@ -60,9 +58,19 @@ const GROUPS: Group[] = [
         blurb: 'How sacrificing into super saves tax, the 15% contributions rate vs your marginal rate, the concessional cap and the HECS trap.',
       },
       {
+        href: '/guides/does-salary-sacrifice-reduce-hecs',
+        title: 'Does Salary Sacrifice Reduce HECS-HELP?',
+        blurb: 'Super is added back, so the repayment does not move, and an FBT-exempt electric car can raise it. Figures for $75k, $90k and $110k.',
+      },
+      {
         href: '/guides/tax-on-a-second-job',
         title: 'Tax on a Second Job',
         blurb: 'Why a second job is taxed harder, how the tax-free threshold works and how to avoid a surprise bill.',
+      },
+      {
+        href: '/guides/tax-on-a-part-time-job-under-18',
+        title: 'Tax on a Part-Time Job Under 18',
+        blurb: 'Wages are taxed at adult rates: no income tax up to $22,866 in 2026-27, what comes out of each pay, the summer job refund and the 30-hour super rule.',
       },
       {
         href: '/guides/payday-super',
@@ -124,6 +132,11 @@ const GROUPS: Group[] = [
         href: '/guides/lodge-tax-return-before-leaving-australia',
         title: 'Lodging Your Tax Return Before You Leave Australia',
         blurb: 'Who can lodge early, who must wait until July, the part-year tax-free threshold and a checklist before you fly.',
+      },
+      {
+        href: '/guides/sole-trader-abn-tax-and-super-guide',
+        title: 'Sole Trader (ABN) Tax and Super',
+        blurb: 'How much of your profit to set aside at each income level in 2026-27, the $75,000 GST threshold, PAYG instalments and deductible super.',
       },
       {
         href: '/guides/instant-1000-work-deduction',
@@ -230,7 +243,7 @@ export default function GuidesIndexPage() {
 
       {/* Header */}
       <div className="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
-        <div className="max-w-3xl mx-auto px-4 py-8">
+        <div className="max-w-5xl mx-auto px-4 py-8">
           <div className="inline-flex items-center gap-1.5 bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-3">
             🇦🇺 Guides · FY 2026–27
           </div>
@@ -248,25 +261,8 @@ export default function GuidesIndexPage() {
         </div>
       </div>
 
-      <div className="max-w-3xl mx-auto px-4 py-8 space-y-10">
-        {GROUPS.map((group) => (
-          <section key={group.heading}>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">{group.heading}</h2>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-3">{group.intro}</p>
-            <ul className="divide-y divide-slate-200 dark:divide-slate-700 border-y border-slate-200 dark:border-slate-700" role="list">
-              {group.guides.map((guide) => (
-                <li key={guide.href}>
-                  <a href={guide.href} className="block py-4 group">
-                    <span className="text-base font-semibold text-blue-600 dark:text-blue-400 group-hover:underline">
-                      {guide.title}
-                    </span>
-                    <span className="block text-sm text-slate-600 dark:text-slate-300 mt-1">{guide.blurb}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+      <div className="max-w-5xl mx-auto px-4 py-8 space-y-10">
+        <GuideBrowser groups={GROUPS} />
 
         {/* Related tools */}
         <section>

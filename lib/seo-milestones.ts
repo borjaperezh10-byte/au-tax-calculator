@@ -50,6 +50,18 @@ export const SEO_MILESTONES: Milestone[] = [
   { date: '2026-12-17', label: 'Home page guide hub, Popular guides footer, real sitemap dates', type: 'tech', url: '/' },
   { date: '2026-12-17', label: 'Fortnightly and weekly tax tables', type: 'tool', url: '/fortnightly-tax-table' },
   { date: '2026-12-18', label: 'Low income super tax offset (LISTO) guide', type: 'guide', url: '/guides/low-income-super-tax-offset' },
+  { date: '2026-12-22', label: 'Tax on a part-time job under 18 guide', type: 'guide', url: '/guides/tax-on-a-part-time-job-under-18' },
+  { date: '2026-12-22', label: '88 vs 120 days transition check', type: 'tool', url: '/88-days-calculator' },
+  { date: '2026-12-22', label: 'Salary sacrifice and HECS guide', type: 'guide', url: '/guides/does-salary-sacrifice-reduce-hecs' },
+  { date: '2026-12-22', label: 'Sole trader tax and super guide', type: 'guide', url: '/guides/sole-trader-abn-tax-and-super-guide' },
+  { date: '2026-12-22', label: 'Tax cuts calculator 2026-28', type: 'tool', url: '/tax-cuts-calculator' },
+  { date: '2026-12-22', label: 'Hourly to salary calculator and 8 hourly rate pages', type: 'tool', url: '/hourly-to-salary-calculator' },
+  { date: '2026-12-22', label: 'Free calculator widgets for other sites', type: 'tool', url: '/free-tax-calculator-widget' },
+  { date: '2026-12-22', label: 'Salary pages: good salary and HELP comparison', type: 'update' },
+  { date: '2026-12-22', label: 'Infographics on 6 pages', type: 'update' },
+  { date: '2026-12-22', label: 'Mobile UX update: home, 88 days and salary pages', type: 'update' },
+  { date: '2026-12-22', label: 'Guides search and index, new hourly calculator layout', type: 'update' },
+  { date: '2026-12-23', label: 'Tax on overtime guide', type: 'guide', url: '/guides/tax-on-overtime' },
 ];
 
 /** Milestones whose date falls inside [start, end] (inclusive, YYYY-MM-DD), oldest first. */

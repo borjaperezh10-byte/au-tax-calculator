@@ -11,6 +11,33 @@ html {
   scroll-padding-top: 6.5rem;
 }
 
+/* Light mode: slate-400 text on white is only 2.6:1. Slate-500 reaches the 4.5:1 that
+   WCAG AA asks for. Dark mode keeps the original, which already passes. */
+html:not(.dark) {
+  --color-slate-400: var(--color-slate-500);
+}
+
+/* Tables wider than the screen: fade the right edge until the visitor scrolls to the end.
+   Without overflow the scroll timeline is inactive and nothing changes. */
+@property --edge-fade {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes edge-fade {
+  0%, 80% { --edge-fade: 2.5rem; }
+  100% { --edge-fade: 0px; }
+}
+
+@supports (animation-timeline: scroll(self x)) {
+  .overflow-x-auto {
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--edge-fade)), transparent);
+    animation: edge-fade linear;
+    animation-timeline: scroll(self x);
+  }
+}
+
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }

@@ -111,7 +111,8 @@ export default function WorkingHolidayMakerPage() {
           <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">Calculate your take-home pay</h2>
           <TaxCalculator initialSalary={45_000} initialResidency="working-holiday" />
           <p className="text-xs text-slate-400 mt-2 pl-1">
-            Select &ldquo;Working Holiday&rdquo; under Tax residency above to apply WHM rates.
+            Select &ldquo;Working Holiday&rdquo; under Tax residency above to apply WHM rates. Do you run a website?{' '}
+            <a href="/free-tax-calculator-widget" className="text-blue-500 hover:underline">Add this calculator to it for free</a>.
           </p>
         </section>
 
@@ -249,6 +250,11 @@ export default function WorkingHolidayMakerPage() {
           <p className="text-sm text-slate-600 dark:text-slate-300">
             Track your 88 or 179 days of specified work with the{' '}
             <a href="/88-days-calculator" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">88 days calculator</a>,
+            see if you{' '}
+            <a href="/88-days-calculator#transition-check" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">finish before the second visa goes to 120 days</a>{' '}
+            and how{' '}
+            <a href="/guides/next-year-regional-work-guarantee" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">the 2027 invitation process</a>{' '}
+            works,
             check{' '}
             <a href="/guides/specified-work-postcodes" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">whether your postcode counts</a>{' '}
             and see{' '}

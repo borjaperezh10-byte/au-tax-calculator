@@ -1,5 +1,6 @@
 'use client';
 
+import DateInput from '@/components/DateInput';
 import { useState } from 'react';
 import { LIMIT_SECTOR_LABELS, limitVerdict, sixMonthLastDay, type LimitSector } from '@/lib/six-month-limit';
 
@@ -68,7 +69,7 @@ export default function SixMonthChecker() {
         </label>
         <label className="block">
           <span className="text-xs font-medium text-slate-600 dark:text-slate-300">First day with this employer</span>
-          <input type="date" value={start} onChange={e => setStart(e.target.value)} className={inputCls} />
+          <DateInput value={start} onChange={setStart} className={inputCls} />
         </label>
         <label className={`block ${needsPostcode ? '' : 'opacity-60'}`}>
           <span className="text-xs font-medium text-slate-600 dark:text-slate-300">Postcode where you work</span>

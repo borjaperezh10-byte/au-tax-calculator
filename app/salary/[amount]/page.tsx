@@ -1,7 +1,15 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import TaxCalculator from '@/components/TaxCalculator';
-import { calculate, fmtAUD, SALARY_PAGES, SALARY_PAGES_INDEXED } from '@/lib/tax';
+import {
+  ABS_MEDIAN_WEEKLY_ALL,
+  ABS_MEDIAN_WEEKLY_FULL_TIME,
+  approxEarningsPercentile,
+  calculate,
+  fmtAUD,
+  SALARY_PAGES,
+  SALARY_PAGES_INDEXED,
+} from '@/lib/tax';
 
 interface Props {
   params: Promise<{ amount: string }>;
@@ -50,6 +58,27 @@ const MLS_SINGLE_THRESHOLD = 105_000;
 // "average". Update it each time the ABS publishes (May and November releases)
 // and keep the figure cited on /methodology in step.
 const AVERAGE_FULLTIME_SALARY = 108_352;
+
+// Source: ABS, Employee earnings, August 2025 (see lib/tax.ts). Weekly medians x 52.
+const ABS_EARNINGS_URL =
+  'https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/employee-earnings/aug-2025';
+const MEDIAN_ALL = ABS_MEDIAN_WEEKLY_ALL * 52;
+const MEDIAN_FULL_TIME = ABS_MEDIAN_WEEKLY_FULL_TIME * 52;
+
+// Housing at 30% of gross income: the line the AIHW uses to describe housing stress.
+const AIHW_HOUSING_URL = 'https://www.aihw.gov.au/reports/australias-welfare/housing-affordability';
+const HOUSING_SHARE = 0.3;
+
+// Modified OECD equivalence scale used by the ABS: 1 for the first adult, 0.5 for each
+// other person aged 15 or over and 0.3 for each child under 15. Couple with two children: 2.1.
+const ABS_EQUIVALENCE_URL =
+  'https://www.abs.gov.au/census/guide-census-data/census-dictionary/2026/variables-topic/income-and-work/equivalised-total-household-income-weekly-hied';
+const FAMILY_SCALE = 2.1;
+
+function ordinal(n: number): string {
+  const suffix = n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[n % 10] ?? 'th';
+  return `${n}${suffix}`;
+}
 
 function bandFor(salary: number) {
   return RESIDENT_BANDS.find(b => salary >= b.from && salary <= b.to)!;
@@ -141,18 +170,27 @@ export default async function SalaryPage({ params }: Props) {
   const sacrificeCost = r.netIncome - scenarioSacrifice.netIncome
   const whmDiff = scenarioWhm.netIncome - r.netIncome
 
-  // Quick stats for the static header
-  const stats = [
-    { label: 'Annual take-home', value: fmtAUD(r.netIncome) },
-    { label: 'Monthly take-home', value: fmtAUD(r.netIncome / 12) },
-    { label: 'Fortnightly take-home', value: fmtAUD(r.netIncome / 26) },
-    { label: 'Weekly take-home', value: fmtAUD(r.netIncome / 52) },
-    { label: 'Hourly take-home (38h/wk)', value: fmtAUD(r.netIncome / 52 / 38) },
-    { label: 'Income tax', value: fmtAUD(r.netIncomeTax) },
-    { label: 'Medicare levy', value: fmtAUD(r.medicareLevy) },
-    { label: 'Effective tax rate', value: r.effectiveRate.toFixed(1) + '%' },
-    { label: 'Marginal tax rate', value: r.marginalRate + '%' },
-  ];
+  // "Is it a good salary?" figures
+  const percentile = approxEarningsPercentile(salary)
+  const vsMedianAll = salary - MEDIAN_ALL
+  const vsMedianFullTime = salary - MEDIAN_FULL_TIME
+  const housingWeek = (salary * HOUSING_SHARE) / 52
+  const leftWeek = r.netIncome / 52 - housingWeek
+  const leftFamilyEquivalent = leftWeek / FAMILY_SCALE
+  const save10Year = r.netIncome * 0.1
+  const verdict =
+    vsMedianFullTime >= 0
+      ? 'Yes, by the usual yardsticks: it is above both the median for all employees and the full-time median.'
+      : vsMedianAll >= 0
+        ? 'It is a middle-of-the-road salary: above the median for all employees but below the full-time median.'
+        : 'It is on the low side for full-time work: below the median for all employees, a group that includes part-timers.'
+
+  // With and without a HELP debt
+  const helpRows = [
+    { label: 'Income tax and Medicare levy', a: r.netIncomeTax + r.medicareLevy, b: scenarioHelp.netIncomeTax + scenarioHelp.medicareLevy },
+    { label: 'Compulsory HELP repayment', a: 0, b: scenarioHelp.hecsRepayment },
+    { label: 'Take-home pay', a: r.netIncome, b: scenarioHelp.netIncome },
+  ]
 
   const datasetLd = {
     '@context': 'https://schema.org',
@@ -188,22 +226,15 @@ export default async function SalaryPage({ params }: Props) {
             ${k},000 Salary in Australia — After Tax 2026-27
           </h1>
           <p className="text-slate-500 dark:text-slate-400 mt-2">
-            Take-home pay, tax breakdown and deductions on a ${(salary).toLocaleString('en-AU')} annual salary
+            A ${salary.toLocaleString('en-AU')} salary leaves{' '}
+            <strong className="text-slate-900 dark:text-white">{fmtAUD(r.netIncome)} a year after tax</strong>:{' '}
+            {fmtAUD(r.netIncome / 12)} a month, {fmtAUD(r.netIncome / 26)} a fortnight or {fmtAUD(r.netIncome / 52)} a
+            week. Income tax is {fmtAUD(r.netIncomeTax)} and the Medicare levy {fmtAUD(r.medicareLevy)}.
           </p>
         </div>
       </div>
 
       <div className="max-w-4xl mx-auto px-4 py-8">
-        {/* Quick stats — static, no JS */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-          {stats.map(({ label, value }) => (
-            <div key={label} className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4">
-              <p className="text-xs text-slate-400 mb-1">{label}</p>
-              <p className="font-mono font-bold text-slate-900 dark:text-white tabular-nums">{value}</p>
-            </div>
-          ))}
-        </div>
-
         {/* Interactive calculator with this salary pre-loaded */}
         <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-300 mb-4">
           Adjust and calculate
@@ -381,6 +412,123 @@ export default async function SalaryPage({ params }: Props) {
             super. A working holiday maker on the same salary takes home {fmtAUD(Math.abs(whmDiff))}{' '}
             {whmDiff >= 0 ? 'more' : 'less'} than a resident. The difference comes from the working
             holiday rates: no tax-free threshold and no low income offset, but no Medicare levy.
+          </p>
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
+            Is ${k},000 a good salary in Australia in 2026–27?
+          </h2>
+          <div className="space-y-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p>
+              <strong className="text-slate-900 dark:text-white">{verdict}</strong>{' '}
+              {percentile !== null && (
+                <>
+                  It sits at roughly the {ordinal(Math.round(percentile))} percentile, so about{' '}
+                  {100 - Math.round(percentile)} in 100 employees earn more.
+                </>
+              )}
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="text-left text-xs text-slate-500 dark:text-slate-400">
+                    <th className="px-3 py-2 font-medium">Benchmark (before tax)</th>
+                    <th className="px-3 py-2 font-medium text-right">Per year</th>
+                    <th className="px-3 py-2 font-medium text-right">{fmtAUD(salary)} compared</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    { label: 'Median, all employees (part-time included)', v: MEDIAN_ALL },
+                    { label: 'Median, full-time employees', v: MEDIAN_FULL_TIME },
+                    { label: 'Average, full-time adults', v: AVERAGE_FULLTIME_SALARY },
+                  ].map(b => (
+                    <tr key={b.label} className="border-t border-slate-200 dark:border-slate-700">
+                      <td className="px-3 py-2">{b.label}</td>
+                      <td className="px-3 py-2 font-mono tabular-nums text-right">{fmtAUD(b.v)}</td>
+                      <td className="px-3 py-2 font-mono tabular-nums text-right text-slate-900 dark:text-white">
+                        {salary >= b.v ? '+' : '-'}{fmtAUD(Math.abs(salary - b.v))}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <strong className="text-slate-900 dark:text-white">Living alone:</strong> if housing takes 30% of
+              your gross pay ({fmtAUD(housingWeek)} a week), {fmtAUD(leftWeek)} a week is left for everything
+              else. Putting aside 10% of your take-home pay would save {fmtAUD(save10Year)} a year.
+            </p>
+            <p>
+              <strong className="text-slate-900 dark:text-white">Supporting a partner and two young children:</strong>{' '}
+              the ABS scale for comparing households counts that family as 2.1 single adults, so the same{' '}
+              {fmtAUD(leftWeek)} goes about as far as {fmtAUD(leftFamilyEquivalent)} a week would for one person.
+              That is before any family payments or a second income.
+            </p>
+            <p className="text-xs text-slate-400">
+              Medians and percentiles: <a href={ABS_EARNINGS_URL} target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">ABS, Employee earnings, August 2025</a>{' '}
+              (weekly figures x 52; the percentile is our straight-line estimate between the points the ABS
+              publishes, and wages have moved since then). Average: ABS, Average Weekly Earnings, May 2026. The
+              30% share is the line the <a href={AIHW_HOUSING_URL} target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">AIHW</a>{' '}
+              uses to describe housing stress in lower-income households; your rent or mortgage may be higher or lower. Household
+              scale: <a href={ABS_EQUIVALENCE_URL} target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">ABS equivalised income</a>.
+              Checked 22 December 2026.
+            </p>
+          </div>
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
+            ${k},000 after tax with vs without a HECS/HELP debt
+          </h2>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-left text-xs text-slate-500 dark:text-slate-400">
+                  <th className="px-3 py-2 font-medium" />
+                  <th scope="col" className="px-3 py-2 font-medium text-right">No debt</th>
+                  <th scope="col" className="px-3 py-2 font-medium text-right">With HELP</th>
+                </tr>
+              </thead>
+              {[
+                { period: 'Per fortnight', parts: 26 },
+                { period: 'Per year', parts: 1 },
+              ].map(({ period, parts }) => (
+                <tbody key={period}>
+                  <tr className="border-t border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-800">
+                    <th scope="rowgroup" colSpan={3} className="px-3 py-2 text-left font-semibold text-slate-900 dark:text-white">{period}</th>
+                  </tr>
+                  {helpRows.map(row => (
+                    <tr key={row.label} className="border-t border-slate-200 dark:border-slate-700">
+                      <td className="px-3 py-2 text-slate-700 dark:text-slate-300">{row.label}</td>
+                      {[row.a, row.b].map((v, i) => (
+                        <td key={i} className="px-3 py-2 font-mono tabular-nums text-right text-slate-900 dark:text-white">{fmtAUD(v / parts)}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
+            </table>
+          </div>
+          <p className="text-sm text-slate-600 dark:text-slate-300 mt-4 leading-relaxed">
+            {helpCost > 0 ? (
+              <>
+                In 2026–27 you repay 15 cents for each dollar of repayment income above $69,528, and 17 cents above
+                $129,717. On {fmtAUD(salary)} that is {fmtAUD(helpCost)} a year, or {((helpCost / salary) * 100).toFixed(1)}%
+                of the salary. It comes off your loan, so it is a repayment rather than a tax.
+              </>
+            ) : (
+              <>
+                There is no difference at this salary. Compulsory repayments only start above $69,528 of repayment
+                income in 2026–27, which is {fmtAUD(69_528 - salary)} more than you earn here. The debt is still
+                indexed each 1 June.
+              </>
+            )}{' '}
+            Work out your own figure with the{' '}
+            <a href="/hecs-help-repayment" className="text-blue-600 dark:text-blue-400 hover:underline">HECS-HELP repayment calculator</a>.
+            Paid by the hour? See the{' '}
+            <a href="/hourly-to-salary-calculator" className="text-blue-600 dark:text-blue-400 hover:underline">hourly to salary calculator</a>.
           </p>
         </section>
 

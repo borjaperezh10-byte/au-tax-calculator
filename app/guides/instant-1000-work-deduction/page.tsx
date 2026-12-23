@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import GuideArticle, { B, Ext, GuideSection, In, SimpleTable } from '@/components/GuideArticle';
+import GuideArticle, { B, Callout, Ext, GuideSection, In, SimpleTable } from '@/components/GuideArticle';
 
 const PATH = '/guides/instant-1000-work-deduction';
 const TITLE = 'The $1,000 Instant Work Deduction (2026-27)';
@@ -72,6 +72,7 @@ a: 'No. The ATO lists gifts and donations, the cost of managing your tax affairs
       ]}
       related={[
         { href: '/guides/tax-deductions-for-employees', label: 'Tax deductions for employees' },
+        { href: '/tax-cuts-calculator', label: 'Tax cuts calculator (2026-27 vs 2027-28)' },
         { href: '/tax-brackets', label: 'Australian tax brackets 2026-27' },
         { href: '/guides/marginal-vs-effective-tax-rate', label: 'Marginal vs effective tax rate' },
         { href: '/guides/tax-return-deadline-and-refunds', label: 'Tax return deadline and refunds' },
@@ -86,6 +87,11 @@ a: 'No. The ATO lists gifts and donations, the cost of managing your tax affairs
         </p>
       }
     >
+      <Callout>
+        <B>Tax cuts calculator.</B> See what the $1,000 deduction is worth on your salary and with the expenses you already claim.{' '}
+        <In href="/tax-cuts-calculator">Compare your tax in 2025-26, 2026-27 and 2027-28</In>.
+      </Callout>
+
       <GuideSection title="What the standard deduction is">
         <p>
           The Australian Taxation Office describes a default claim of up to <B>$1,000</B> for work-related expenses,
@@ -104,7 +110,8 @@ a: 'No. The ATO lists gifts and donations, the cost of managing your tax affairs
           <li>You must be an individual and an <B>Australian resident for tax purposes</B>.</li>
           <li>
             You must earn <B>assessable labour income</B>, such as salary and wages, director fees or parental leave
-            pay. If you only earn other income, such as dividends or business income, it does not apply.
+            pay. If you only earn other income, such as dividends or business income, it does not apply. If you
+            work on an ABN, see <In href="/guides/sole-trader-abn-tax-and-super-guide">sole trader tax and super</In>.
           </li>
           <li>
             The maximum is the <B>lower of $1,000 or your total assessable labour income</B>. With $400 of wages, the

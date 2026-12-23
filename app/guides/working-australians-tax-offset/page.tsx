@@ -70,6 +70,7 @@ export default function Page() {
       ]}
       related={[
         { href: '/', label: 'Income tax calculator (2026-27)' },
+        { href: '/tax-cuts-calculator', label: 'Tax cuts calculator (2026-27 vs 2027-28)' },
         { href: '/tax-brackets', label: 'Tax brackets 2026-27' },
         { href: '/guides/how-australian-income-tax-works', label: 'How Australian income tax works' },
         { href: '/guides/instant-1000-work-deduction', label: 'The $1,000 instant work deduction' },
@@ -91,6 +92,11 @@ export default function Page() {
         </p>
       }
     >
+      <Callout>
+        <B>Tax cuts calculator.</B> Enter your salary to see what the 14% rate and the $250 offset save you.{' '}
+        <In href="/tax-cuts-calculator">Compare your tax in 2025-26, 2026-27 and 2027-28</In>.
+      </Callout>
+
       <GuideSection title="Two cuts, one date: 1 July 2027">
         <p>
           Two separate measures start in the same income year. The first is the last step of the legislated cuts to the
@@ -194,8 +200,8 @@ export default function Page() {
           most of the tax: you cannot save more tax than you pay.
         </p>
         <p>
-          To see your 2026-27 take-home pay, use the <In href="/">income tax calculator</In>. For 2027-28, take that result
-          and add the saving in the table for your income.
+          To see your 2026-27 take-home pay, use the <In href="/">income tax calculator</In>. For 2027-28,
+          use the <In href="/tax-cuts-calculator">tax cuts calculator</In>, which also counts the $1,000 deduction.
         </p>
       </GuideSection>
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import HecsHelpCalculator from '@/components/HecsHelpCalculator';
+import Infographic from '@/components/Infographic';
 
 export const metadata: Metadata = {
   title: 'HECS-HELP Repayment Calculator 2026-27',
@@ -117,6 +118,12 @@ export default function HecsHelpPage() {
           </p>
         </section>
 
+        <Infographic
+          file="hecs-help-repayments-2026-27"
+          alt="HECS-HELP repayments for 2026–27: nothing up to $69,528, then 15c for each $1 above it. Yearly repayment on $70,000 is $71, on $80,000 $1,571, on $90,000 $3,071, on $100,000 $4,571 and on $120,000 $7,571."
+          caption="Compulsory HECS-HELP repayments for 2026–27, per year and per fortnight."
+        />
+
         {/* What counts as repayment income */}
         <section>
           <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
@@ -141,7 +148,9 @@ export default function HecsHelpPage() {
               because reportable super contributions are added back, sacrificing salary into super
               to drop your taxable income below the threshold does not necessarily reduce your HECS
               repayment — the sacrificed amount is counted back in. It&rsquo;s a common and expensive
-              surprise.
+              surprise. See{' '}
+              <a href="/guides/does-salary-sacrifice-reduce-hecs" className="text-blue-600 dark:text-blue-400 hover:underline">does salary sacrifice reduce HECS-HELP</a>{' '}
+              for figures with super, electric cars and petrol cars.
             </p>
           </div>
         </section>

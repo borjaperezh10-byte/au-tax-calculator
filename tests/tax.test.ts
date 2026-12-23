@@ -20,6 +20,58 @@ test('MLS ignores salary sacrifice reduction', () => {
   assert.ok(a > 0 && b > 0);
 });
 
+test('tax cuts: resident scale matches the ATO base amounts for 2025-26 and 2026-27', async () => {
+  const { calcResidentIncomeTax } = await import('../lib/tax.ts');
+  const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 0.005, `${a} vs ${b}`);
+  near(calcResidentIncomeTax(45_000, 0.16), 4_288);
+  near(calcResidentIncomeTax(135_000, 0.16), 31_288);
+  near(calcResidentIncomeTax(190_000, 0.16), 51_638);
+  near(calcResidentIncomeTax(45_000), 4_020);
+  near(calcResidentIncomeTax(135_000), 31_020);
+  near(calcResidentIncomeTax(190_000), 51_370);
+});
+
+test('tax cuts: savings match the Budget 2026-27 explainer cameos', async () => {
+  const { compareTaxCuts } = await import('../lib/tax.ts');
+  // [salary, 2027-28 less 2026-27 without the deduction, value of the $1,000 deduction in 2027-28]
+  const cameos = [[30_000, 368, 240], [49_296, 518, 335], [50_000, 518, 335], [74_100, 518, 320], [90_000, 518, 320], [200_000, 518, 470]];
+  for (const [salary, step, deduction] of cameos) {
+    const [, y27, y28] = compareTaxCuts({ salary, workExpenses: 0, help: false });
+    assert.equal(Math.round(y28.saving.rate + y28.saving.wato - y27.saving.rate), step);
+    assert.equal(Math.round(y28.saving.deduction), deduction);
+  }
+});
+
+test('tax cuts: 2026-27 agrees with the main calculator', async () => {
+  const { compareTaxCuts } = await import('../lib/tax.ts');
+  for (const salary of [20_000, 31_000, 50_000, 80_000, 140_000, 250_000]) {
+    const main = calculate(salary, true, true, true, 1_000);
+    const y = compareTaxCuts({ salary, workExpenses: 0, help: true })[1];
+    assert.ok(Math.abs(y.takeHome - main.netIncome) < 0.005, `${salary}`);
+  }
+});
+
+test('tax cuts: standard deduction, WATO and HELP rules', async () => {
+  const { compareTaxCuts } = await import('../lib/tax.ts');
+  const at = (salary: number, workExpenses: number, help = false) => compareTaxCuts({ salary, workExpenses, help });
+  // Own expenses below $1,000: only the gap is new. Above it: own claim, no gain.
+  assert.equal(Math.round(at(80_000, 300)[1].saving.deduction), 224);
+  const big = at(80_000, 1_500)[1];
+  assert.equal(big.deduction, 1_500);
+  assert.equal(big.usesStandardDeduction, false);
+  assert.equal(big.saving.deduction, 0);
+  assert.equal(at(400, 0)[1].deduction, 400);
+  // Effective tax-free threshold with LITO and WATO in the Budget explainer: $24,985
+  const taxAt = (taxable: number) => at(taxable + 1_000, 0)[2].incomeTax;
+  assert.equal(taxAt(24_985), 0);
+  assert.ok(taxAt(24_995) > 0);
+  // Never a negative tax or a refund of the offset
+  assert.equal(at(20_000, 0)[2].saving.total, at(20_000, 0)[0].totalTax);
+  // HELP 2025-26 (ATO Table 2) and 2026-27 (Table 1), on taxable income
+  assert.deepEqual(at(101_000, 1_000, true).map(y => y.help), [4_950, 4_571, 4_571]);
+  assert.equal(at(0, 0, true)[2].takeHome, 0);
+});
+
 test('LISTO: 15% of concessional contributions, capped, with a cliff at the threshold', async () => {
   const { calcLISTO } = await import('../lib/tax.ts');
   // ATO example (Julie): ATI $31,000, contributions $3,360 -> $500 maximum
@@ -212,4 +264,134 @@ test('admin: external referrers', () => {
   assert.equal(isExternalReferrer(''), false);
   assert.equal(isExternalReferrer('www.reddit.com'), true);
   assert.equal(isExternalReferrer('bing.com'), true);
+});
+
+// ---- 2027 transition check (lib/transition-check.ts) ----
+import { checkTransition, type TransitionInput } from '../lib/transition-check.ts';
+
+const TODAY = '2026-12-22'; // 68 days before 28 February 2027
+const base: TransitionInput = {
+  daysDone: 45, hoursPerWeek: 38, fullTimeHours: 38, lodgeDate: '2027-02-28', firstDay: '', visaExpiry: '',
+};
+const check = (patch: Partial<TransitionInput>, today = TODAY) => checkTransition({ ...base, ...patch }, today);
+
+test('transition: full-time worker makes the 88-day cutoff', () => {
+  const r = check({});
+  assert.equal(r?.verdict, 'on-track');
+  assert.equal(r?.finish88, '2027-02-03'); // 43 more days
+  assert.equal(r?.remaining120, 75);
+  assert.equal(r?.daysByCutoff, 113);
+});
+
+test('transition: exactly 88 on 28 February is in, one day short is out', () => {
+  assert.equal(check({ daysDone: 20 })?.finish88, '2027-02-28');
+  assert.equal(check({ daysDone: 20 })?.verdict, 'on-track');
+  assert.equal(check({ daysDone: 19 })?.verdict, 'needs-120');
+  assert.equal(check({ daysDone: 19 })?.daysByCutoff, 87);
+});
+
+test('transition: Home Affairs example, 88 days done need 32 more for 120', () => {
+  const r = check({ daysDone: 88, lodgeDate: '2027-03-01' });
+  assert.equal(r?.verdict, 'move-date');
+  assert.equal(r?.remaining88, 0);
+  assert.equal(r?.remaining120, 32);
+});
+
+test('transition: planned date before the days are complete', () => {
+  assert.equal(check({ lodgeDate: '2027-02-02' })?.verdict, 'move-date');
+  assert.equal(check({ lodgeDate: '2027-02-03' })?.verdict, 'on-track');
+});
+
+test('transition: part-time counts in proportion and overtime adds nothing', () => {
+  const half = check({ hoursPerWeek: 19 });
+  assert.equal(half?.daysByCutoff, 79);
+  assert.equal(half?.verdict, 'needs-120');
+  assert.equal(check({ hoursPerWeek: 60 })?.finish88, check({})?.finish88);
+});
+
+test('transition: three calendar month minimum', () => {
+  const held = check({ daysDone: 20, firstDay: '2026-12-03' });
+  assert.equal(held?.finish88, '2027-03-02');
+  assert.equal(held?.verdict, 'needs-120');
+  assert.equal(held?.heldByMinimumPeriod, true);
+  assert.equal(check({ daysDone: 22, firstDay: '2026-12-01' })?.verdict, 'on-track');
+});
+
+test('transition: visa expiry, no hours, after the cutoff and bad input', () => {
+  assert.equal(check({ visaExpiry: '2027-02-10' })?.expiresBefore120, true);
+  assert.equal(check({ visaExpiry: '2027-02-10' })?.expiresBefore88, false);
+  assert.equal(check({ hoursPerWeek: 0 })?.finish88, null);
+  assert.equal(check({ hoursPerWeek: 0 })?.verdict, 'needs-120');
+  assert.equal(check({ daysDone: 100, lodgeDate: '2027-03-10' }, '2027-03-01')?.verdict, 'needs-120');
+  assert.equal(check({ lodgeDate: '2026-12-21' }), null);
+  assert.equal(check({ fullTimeHours: 0 }), null);
+});
+
+test('hourly pay: permanent full time matches the salary calculator', async () => {
+  const { calcHourlyPay } = await import('../lib/tax.ts');
+  const r = calcHourlyPay({ rate: 30, hoursPerWeek: 38, weeksPaid: 52, casual: false, residency: 'resident', hecs: false });
+  assert.equal(r.annual.grossIncome, 59_280);
+  // By hand: tax 4,020 + 30% x 14,280 = 8,304; LITO 325 - 1.5% x 14,280 = 110.80; levy 1,185.60
+  assert.equal(r.annual.netIncome.toFixed(2), '49901.20');
+  assert.equal(r.netWeek.toFixed(2), '959.64');
+  assert.equal(r.netHour.toFixed(2), '25.25');
+  assert.equal(r.superYear.toFixed(2), '7113.60');
+  assert.equal(r.loadingPerHour, 0);
+});
+
+test('hourly pay: casual loading added on top or taken out of the rate', async () => {
+  const { calcHourlyPay, MIN_WAGE_HOURLY_2627, MIN_WAGE_CASUAL_HOURLY_2627 } = await import('../lib/tax.ts');
+  const base = { hoursPerWeek: 38, weeksPaid: 48, casual: true, residency: 'resident' as const, hecs: false };
+  const onTop = calcHourlyPay({ ...base, rate: 28 });
+  const included = calcHourlyPay({ ...base, rate: 35, loadingIncluded: true });
+  assert.equal(onTop.paidRate, 35);
+  assert.equal(included.baseRate, 28);
+  assert.equal(included.loadingPerHour, 7);
+  assert.equal(onTop.annual.netIncome, included.annual.netIncome);
+  assert.equal(onTop.annual.grossIncome, 63_840);
+  // Fair Work: the casual minimum is the minimum wage plus 25%
+  assert.equal((MIN_WAGE_HOURLY_2627 * 1.25).toFixed(2), MIN_WAGE_CASUAL_HOURLY_2627.toFixed(2));
+});
+
+test('hourly pay: working holiday rates, super cap and empty inputs', async () => {
+  const { calcHourlyPay } = await import('../lib/tax.ts');
+  const base = { casual: false, residency: 'resident' as const, hecs: false };
+  const whm = calcHourlyPay({ ...base, rate: 30, hoursPerWeek: 38, weeksPaid: 26, residency: 'working-holiday' });
+  assert.equal(whm.annual.netIncome.toFixed(2), (29_640 * 0.85).toFixed(2));
+  assert.equal(calcHourlyPay({ ...base, rate: 200, hoursPerWeek: 38, weeksPaid: 52 }).superYear, 270_830 * 0.12);
+  const empty = calcHourlyPay({ ...base, rate: 0, hoursPerWeek: 0, weeksPaid: 0 });
+  assert.equal(empty.netHour, 0);
+  assert.equal(empty.netWeek, 0);
+});
+
+test('earnings percentile: ABS points are exact and the ends return null', async () => {
+  const { approxEarningsPercentile } = await import('../lib/tax.ts');
+  assert.equal(approxEarningsPercentile(1_425 * 52), 50);
+  assert.equal(approxEarningsPercentile(3_000 * 52), 90);
+  assert.equal(Math.round(approxEarningsPercentile(90_000)!), 61);
+  assert.equal(approxEarningsPercentile(20_000), null);
+  assert.equal(approxEarningsPercentile(200_000), null);
+});
+
+test('embed widget: same yearly tax as the main calculator, spread over the pays', async () => {
+  const { calcEmbedPay } = await import('../lib/tax.ts');
+  const base = { hoursPerWeek: 38, weeksPaid: 52, residency: 'resident', hecs: true } as const;
+  const year = calcEmbedPay({ ...base, amount: 80_000, per: 'annual' });
+  const main = calculate(80_000, 'resident', true, true);
+  assert.equal(year.period.net, main.netIncome);
+  assert.equal(Math.round(year.year.hecs), 1_571); // 15% of 80,000 − 69,528
+  assert.equal(year.year.super, 9_600);
+  const fortnight = calcEmbedPay({ ...base, amount: 80_000 / 26, per: 'fortnightly' });
+  assert.ok(Math.abs(fortnight.period.net * 26 - main.netIncome) < 0.01);
+});
+
+test('embed widget: working holiday pay by the hour uses the weeks worked', async () => {
+  const { calcEmbedPay } = await import('../lib/tax.ts');
+  const whm = { amount: 30, per: 'hour', hoursPerWeek: 38, residency: 'working-holiday', hecs: false } as const;
+  const half = calcEmbedPay({ ...whm, weeksPaid: 26 }); // $29,640, all at 15%
+  assert.equal(half.shownPer, 'weekly');
+  assert.ok(Math.abs(half.period.net - 969) < 0.01);
+  const full = calcEmbedPay({ ...whm, weeksPaid: 52 }); // $59,280: 6,750 + 30% of 14,280
+  assert.ok(Math.abs(full.year.tax - 11_034) < 0.01);
+  assert.deepEqual(calcEmbedPay({ ...whm, weeksPaid: 0 }).period, { gross: 0, net: 0, tax: 0, hecs: 0, super: 0 });
 });

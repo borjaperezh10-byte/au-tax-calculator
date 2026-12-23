@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import MoneyKitCard from '@/components/MoneyKitCard';
 import TaxCalculator from '@/components/TaxCalculator';
 import { calculate, fmtAUD, RESIDENT_BRACKETS_2627 } from '@/lib/tax';
 import { LAST_REVIEWED, socialMeta } from '@/lib/site';
@@ -94,7 +95,7 @@ export default function HomePage() {
 
       {/* Header */}
       <div className="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
-        <div className="max-w-4xl mx-auto px-4 py-8">
+        <div className="max-w-4xl mx-auto px-4 py-5 sm:py-8">
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div>
               <div className="inline-flex items-center gap-1.5 bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-3">
@@ -104,48 +105,36 @@ export default function HomePage() {
                 Australia Income Tax Calculator
               </h1>
               <p className="text-slate-500 dark:text-slate-400 mt-2 text-base">
-                Calculate your take-home pay for the 2026–27 financial year — includes Medicare, HECS and super
+                Your take-home pay for 2026–27 with Medicare, HECS and super, for residents, foreign residents and working holiday makers (417/462)
               </p>
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <div className="flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 rounded-lg px-3 py-2 whitespace-nowrap">
-                <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" /></svg>
-                ATO 2026–27 tax rates
-              </div>
-              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg px-3 py-2 whitespace-nowrap">
-                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5"/><path d="M8 7v4M8 5h.01" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
-                Last updated {LAST_REVIEWED}
-              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* What changed in 2026-27 */}
-      <div className="bg-amber-50 dark:bg-amber-950 border-b border-amber-200 dark:border-amber-800">
-        <div className="max-w-4xl mx-auto px-4 py-3">
-          <p className="text-sm text-amber-800 dark:text-amber-200">
-            <span className="font-semibold">🆕 What changed in 2026-27:</span>{' '}
+      {/* Calculator */}
+      <div className="max-w-4xl mx-auto px-4 py-5 sm:py-8">
+        <TaxCalculator initialSalary={80000} />
+
+        {/* What is new: below the calculator, so the salary field is on the first screen of a phone */}
+        <section aria-label="What is new" className="mt-8 space-y-3">
+          <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+            <span className="font-semibold">What changed in 2026-27:</span>{' '}
             The 16% tax bracket has been cut to <strong>15%</strong> (income $18,201–$45,000),
             saving taxpayers up to <strong>$268 per year</strong>.{' '}
             <a href="/tax-brackets" className="underline hover:no-underline">See full 2026-27 tax brackets →</a>
           </p>
-        </div>
-      </div>
-
-      {/* Calculator */}
-      <div className="max-w-4xl mx-auto px-4 py-8">
-        <a
-          href={FEATURED_GUIDE.href}
-          className="mb-4 flex flex-col gap-1 rounded-xl border border-slate-200 bg-white px-4 py-3 transition-colors hover:border-blue-300 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
-        >
-          <span className="text-sm text-slate-700 dark:text-slate-200">
-            <span className="mr-2 rounded-full bg-blue-600 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-white">{FEATURED_GUIDE.label}</span>
-            <strong className="text-slate-900 dark:text-white">{FEATURED_GUIDE.title}</strong> {FEATURED_GUIDE.blurb}
-          </span>
-          <span className="whitespace-nowrap text-sm font-semibold text-blue-700 dark:text-blue-300">Read the guide →</span>
-        </a>
-        <TaxCalculator initialSalary={80000} />
+          <a
+            href={FEATURED_GUIDE.href}
+            className="flex flex-col gap-1 rounded-xl border border-slate-200 bg-white px-4 py-3 transition-colors hover:border-blue-300 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+          >
+            <span className="text-sm text-slate-700 dark:text-slate-200">
+              <span className="mr-2 rounded-full bg-blue-600 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-white">{FEATURED_GUIDE.label}</span>
+              <strong className="text-slate-900 dark:text-white">{FEATURED_GUIDE.title}</strong> {FEATURED_GUIDE.blurb}
+            </span>
+            <span className="whitespace-nowrap text-sm font-semibold text-blue-700 dark:text-blue-300">Read the guide →</span>
+          </a>
+        </section>
 
         {/* Permanent guide hub: every group keeps its links when a new guide is featured */}
         <section className="mt-12" aria-labelledby="home-hub-title">
@@ -174,33 +163,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Info cards — quick reference */}
-        <section className="mt-12 rounded-xl border border-blue-200 bg-blue-50 p-6 dark:border-blue-800 dark:bg-blue-950">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-700 dark:text-blue-300">For working holiday makers</p>
-          <h2 className="mt-1 text-2xl font-bold text-slate-900 dark:text-white">Leaving Australia Money Kit</h2>
-          <p className="mt-2 max-w-2xl text-slate-600 dark:text-slate-300">
-            A 108-page guide and a 15-sheet Excel planner to lodge your final tax return, claim your super (DASP) and move your money out of Australia. Includes a dated checklist and 20 email templates.
-          </p>
-          <a
-            href="/leaving-australia-money-kit"
-            className="mt-4 inline-block rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700"
-          >
-            See what is inside · A$29
-          </a>
-        </section>
+        <MoneyKitCard className="mt-12" />
 
-        <section className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
-          <InfoCard
-            title="2026-27 Tax Brackets"
-            items={[
-              { label: '$0 – $18,200', value: '0%' },
-              { label: '$18,201 – $45,000', value: '15% ↓ new' },
-              { label: '$45,001 – $135,000', value: '30%' },
-              { label: '$135,001 – $190,000', value: '37%' },
-              { label: '$190,001+', value: '45%' },
-            ]}
-            link={{ href: '/tax-brackets', label: 'Full bracket guide →' }}
-          />
+        <section className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-5">
           <InfoCard
             title="Medicare Levy"
             items={[
@@ -226,7 +191,8 @@ export default function HomePage() {
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">2026-27 resident tax rates and worked examples</h2>
           <p className="text-slate-700 dark:text-slate-300 mb-4">
             For 2026-27 an Australian resident pays no tax on the first $18,200, 15% on $18,201 to $45,000, 30% on $45,001 to $135,000, 37% on $135,001 to $190,000 and 45% above $190,000, plus the 2% Medicare levy. These are the rates published by the{' '}
-            <a href="https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents" className="text-blue-600 dark:text-blue-400 underline">Australian Taxation Office</a>. Last updated {LAST_REVIEWED}.
+            <a href="https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents" className="text-blue-600 dark:text-blue-400 underline">Australian Taxation Office</a>. Last updated {LAST_REVIEWED}.{' '}
+            <a href="/tax-brackets" className="text-blue-600 dark:text-blue-400 underline">Full bracket guide</a>.
           </p>
           <div className="overflow-x-auto mb-6">
             <table className="w-full text-sm border border-slate-200 dark:border-slate-700">
@@ -312,11 +278,10 @@ export default function HomePage() {
 }
 
 function InfoCard({
-  title, items, link,
+  title, items,
 }: {
   title: string;
   items: { label: string; value: string }[];
-  link?: { href: string; label: string };
 }) {
   return (
     <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-5">
@@ -329,11 +294,6 @@ function InfoCard({
           </div>
         ))}
       </dl>
-      {link && (
-        <a href={link.href} className="mt-4 block text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline">
-          {link.label}
-        </a>
-      )}
     </div>
   );
 }

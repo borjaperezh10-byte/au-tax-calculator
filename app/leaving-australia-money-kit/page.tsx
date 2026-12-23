@@ -69,6 +69,7 @@ export default function Page() {
         { href: '/guides/lodge-tax-return-before-leaving-australia', label: 'Lodging your tax return before you leave' },
 { href: '/guides/tax-return-deadline-and-refunds', label: 'Tax return deadline and refunds' },
         { href: '/88-days-calculator', label: '88-day regional work calculator' },
+        { href: '/guides/next-year-regional-work-guarantee', label: 'Coming back: 2nd and 3rd visa invitations' },
       ]}
       disclaimer={
         <p>
