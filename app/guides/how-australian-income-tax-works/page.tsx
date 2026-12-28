@@ -154,7 +154,9 @@ Source: <a href="https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian
               salary and wages, but also business income, most investment income (interest,
               dividends, rent), and capital gains when you sell an asset. What you&rsquo;re taxed on
               is your <strong className="text-slate-900 dark:text-white">taxable income</strong>:
-              your total assessable income minus any deductions you&rsquo;re entitled to claim.
+              your total assessable income minus any deductions you&rsquo;re entitled to claim. Some
+              rules, such as HELP repayments, use a wider figure: see{' '}
+              <a href="/guides/taxable-income-vs-adjusted-taxable-income" className="text-blue-600 dark:text-blue-400 hover:underline">taxable income vs adjusted taxable income</a>.
             </p>
             <p>
               The rates you pay depend on your <strong className="text-slate-900 dark:text-white">tax

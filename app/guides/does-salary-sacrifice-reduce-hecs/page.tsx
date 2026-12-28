@@ -232,8 +232,8 @@ export default function Page() {
           </li>
         </ol>
         <p>
-          The same reportable fringe benefits amount counts in other income tests as well, so check those before you sign a
-          lease. The full repayment table is in <In href="/guides/help-loan-repayments-explained">HELP loan repayments
+          The same reportable fringe benefits amount counts in{' '}
+          <In href="/guides/taxable-income-vs-adjusted-taxable-income">other income tests</In> as well, so check those before you sign a lease. The full repayment table is in <In href="/guides/help-loan-repayments-explained">HELP loan repayments
           explained</In>.
         </p>
       </GuideSection>

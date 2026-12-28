@@ -21,6 +21,7 @@ export const HOME_HUB: HubGroup[] = [
       { href: '/guides/working-australians-tax-offset', label: 'The $250 offset and the 14% rate (2027-28)' },
       { href: '/guides/instant-1000-work-deduction', label: 'The $1,000 instant work deduction' },
       { href: '/guides/marginal-vs-effective-tax-rate', label: 'Marginal vs effective tax rate' },
+      { href: '/guides/taxable-income-vs-adjusted-taxable-income', label: 'Taxable vs adjusted taxable income' },
     ],
   },
   {
