@@ -395,3 +395,15 @@ test('embed widget: working holiday pay by the hour uses the weeks worked', asyn
   assert.ok(Math.abs(full.year.tax - 11_034) < 0.01);
   assert.deepEqual(calcEmbedPay({ ...whm, weeksPaid: 0 }).period, { gross: 0, net: 0, tax: 0, hecs: 0, super: 0 });
 });
+
+test('DASP: ATO rates by component and visa', async () => {
+  const { calcDasp, superFromWages } = await import('../lib/tax.ts');
+  assert.deepEqual(calcDasp({ taxFree: 0, taxed: 4_800, untaxed: 0, whm: true }), { payment: 4_800, tax: 3_120, net: 1_680 });
+  assert.deepEqual(calcDasp({ taxFree: 0, taxed: 4_800, untaxed: 0, whm: false }), { payment: 4_800, tax: 1_680, net: 3_120 });
+  assert.deepEqual(calcDasp({ taxFree: 1_000, taxed: 4_000, untaxed: 0, whm: true }), { payment: 5_000, tax: 2_600, net: 2_400 });
+  assert.equal(calcDasp({ taxFree: 0, taxed: 0, untaxed: 1_000, whm: false }).tax, 450);
+  assert.equal(calcDasp({ taxFree: 0, taxed: 0, untaxed: 1_000, whm: true }).tax, 650);
+  assert.deepEqual(calcDasp({ taxFree: -5, taxed: NaN, untaxed: 0, whm: true }), { payment: 0, tax: 0, net: 0 });
+  // $40,000 of wages: $4,800 paid in, $720 contributions tax, $4,080 left
+  assert.deepEqual(superFromWages(40_000), { contributions: 4_800, balance: 4_080 });
+});

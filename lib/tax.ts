@@ -128,6 +128,41 @@ export function calcLISTO(adjustedTaxableIncome: number, concessionalContributio
   return Math.min(max, Math.max(10, amount));
 }
 
+// ─── DEPARTING AUSTRALIA SUPERANNUATION PAYMENT (DASP) ────────────────────────
+// Source: ATO, Payments from super, Table 14 (updated 16 September 2026) and ATO, Departing Australia
+// superannuation payment (updated 21 April 2026). Checked 28 December 2026.
+// The untaxed rate applies up to the untaxed plan cap ($1,935,000 in 2026-27); above it is not modelled.
+export const DASP_RATES = {
+  ordinary: { taxed: 0.35, untaxed: 0.45 },
+  whm: { taxed: 0.65, untaxed: 0.65 },
+} as const;
+
+export interface DaspInput {
+  taxFree: number;
+  taxed: number;
+  untaxed: number;
+  /** This fund holds any contributions made while on a 417 or 462 visa. */
+  whm: boolean;
+}
+
+/** Tax withheld from a DASP paid by one fund. */
+export function calcDasp({ taxFree, taxed, untaxed, whm }: DaspInput): { payment: number; tax: number; net: number } {
+  const [free, a, b] = [taxFree, taxed, untaxed].map(n => Math.max(0, n || 0));
+  const rates = whm ? DASP_RATES.whm : DASP_RATES.ordinary;
+  const payment = free + a + b;
+  const tax = Math.round((a * rates.taxed + b * rates.untaxed) * 100) / 100;
+  return { payment, tax, net: payment - tax };
+}
+
+/** Contributions tax taken inside the fund on before-tax contributions (ATO, updated 15 January 2026). */
+export const SUPER_CONTRIBUTIONS_TAX = 0.15;
+
+/** Rough super balance from wages: 12% super guarantee less 15% contributions tax; no fees, insurance or earnings. */
+export function superFromWages(wages: number): { contributions: number; balance: number } {
+  const contributions = Math.max(0, wages || 0) * 0.12;
+  return { contributions, balance: contributions * (1 - SUPER_CONTRIBUTIONS_TAX) };
+}
+
 // ─── EMPLOYMENT TERMINATION PAYMENTS (ETP) AND GENUINE REDUNDANCY, 2026-27 ─────
 // Source: ATO Schedule 11 (payments from 1 July 2026, updated 17 June 2026) and
 // ATO Key super rates and thresholds: employment termination payments (updated 17 April 2026).

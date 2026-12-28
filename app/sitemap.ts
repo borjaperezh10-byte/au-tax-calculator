@@ -76,7 +76,7 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   { path: '/guides/third-working-holiday-visa-179-days', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
   { path: '/guides/uk-working-holiday-specified-work-exemption', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
   { path: '/guides/working-holiday-6-month-employer-limit', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
-  { path: '/guides/departing-australia-super-dasp', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/departing-australia-super-dasp', updated: '2026-12-30', freq: 'monthly', priority: 0.8 },
 
   // Site pages
   { path: '/about', updated: '2026-11-30', freq: 'yearly', priority: 0.7 },

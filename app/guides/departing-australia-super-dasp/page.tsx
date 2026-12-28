@@ -1,16 +1,18 @@
 import type { Metadata } from 'next';
 import { B, Callout, In } from '@/components/GuideArticle';
 import { GuideBreadcrumbLd, GuideShare } from '@/components/GuideExtras';
+import DaspCalculator from '@/components/DaspCalculator';
+import { calcDasp, fmtAUD, superFromWages } from '@/lib/tax';
 
 export const metadata: Metadata = {
-  title: 'Claim Your Super Leaving Australia (DASP Guide)',
+  title: 'DASP Tax Calculator: Claim Your Super Leaving Australia',
   description:
-    'How the Departing Australia Superannuation Payment works: who can claim it, the 35%, 45% and 65% tax rates, how to apply and what happens if you wait.',
+    'Work out the tax on your Departing Australia Superannuation Payment: 65% for working holiday makers, 35% or 45% for others. Who can claim and how to apply.',
   alternates: { canonical: '/guides/departing-australia-super-dasp' },
   openGraph: {
     images: ['/opengraph-image'],
     url: '/guides/departing-australia-super-dasp',
-    title: 'Claim Your Super Leaving Australia (DASP Guide)',
+    title: 'DASP Tax Calculator: Claim Your Super Leaving Australia',
     description:
       'Who can claim a DASP, what the 65% working holiday maker rate means, how to apply from overseas and what happens to unclaimed super.',
     type: 'article',
@@ -69,6 +71,14 @@ const faqLd = {
     },
 {
 '@type': 'Question',
+name: 'How much of my super do I get back on a working holiday visa?',
+acceptedAnswer: {
+'@type': 'Answer',
+text: 'You receive 35% of the taxable component, because 65% is withheld. On $5,000 that is $1,750. Counting the 15% contributions tax the fund already paid, it comes to about $36 for every $1,000 of wages, before fund fees and investment returns.',
+},
+},
+{
+'@type': 'Question',
 name: 'Which DASP rate applies if I had a working holiday visa and then another visa?',
 acceptedAnswer: {
 '@type': 'Answer',
@@ -92,6 +102,12 @@ const RATES = [
   { part: 'Taxable component, untaxed element', ordinary: '45%', whm: '65%' },
 ];
 
+const FROM_WAGES = [10_000, 20_000, 30_000, 45_000, 60_000].map(wages => {
+  const { contributions, balance } = superFromWages(wages);
+  const taxed = { taxFree: 0, taxed: balance, untaxed: 0 };
+  return { wages, contributions, balance, whm: calcDasp({ ...taxed, whm: true }).net, other: calcDasp({ ...taxed, whm: false }).net };
+});
+
 export default function DaspGuidePage() {
   return (
     <main className="min-h-screen">
@@ -113,7 +129,7 @@ export default function DaspGuidePage() {
             how to apply from overseas and what happens if you wait.
           </p>
           <p className="text-xs text-slate-400 mt-3">
-            By <a href="/about" className="text-blue-500 hover:underline">Borja Pérez</a> · Updated November 2026 · Rules and rates checked against the ATO on 9 November 2026
+            By <a href="/about" className="text-blue-500 hover:underline">Borja Pérez</a> · Updated December 2026 · Rules and rates checked against the ATO on 28 December 2026
           </p>
         </div>
       </div>
@@ -139,6 +155,11 @@ export default function DaspGuidePage() {
           <B>Working holiday tax calculator.</B> Turn on employer super to{' '}
           <In href="/working-holiday-maker">see the 12% super on your pay</In>.
         </Callout>
+
+        <section id="dasp-calculator" className="scroll-mt-20">
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">DASP tax calculator</h2>
+          <DaspCalculator />
+        </section>
 
         {/* What is a DASP */}
         <section>
@@ -252,7 +273,7 @@ after a 417 or 462 with no other visa after it.
 <p className="text-xs text-slate-400">
 Source:{' '}
 <a href="https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/temporary-residents-and-superannuation/departing-australia-superannuation-payment-dasp" className="text-blue-500 hover:underline" target="_blank" rel="noopener noreferrer">ATO, Departing Australia superannuation payment (DASP)</a>{' '}
-(last updated 21 April 2026), checked 9 November 2026.
+(last updated 21 April 2026), checked 28 December 2026.
 </p>
 </div>
 </section>
@@ -295,6 +316,49 @@ $40,000 of ordinary wages means about $4,800 of employer contributions before an
 fund. See{' '}
 <a href="/guides/payday-super" className="text-blue-600 dark:text-blue-400 hover:underline">Payday Super</a>{' '}
 for how super is paid from 1 July 2026.
+</p>
+</div>
+</section>
+
+{/* From wages to DASP */}
+<section>
+<h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">How much super will you get back for what you earned?</h2>
+<div className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">
+<p>
+Tax is taken twice. First, the fund pays 15% contributions tax on what your employer puts in. Then the DASP tax
+comes off what is left when you claim. This table follows the money from your wages before tax to your bank account:
+</p>
+<div className="overflow-x-auto">
+<table className="w-full text-sm border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+<thead>
+<tr className="bg-slate-50 dark:bg-slate-800 text-left">
+{['Total wages', 'Employer super (12%)', 'After 15% contributions tax', 'DASP received, working holiday (65%)', 'DASP received, other temporary visa (35%)'].map(h => (
+<th key={h} className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">{h}</th>
+))}
+</tr>
+</thead>
+<tbody className="tabular-nums text-slate-700 dark:text-slate-300 text-[13px]">
+{FROM_WAGES.map(r => (
+<tr key={r.wages} className="border-t border-slate-200 dark:border-slate-700">
+{[r.wages, r.contributions, r.balance, r.whm, r.other].map((n, i) => (
+<td key={i} className="px-3 py-2">{fmtAUD(n)}</td>
+))}
+</tr>
+))}
+</tbody>
+</table>
+</div>
+<p className="text-xs text-slate-400">
+Assumes all wages are qualifying earnings and everything sits in the taxed element. It leaves out fund fees, insurance
+premiums and investment returns, which can move a small balance a lot. Contributions tax:{' '}
+<a href="https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/understanding-concessional-and-non-concessional-contributions" className="text-blue-500 hover:underline" target="_blank" rel="noopener noreferrer">ATO</a>{' '}
+(updated 15 January 2026).
+</p>
+<p>
+As a rule of thumb, a working holiday maker gets back about <strong className="text-slate-900 dark:text-white">$36 for every $1,000</strong> of
+wages, and another temporary resident about <strong className="text-slate-900 dark:text-white">$66</strong>. If your balance is much lower than the
+third column, check your payslips against the fund: an employer may have missed payments, or you may have a second
+account you forgot about.
 </p>
 </div>
 </section>
@@ -420,6 +484,12 @@ for how super is paid from 1 July 2026.
           <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">Frequently asked questions</h2>
           <div className="space-y-5">
             <div>
+              <h3 className="font-semibold text-slate-900 dark:text-white mb-1 text-[15px]">How much of my super do I get back on a working holiday visa?</h3>
+              <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">
+                You receive 35% of the taxable component, because 65% is withheld. On $5,000 that is $1,750. Counting the 15% contributions tax the fund already paid, it comes to about $36 for every $1,000 of wages, before fund fees and investment returns.
+              </p>
+            </div>
+            <div>
               <h3 className="font-semibold text-slate-900 dark:text-white mb-1 text-[15px]">Is the 65% rate taken from my whole super balance?</h3>
               <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">
                 No. It applies to the taxable component of the payment. The tax-free component is not taxed. If a fund holds any contributions from your working holiday visa period, the ATO says the 65% rate applies to that fund&rsquo;s whole taxable component, including super earned under another visa. Your fund&rsquo;s statement shows the split.
@@ -458,7 +528,7 @@ for how super is paid from 1 July 2026.
         <section className="text-xs text-slate-400 border-t border-slate-200 dark:border-slate-700 pt-4">
           <p>
             General information only. This guide is not tax, legal or financial advice and does not consider your
-            personal circumstances. Rates and rules were checked against the Australian Taxation Office on 9 November 2026 and can change. Check the linked ATO pages or speak to a registered tax agent before you act. Full
+            personal circumstances. Rates and rules were checked against the Australian Taxation Office on 28 December 2026 and can change. Check the linked ATO pages or speak to a registered tax agent before you act. Full
             workings for our calculators are on the{' '}
             <a href="/methodology" className="text-blue-500 hover:underline">methodology page</a>.
           </p>
