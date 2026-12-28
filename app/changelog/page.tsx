@@ -11,6 +11,17 @@ export const metadata: Metadata = {
 
 const ENTRIES = [
   {
+    date: '29 December 2026',
+    version: '2.30',
+    label: 'Fix',
+    labelColor: 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300',
+    changes: [
+      'Correction, income tax calculator: with salary sacrifice and no private hospital cover, the Medicare levy surcharge was charged on salary sacrificed to super as well. The sacrificed amount decides the tier, but the ATO charges the rate only on taxable income plus reportable fringe benefits. On $110,000 with $10,000 sacrificed the surcharge is $1,000, not $1,100. Results without salary sacrifice do not change.',
+      'Correction, glossary: the concessional contributions cap for 2026-27 is $32,500 (it said $30,000), HECS-HELP repayments use marginal rates since 2025-26 (it described the old system), and study loans are indexed by the lower of CPI and WPI.',
+      'Super guarantee wording updated from ordinary time earnings to qualifying earnings on the home page, the working holiday calculator, the glossary and the second job guide.',
+    ],
+  },
+  {
     date: '23 December 2026',
     version: '2.29',
     label: 'Update',
