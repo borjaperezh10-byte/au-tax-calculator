@@ -3,9 +3,9 @@ import { socialMeta } from '@/lib/site';
 import PayTaxTable from '@/components/PayTaxTable';
 
 const PATH = '/weekly-tax-table';
-const TITLE = 'Weekly Tax Table Australia 2026–27 | PAYG Withholding & Net Pay';
+const TITLE = 'Weekly Tax Calculator & Table 2026–27 (PAYG Withholding)';
 const DESC =
-  'Tax withheld from weekly pay in 2026-27, from $500 to $5,000 a week: Medicare levy, HECS-HELP, net pay and 12% super, worked out with the ATO formulas.';
+  'Type your weekly pay to see the tax withheld and net pay in 2026-27, or read the table from $500 to $5,000. $1,500 a week: $299 withheld, $1,201 net.';
 
 const ATO_LI = 'https://www.ato.gov.au/law/view/view.htm?docid=%22OPS%2FLI202618%2F00001%22';
 const ATO_WEEKLY = 'https://www.ato.gov.au/tax-rates-and-codes/tax-table-weekly';
@@ -26,6 +26,10 @@ const FAQS = [
   {
     q: 'How much tax is taken out of $1,000 a week in Australia in 2026-27?',
     a: 'If you are a resident and claim the tax-free threshold, your employer withholds $138 (including $20 for the Medicare levy) and you take home $862. Without the tax-free threshold, as in a second job, $249 is withheld.',
+  },
+  {
+    q: 'How much tax do I pay on $1,500 a week?',
+    a: 'A resident who claims the tax-free threshold has $299 withheld and takes home $1,201. With a HECS-HELP debt another $25 is withheld. Without the tax-free threshold it is $409, a foreign resident has $450 withheld, and a working holiday maker with a registered employer has $225 until their pay for the year passes $45,000.',
   },
   {
     q: 'How do employers work out weekly tax?',
@@ -64,7 +68,7 @@ export default function WeeklyTaxTablePage() {
             PAYG withholding · FY 2026–27
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white leading-tight">
-            Weekly Tax Table 2026–27
+            Weekly Tax Calculator and Table 2026–27
           </h1>
           <p className="text-slate-500 dark:text-slate-400 mt-2 max-w-3xl">
             Tax withheld and take-home pay for weekly wages from $500 to $5,000, common in
@@ -72,7 +76,7 @@ export default function WeeklyTaxTablePage() {
             formulas that payroll software uses from 1 July 2026.
           </p>
           <p className="text-xs text-slate-400 mt-3">
-            Formulas checked against the ATO on 17 December 2026. By{' '}
+            Formulas checked against the ATO on 28 December 2026. By{' '}
             <a href="/about" className="text-blue-500 hover:underline">Borja Pérez</a>.
           </p>
         </div>
@@ -93,10 +97,49 @@ export default function WeeklyTaxTablePage() {
             Tax withheld per week, $500 to $5,000
           </h2>
           <p className={`${P} mb-4 max-w-3xl`}>
-            Rows go up by $50 to $3,000 and then by $100. Pick the options from your tax file number
-            declaration to see the amount your employer should withhold.
+            Pick the options from your tax file number declaration and type your exact pay to see the
+            amount your employer should withhold. Rows go up by $50 to $3,000 and then by $100.
           </p>
           <PayTaxTable period="weekly" />
+        </section>
+
+        <section>
+          <h2 className={H2}>Tax on $1,500 a week, five ways</h2>
+          <div className={`space-y-4 ${P}`}>
+            <p>
+              The same $1,500 leaves very different amounts in your bank account. What changes it is
+              your residency, the tax-free threshold and any study loan:
+            </p>
+            <div className="overflow-x-auto max-w-2xl">
+              <table className="w-full text-sm border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+                <thead>
+                  <tr className="bg-slate-50 dark:bg-slate-800 text-left">
+                    <th className="px-3 py-2 font-semibold">$1,500 a week, 2026-27</th>
+                    <th className="px-3 py-2 font-semibold text-right">Withheld</th>
+                    <th className="px-3 py-2 font-semibold text-right">Net pay</th>
+                  </tr>
+                </thead>
+                <tbody className="tabular-nums">
+                  <tr className="border-t border-slate-200 dark:border-slate-700"><td className={TD}>Resident, tax-free threshold claimed</td><td className={`${TD} text-right`}>$299</td><td className={`${TD} text-right`}>$1,201</td></tr>
+                  <tr className="border-t border-slate-200 dark:border-slate-700"><td className={TD}>Same, with a HECS-HELP debt</td><td className={`${TD} text-right`}>$324</td><td className={`${TD} text-right`}>$1,176</td></tr>
+                  <tr className="border-t border-slate-200 dark:border-slate-700"><td className={TD}>Resident, no tax-free threshold (second job)</td><td className={`${TD} text-right`}>$409</td><td className={`${TD} text-right`}>$1,091</td></tr>
+                  <tr className="border-t border-slate-200 dark:border-slate-700"><td className={TD}>Foreign resident</td><td className={`${TD} text-right`}>$450</td><td className={`${TD} text-right`}>$1,050</td></tr>
+                  <tr className="border-t border-slate-200 dark:border-slate-700"><td className={TD}>Working holiday maker, first $45,000 of the year</td><td className={`${TD} text-right`}>$225</td><td className={`${TD} text-right`}>$1,275</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Over 52 weeks, $1,500 is $78,000 a year. The first person has $15,548 withheld, and the
+              tax and Medicare levy on $78,000 of taxable income are $15,480, so withholding is $68
+              over before any deduction. Your refund mostly comes from deductions and from weeks you
+              did not work, not from the table itself.
+            </p>
+            <p>
+              For any other figure, type your exact pay in the box above the table. It applies the
+              formula to the dollar, so $1,127 a week gives $179 withheld and $948 net, which the $50
+              rows cannot show.
+            </p>
+          </div>
         </section>
 
         <section>
@@ -229,7 +272,7 @@ export default function WeeklyTaxTablePage() {
             (Schedule 1 scales 1, 2, 3 and 5, Schedule 8 and Schedule 15, in force from 1 July 2026),
             the <a href={ATO_WEEKLY} {...EXT}>weekly tax table</a>,{' '}
             <a href={ATO_SCHEDULE_8} {...EXT}>Schedule 8</a> and{' '}
-            <a href={ATO_SCHEDULE_15} {...EXT}>Schedule 15</a>, all checked 17 December 2026. Our
+            <a href={ATO_SCHEDULE_15} {...EXT}>Schedule 15</a>, all checked 28 December 2026. Our
             figures match the ATO&rsquo;s published sample data for every scale. To check a single
             pay, use the ATO <a href={ATO_WITHHELD_CALC} {...EXT}>tax withheld calculator</a>. More
             on our method in the <a href="/methodology" className={LINK}>methodology</a>.
