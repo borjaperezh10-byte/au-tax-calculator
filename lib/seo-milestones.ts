@@ -66,6 +66,7 @@ export const SEO_MILESTONES: Milestone[] = [
   { date: '2026-12-29', label: 'Medicare levy surcharge base and glossary corrections', type: 'update', url: '/guides/medicare-levy-and-surcharge' },
   { date: '2026-12-29', label: 'DASP tax calculator in the super guide', type: 'tool', url: '/guides/departing-australia-super-dasp' },
   { date: '2026-12-29', label: 'Weekly and fortnightly tables: any exact pay', type: 'tool', url: '/weekly-tax-table' },
+  { date: '2026-12-29', label: 'Taxable income vs adjusted taxable income guide', type: 'guide', url: '/guides/taxable-income-vs-adjusted-taxable-income' },
 ];
 
 /** Milestones whose date falls inside [start, end] (inclusive, YYYY-MM-DD), oldest first. */

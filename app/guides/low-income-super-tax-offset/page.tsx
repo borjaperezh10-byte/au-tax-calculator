@@ -121,6 +121,7 @@ export default function Page() {
           super contributions (salary sacrifice), deductible personal super contributions, reportable fringe benefits, net
           investment and rental losses, target foreign income and some tax-free government payments, and takes off child
           support you pay. For most employees with no investments it is simply taxable income plus any salary sacrifice.
+          See <In href="/guides/taxable-income-vs-adjusted-taxable-income">how it differs from taxable income, repayment income and surcharge income</In>.
         </p>
       </GuideSection>
 

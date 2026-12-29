@@ -115,7 +115,8 @@ Your repayment income is not just the number at the bottom of your tax return. T
 <p>
 The practical effect is that your repayment income can be higher than your taxable income. See{' '}
 <In href="/guides/salary-sacrifice-explained">salary sacrifice explained</In> for how super contributions work, and{' '}
-<In href="/guides/does-salary-sacrifice-reduce-hecs">does salary sacrifice reduce HECS-HELP</In> for worked figures with super and cars.
+<In href="/guides/does-salary-sacrifice-reduce-hecs">does salary sacrifice reduce HECS-HELP</In> for worked figures with super and cars. Other rules use other versions:{' '}
+<In href="/guides/taxable-income-vs-adjusted-taxable-income">taxable income vs adjusted taxable income</In> compares them.
 </p>
 </GuideSection>
 

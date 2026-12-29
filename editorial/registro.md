@@ -2,6 +2,7 @@
 
 | Fecha | URL | Tipo | PR | Difusión |
 |---|---|---|---|---|
+| 2026-12-29 | /guides/taxable-income-vs-adjusted-taxable-income | Guía nueva (enlaces desde 5 guías, el índice y el hub de portada) | #38 | pendiente |
 | 2026-12-29 | /weekly-tax-table y /fortnightly-tax-table | Actualización (impuesto de cualquier paga exacta y comparación de $1,500 a la semana) | #37 | pendiente |
 | 2026-12-29 | /guides/departing-australia-super-dasp | Actualización (calculadora DASP y tabla de sueldo a DASP) | #36 | pendiente |
 | 2026-12-29 | /guides/medicare-levy-and-surcharge, /, /glossary, /working-holiday-maker, /methodology y /guides/tax-on-a-second-job | Actualización (corrección: base del Medicare levy surcharge con salary sacrifice, glosario y qualifying earnings) | #35 | pendiente |

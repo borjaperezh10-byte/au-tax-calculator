@@ -201,7 +201,7 @@ Source: <a href="https://www.ato.gov.au/individuals-and-families/medicare-and-pr
             <p>
               The surcharge isn&rsquo;t tested against your salary alone. The ATO uses your{' '}
               <strong className="text-slate-900 dark:text-white">income for MLS purposes</strong>, which
-              adds several things back on top of your taxable income — including reportable fringe
+              adds several things back on top of your <a href="/guides/taxable-income-vs-adjusted-taxable-income" className="text-blue-600 dark:text-blue-400 hover:underline">taxable income</a> — including reportable fringe
               benefits, reportable super contributions (like salary sacrifice), and net investment or
               rental losses. That means the surcharge can bite at a lower headline salary than you might
               expect, so it&rsquo;s worth checking if you&rsquo;re anywhere near the threshold.

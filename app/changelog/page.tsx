@@ -12,6 +12,15 @@ export const metadata: Metadata = {
 const ENTRIES = [
   {
     date: '29 December 2026',
+    version: '2.33',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'New guide: taxable income vs adjusted taxable income. What repayment income, income for the Medicare levy surcharge, adjusted taxable income and rebate income add back, which one decides each threshold in 2026-27, and three worked examples. Linked from five guides and the home page.',
+    ],
+  },
+  {
+    date: '29 December 2026',
     version: '2.32',
     label: 'Update',
     labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
