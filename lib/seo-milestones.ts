@@ -64,6 +64,7 @@ export const SEO_MILESTONES: Milestone[] = [
   { date: '2026-12-23', label: 'Tax on overtime guide', type: 'guide', url: '/guides/tax-on-overtime' },
   { date: '2026-12-23', label: 'Calculator links near the top of 33 guides', type: 'update' },
   { date: '2026-12-29', label: 'Medicare levy surcharge base and glossary corrections', type: 'update', url: '/guides/medicare-levy-and-surcharge' },
+  { date: '2026-12-29', label: 'DASP tax calculator in the super guide', type: 'tool', url: '/guides/departing-australia-super-dasp' },
 ];
 
 /** Milestones whose date falls inside [start, end] (inclusive, YYYY-MM-DD), oldest first. */

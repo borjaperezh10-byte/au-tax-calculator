@@ -12,6 +12,15 @@ export const metadata: Metadata = {
 const ENTRIES = [
   {
     date: '29 December 2026',
+    version: '2.31',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'DASP guide: new calculator for the tax on a Departing Australia Superannuation Payment, from your fund statement or estimated from your wages, and a table that follows the super from $10,000 to $60,000 of wages through the 15% contributions tax and the DASP tax. Rates checked again with the ATO; they have not changed.',
+    ],
+  },
+  {
+    date: '29 December 2026',
     version: '2.30',
     label: 'Fix',
     labelColor: 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300',
