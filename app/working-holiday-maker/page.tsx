@@ -52,7 +52,7 @@ const whmSchema = {
       name: 'Do I get superannuation as a working holiday maker?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. If your employer is required to pay super, you are entitled to the Superannuation Guarantee (12% from 1 July 2025) on your ordinary time earnings. You can claim your super back as a Departing Australia Superannuation Payment (DASP) when you leave Australia, though a 65% withholding tax applies to WHM super balances.',
+        text: 'Yes. If your employer is required to pay super, you are entitled to the Superannuation Guarantee: 12% of your qualifying earnings (ordinary pay and commissions) in 2026-27. You can claim your super back as a Departing Australia Superannuation Payment (DASP) when you leave Australia, though a 65% withholding tax applies to WHM super balances.',
       },
     },
   ],

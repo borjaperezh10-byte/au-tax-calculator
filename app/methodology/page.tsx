@@ -193,7 +193,7 @@ export default function MethodologyPage() {
                   <div>$28,012 – $35,013: (taxable income − $28,011) × <span className="text-blue-600 dark:text-blue-400">10%</span> (shade-in)</div>
                   <div>&gt; $35,013: taxable income × <span className="text-blue-600 dark:text-blue-400">2%</span></div>
                 </div>
-                <p className="text-xs text-slate-400">Shade-in thresholds are 2026-27 estimates: they are the ATO&rsquo;s 2025-26 figures, the latest published, and we will update them when the ATO publishes the 2026-27 thresholds. The Medicare Levy Surcharge (1–1.5%) applies separately to residents without private hospital cover whose income for surcharge purposes (taxable income plus reportable super contributions and reportable fringe benefits) is above $105,000.</p>
+                <p className="text-xs text-slate-400">Shade-in thresholds are 2026-27 estimates: they are the ATO&rsquo;s 2025-26 figures, the latest published, and we will update them when the ATO publishes the 2026-27 thresholds. The Medicare Levy Surcharge (1–1.5%) applies separately to residents without private hospital cover whose income for surcharge purposes (taxable income plus reportable super contributions and reportable fringe benefits) is above $105,000. That income decides the rate, but the rate is charged only on taxable income plus reportable fringe benefits, so salary sacrificed to super counts for the tier and is not itself charged.</p>
               </div>
             </div>
 
