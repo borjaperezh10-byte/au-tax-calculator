@@ -83,7 +83,7 @@ export default function MedicareGuidePage() {
             hospital cover actually saves you money in 2026-27.
           </p>
           <p className="text-xs text-slate-400 mt-3">
-            By <a href="/about" className="text-blue-500 hover:underline">Borja Pérez</a> · Updated November 2026 · Figures are FY 2026-27
+            By <a href="/about" className="text-blue-500 hover:underline">Borja Pérez</a> · Updated December 2026 · Figures are FY 2026-27
           </p>
         </div>
       </div>
@@ -206,6 +206,19 @@ Source: <a href="https://www.ato.gov.au/individuals-and-families/medicare-and-pr
               rental losses. That means the surcharge can bite at a lower headline salary than you might
               expect, so it&rsquo;s worth checking if you&rsquo;re anywhere near the threshold.
             </p>
+            <p>
+              That wider income only decides <strong className="text-slate-900 dark:text-white">which rate
+              applies</strong>. The rate is then charged on a smaller amount: your taxable income plus your
+              total reportable fringe benefits. Reportable super contributions are left out. On a{' '}
+              $110,000 salary with $10,000 sacrificed into super, your income for MLS purposes is $110,000,
+              so you are in the 1% tier, but you pay 1% of your $100,000 taxable income:{' '}
+              <strong className="text-slate-900 dark:text-white">$1,000</strong>, not $1,100.
+            </p>
+            <p className="text-xs text-slate-400">
+              Source: ATO,{' '}
+              <a href="https://www.ato.gov.au/forms-and-instructions/individual-tax-return-2026-instructions/medicare-levy-questions-m1-m2-individual-tax-return-2026/m2-medicare-levy-surcharge-2026" className="text-blue-500 hover:underline" target="_blank" rel="noopener noreferrer">M2 Medicare levy surcharge 2026</a>{' '}
+              (updated 30 May 2026), checked 28 December 2026.
+            </p>
           </div>
         </section>
 
@@ -240,7 +253,7 @@ Source: <a href="https://www.ato.gov.au/individuals-and-families/medicare-and-pr
         <section>
           <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">Surcharge examples for a single person (2026-27)</h2>
           <div className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">
-            <p>Without appropriate private hospital cover for the whole year. The surcharge is a percentage of your whole income for surcharge purposes, not only the part above the threshold.</p><div className="overflow-x-auto">
+            <p>Without appropriate private hospital cover for the whole year. These people have no salary sacrifice or fringe benefits, so their income for MLS purposes equals their taxable income. The rate applies to the whole amount, not only the part above the threshold.</p><div className="overflow-x-auto">
               <table className="w-full text-sm border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
                 <thead><tr className="bg-slate-50 dark:bg-slate-800 text-left"><th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">Income for MLS purposes</th><th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">Tier</th><th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">Surcharge</th><th className="px-3 py-2 font-semibold text-slate-600 dark:text-slate-300">Medicare levy (2%)</th></tr></thead>
                 <tbody className="tabular-nums text-slate-700 dark:text-slate-300 text-[13px]"><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">$100,000</td><td className="px-3 py-2">Base</td><td className="px-3 py-2">$0</td><td className="px-3 py-2">$2,000</td></tr><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">$110,000</td><td className="px-3 py-2">Tier 1 (1%)</td><td className="px-3 py-2">$1,100</td><td className="px-3 py-2">$2,200</td></tr><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">$130,000</td><td className="px-3 py-2">Tier 2 (1.25%)</td><td className="px-3 py-2">$1,625</td><td className="px-3 py-2">$2,600</td></tr><tr className="border-t border-slate-200 dark:border-slate-700"><td className="px-3 py-2">$170,000</td><td className="px-3 py-2">Tier 3 (1.5%)</td><td className="px-3 py-2">$2,550</td><td className="px-3 py-2">$3,400</td></tr></tbody>

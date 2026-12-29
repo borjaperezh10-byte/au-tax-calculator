@@ -43,22 +43,22 @@ const TERMS = [
   {
     term: 'Medicare Levy Surcharge (MLS)',
     definition:
-      'An additional levy of 1–1.5% that applies to Australian residents who earn above $105,000 (singles, 2026-27) and do not hold adequate private hospital cover. The surcharge is designed to encourage higher earners to take out private health insurance, reducing pressure on the public health system.',
+      'An additional levy of 1–1.5% that applies to Australian residents who earn above $105,000 (singles, 2026-27) and do not hold adequate private hospital cover. The income that decides the tier includes reportable super contributions (salary sacrifice) and reportable fringe benefits, but the rate is charged only on taxable income plus reportable fringe benefits. The surcharge is designed to encourage higher earners to take out private health insurance, reducing pressure on the public health system.',
   },
   {
     term: 'HECS/HELP debt',
     definition:
-      'A Higher Education Loan Program (HELP) debt, formerly known as HECS, is a deferred student loan for higher education fees. Repayment is mandatory once your income exceeds the minimum threshold ($69,528 in 2026-27, marginal rates above it). Unlike most loans, HECS/HELP debt is not interest-bearing — it is indexed annually to CPI.',
+      'A Higher Education Loan Program (HELP) debt, formerly known as HECS, is a deferred student loan for higher education fees. Repayment is mandatory once your income exceeds the minimum threshold ($69,528 in 2026-27, marginal rates above it). Unlike most loans, HECS/HELP debt is not interest-bearing — it is indexed on 1 June each year by the lower of CPI and the Wage Price Index (2.8% in 2026).',
   },
   {
     term: 'HECS/HELP repayment rate',
     definition:
-      'The percentage of your repayment income you must repay toward your HECS/HELP debt each year. Rates rise in bands from 1% to 10% as income increases. The repayment is calculated on your total income, not marginally — a small income increase that crosses a threshold boundary can significantly increase your repayment amount.',
+      'The percentage of your repayment income you must repay toward your HECS/HELP debt each year. Since 1 July 2025 the rates are marginal: in 2026-27 you repay 15 cents for each dollar above $69,528, then $9,028 plus 17 cents for each dollar above $129,717. Only from $186,051 is it a flat 10% of your whole repayment income. The old system, with rates from 1% to 10% of the whole income, ended with 2024-25.',
   },
   {
     term: 'Superannuation Guarantee (SG)',
     definition:
-      'The mandatory employer contribution to an employee\'s superannuation fund. From 1 July 2025, the SG rate is 12% of ordinary time earnings. Employer super is paid in addition to your salary and does not reduce your take-home pay.',
+      'The mandatory employer contribution to an employee\'s superannuation fund. The rate is 12%. From 1 July 2026 it is worked out on your qualifying earnings (ordinary time earnings plus all commissions and any salary sacrificed to super) and paid with each payday. Employer super is paid in addition to your salary and does not reduce your take-home pay.',
   },
   {
     term: 'Salary sacrifice',
@@ -68,7 +68,7 @@ const TERMS = [
   {
     term: 'Concessional contributions',
     definition:
-      'Super contributions made with before-tax money, including employer SG contributions and salary sacrifice. These are taxed at 15% inside the super fund (instead of your marginal rate). The concessional contributions cap is $30,000 per year for 2026-27 (including employer SG contributions).',
+      'Super contributions made with before-tax money, including employer SG contributions and salary sacrifice. These are taxed at 15% inside the super fund (instead of your marginal rate). The concessional contributions cap is $32,500 for 2026-27, up from $30,000 in 2025-26, and it includes employer SG contributions.',
   },
   {
     term: 'Stage 3 tax cuts',
