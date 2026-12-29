@@ -28,8 +28,8 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
 
   // Reference tables
   { path: '/tax-brackets', updated: '2026-12-22', freq: 'monthly', priority: 0.9 },
-  { path: '/fortnightly-tax-table', updated: '2026-12-31', freq: 'yearly', priority: 0.9 },
-  { path: '/weekly-tax-table', updated: '2026-12-31', freq: 'yearly', priority: 0.9 },
+  { path: '/fortnightly-tax-table', updated: '2026-12-29', freq: 'yearly', priority: 0.9 },
+  { path: '/weekly-tax-table', updated: '2026-12-29', freq: 'yearly', priority: 0.9 },
   { path: '/salary-table', updated: '2026-11-30', freq: 'yearly', priority: 0.8 },
   { path: '/glossary', updated: '2026-12-29', freq: 'monthly', priority: 0.8 },
   { path: '/methodology', updated: '2026-12-29', freq: 'monthly', priority: 0.8 },
@@ -76,7 +76,7 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   { path: '/guides/third-working-holiday-visa-179-days', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
   { path: '/guides/uk-working-holiday-specified-work-exemption', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
   { path: '/guides/working-holiday-6-month-employer-limit', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
-  { path: '/guides/departing-australia-super-dasp', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/departing-australia-super-dasp', updated: '2026-12-29', freq: 'monthly', priority: 0.8 },
 
   // Site pages
   { path: '/about', updated: '2026-11-30', freq: 'yearly', priority: 0.7 },
