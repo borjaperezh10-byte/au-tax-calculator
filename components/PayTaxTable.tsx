@@ -73,11 +73,21 @@ function Toggle({
   );
 }
 
+function cents(n: number): string {
+  return new Intl.NumberFormat('en-AU', {
+    style: 'currency',
+    currency: 'AUD',
+    minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(n);
+}
+
 export default function PayTaxTable({ period }: { period: PayPeriod }) {
   const [residency, setResidency] = useState<WithholdingResidency>('resident');
   const [taxFreeThreshold, setTaxFreeThreshold] = useState(true);
   const [medicare, setMedicare] = useState(true);
   const [help, setHelp] = useState(false);
+  const [payStr, setPayStr] = useState(period === 'weekly' ? '1,500' : '3,000');
 
   const isResident = residency === 'resident';
   const effective: WithholdingOptions = {
@@ -91,6 +101,8 @@ export default function PayTaxTable({ period }: { period: PayPeriod }) {
   const unit = period === 'weekly' ? 'week' : 'fortnight';
   const showMedicare = isResident && effective.medicare;
   const showHelp = effective.help;
+  const pay = parseFloat(payStr.replace(/[^0-9.]/g, '')) || 0;
+  const own = calcWithholdingRow(pay, period, effective);
 
   const header = [
     `Gross per ${unit}`,
@@ -176,6 +188,39 @@ export default function PayTaxTable({ period }: { period: PayPeriod }) {
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-4">
           {SCALE_NOTE[scale === null ? 'whm' : String(scale)]}
         </p>
+        <div className="mt-5 grid gap-4 border-t border-slate-200 pt-5 dark:border-slate-700 sm:grid-cols-2 lg:grid-cols-4">
+          <label className="block">
+            <span className="mb-2 block text-sm font-medium text-slate-600 dark:text-slate-300">
+              {`Your exact pay per ${unit}, before tax`}
+            </span>
+            <span className="relative block">
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400" aria-hidden="true">$</span>
+              <input
+                inputMode="decimal"
+                autoComplete="off"
+                value={payStr}
+                onChange={e => setPayStr(e.target.value)}
+                className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-7 pr-3 font-mono text-sm tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-900 dark:text-white"
+              />
+            </span>
+          </label>
+          <dl className="grid grid-cols-2 gap-3 sm:col-span-2 sm:grid-cols-3 lg:col-span-3" aria-live="polite">
+            <div className="rounded-xl bg-blue-50 p-3 dark:bg-blue-950">
+              <dt className="text-xs text-blue-700 dark:text-blue-300">Tax withheld</dt>
+              <dd className="mt-1 font-mono text-xl font-bold tabular-nums text-blue-900 dark:text-white">{fmtAUD(own.taxWithheld)}</dd>
+            </div>
+            {showHelp && (
+              <div className="rounded-xl bg-amber-50 p-3 dark:bg-amber-950">
+                <dt className="text-xs text-amber-700 dark:text-amber-300">HELP withheld</dt>
+                <dd className="mt-1 font-mono text-xl font-bold tabular-nums text-amber-900 dark:text-white">{fmtAUD(own.help)}</dd>
+              </div>
+            )}
+            <div className="rounded-xl bg-emerald-50 p-3 dark:bg-emerald-950">
+              <dt className="text-xs text-emerald-700 dark:text-emerald-300">Net pay</dt>
+              <dd className="mt-1 font-mono text-xl font-bold tabular-nums text-emerald-900 dark:text-white">{cents(own.net)}</dd>
+            </div>
+          </dl>
+        </div>
       </div>
 
       <div className="overflow-x-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl">

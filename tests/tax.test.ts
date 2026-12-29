@@ -405,6 +405,19 @@ test('embed widget: working holiday pay by the hour uses the weeks worked', asyn
   assert.deepEqual(calcEmbedPay({ ...whm, weeksPaid: 0 }).period, { gross: 0, net: 0, tax: 0, hecs: 0, super: 0 });
 });
 
+test('withholding: $1,500 a week and a pay between two table rows', async () => {
+  const { calcWithholdingRow } = await import('../lib/tax.ts');
+  const resident = { residency: 'resident', taxFreeThreshold: true, medicare: true, help: false } as const;
+  const week = (gross: number, o: object = {}) => calcWithholdingRow(gross, 'weekly', { ...resident, ...o });
+  assert.equal(week(1_500).taxWithheld, 299);
+  assert.equal(week(1_500, { help: true }).help, 25);
+  assert.equal(week(1_500, { taxFreeThreshold: false }).taxWithheld, 409);
+  assert.equal(week(1_500, { residency: 'foreign', taxFreeThreshold: false, medicare: false }).taxWithheld, 450);
+  assert.equal(week(1_500, { residency: 'whm', taxFreeThreshold: false, medicare: false }).taxWithheld, 225);
+  assert.equal(week(1_127).net, 948);
+  assert.equal(week(0).taxWithheld, 0);
+});
+
 test('DASP: ATO rates by component and visa', async () => {
   const { calcDasp, superFromWages } = await import('../lib/tax.ts');
   assert.deepEqual(calcDasp({ taxFree: 0, taxed: 4_800, untaxed: 0, whm: true }), { payment: 4_800, tax: 3_120, net: 1_680 });

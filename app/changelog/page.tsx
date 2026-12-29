@@ -12,6 +12,16 @@ export const metadata: Metadata = {
 const ENTRIES = [
   {
     date: '29 December 2026',
+    version: '2.32',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'Weekly and fortnightly tax tables: type your exact pay to see the tax withheld and net pay, with the same ATO formulas as the table.',
+      'Weekly tax table: new section comparing the tax on $1,500 a week for residents, second jobs, HECS-HELP debts, foreign residents and working holiday makers.',
+    ],
+  },
+  {
+    date: '29 December 2026',
     version: '2.31',
     label: 'Update',
     labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
