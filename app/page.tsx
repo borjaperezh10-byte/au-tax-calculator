@@ -56,7 +56,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How much superannuation does my employer pay in 2026-27?',
-    a: 'From 1 July 2025, the Superannuation Guarantee rate is 12% of your ordinary time earnings. On a $100,000 salary, your employer contributes $12,000 per year into your super fund, on top of your salary. This amount is not deducted from your pay — it is an additional employer contribution.',
+    a: 'The Superannuation Guarantee rate is 12%. From 1 July 2026 it applies to your qualifying earnings: your ordinary pay, commissions and any salary you sacrifice to super. On a $100,000 salary, your employer contributes $12,000 per year into your super fund, on top of your salary. This amount is not deducted from your pay — it is an additional employer contribution.',
   },
   {
     q: 'How is take-home pay calculated in Australia?',

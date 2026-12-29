@@ -89,7 +89,7 @@ export default function SecondJobGuidePage() {
             small, and what the extra income actually adds to your year.
           </p>
           <p className="text-xs text-slate-400 mt-3">
-            By <a href="/about" className="text-blue-500 hover:underline">Borja Pérez</a> · Updated November 2026 · Figures are FY 2026-27
+            By <a href="/about" className="text-blue-500 hover:underline">Borja Pérez</a> · Updated December 2026 · Figures are FY 2026-27
           </p>
         </div>
       </div>
@@ -251,7 +251,7 @@ Source: the ATO&rsquo;s{' '}
               </li>
               <li>
                 <strong className="text-slate-900 dark:text-white">Super.</strong> Each employer pays 12%
-                super on your ordinary time earnings, so you build super in both jobs.
+                super on your qualifying earnings, so you build super in both jobs.
               </li>
               <li>
                 <strong className="text-slate-900 dark:text-white">Sole trader or ABN work.</strong> If
@@ -277,7 +277,7 @@ Source: the ATO&rsquo;s{' '}
         <section>
           <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">Checklist before you start a second job</h2>
           <div className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-[15px]">
-            <ul className="list-disc pl-5 space-y-2"><li><strong className="text-slate-900 dark:text-white">Tax-free threshold.</strong> Claim it on the job that pays the most and say no on the declaration for the other one.</li><li><strong className="text-slate-900 dark:text-white">Study loans.</strong> If you have a HELP or other study loan, say yes on every declaration so each employer withholds for it.</li><li><strong className="text-slate-900 dark:text-white">Super.</strong> Each employer must pay 12% super on your ordinary time earnings. From 1 July 2026 it is due with each pay; see <a href="/guides/payday-super" className="text-blue-600 dark:text-blue-400 hover:underline">Payday Super</a>.</li><li><strong className="text-slate-900 dark:text-white">Payslips.</strong> Keep them. At the end of the year, check that both jobs appear in your income statement in myGov before you lodge.</li><li><strong className="text-slate-900 dark:text-white">ABN work.</strong> If the second income is under an ABN, nobody withholds tax for you. Setting aside about a third of it covers most people on a 30% bracket plus Medicare.</li><li><strong className="text-slate-900 dark:text-white">Under 18?</strong> Wages are taxed at adult rates and the super rules differ; see <a href="/guides/tax-on-a-part-time-job-under-18" className="text-blue-600 dark:text-blue-400 hover:underline">tax on a part-time job under 18</a>.</li></ul>
+            <ul className="list-disc pl-5 space-y-2"><li><strong className="text-slate-900 dark:text-white">Tax-free threshold.</strong> Claim it on the job that pays the most and say no on the declaration for the other one.</li><li><strong className="text-slate-900 dark:text-white">Study loans.</strong> If you have a HELP or other study loan, say yes on every declaration so each employer withholds for it.</li><li><strong className="text-slate-900 dark:text-white">Super.</strong> Each employer must pay 12% super on your qualifying earnings. From 1 July 2026 it is due with each pay; see <a href="/guides/payday-super" className="text-blue-600 dark:text-blue-400 hover:underline">Payday Super</a>.</li><li><strong className="text-slate-900 dark:text-white">Payslips.</strong> Keep them. At the end of the year, check that both jobs appear in your income statement in myGov before you lodge.</li><li><strong className="text-slate-900 dark:text-white">ABN work.</strong> If the second income is under an ABN, nobody withholds tax for you. Setting aside about a third of it covers most people on a 30% bracket plus Medicare.</li><li><strong className="text-slate-900 dark:text-white">Under 18?</strong> Wages are taxed at adult rates and the super rules differ; see <a href="/guides/tax-on-a-part-time-job-under-18" className="text-blue-600 dark:text-blue-400 hover:underline">tax on a part-time job under 18</a>.</li></ul>
           </div>
         </section>
 

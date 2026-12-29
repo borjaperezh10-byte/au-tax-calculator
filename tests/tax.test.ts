@@ -14,10 +14,19 @@ test('base and scenarios apply Medicare to taxable income', () => {
   assert.equal(net(140_000, 0, 5_000), 101_280);
 });
 
-test('MLS ignores salary sacrifice reduction', () => {
-  const a = calculate(110_000, true, false, false).medicareLevySurcharge;
-  const b = calculate(110_000, true, false, false, 0, 10_000).medicareLevySurcharge;
-  assert.ok(a > 0 && b > 0);
+test('MLS: salary sacrifice counts for the tier but is not charged', async () => {
+  const { calcMLS } = await import('../lib/tax.ts');
+  const mls = (s: number, ded = 0, sac = 0) => calculate(s, true, false, false, ded, sac).medicareLevySurcharge;
+  assert.equal(mls(110_000), 1_100);
+  // Income for MLS purposes stays at 110,000 (tier 1); 1% is charged on the 100,000 of taxable income.
+  assert.equal(mls(110_000, 0, 10_000), 1_000);
+  // 130,000 is tier 2 even though taxable income (120,000) alone would be tier 1.
+  assert.equal(mls(130_000, 0, 10_000), 1_500);
+  // A deduction lowers both amounts: 104,000 is under the threshold.
+  assert.equal(mls(106_000, 2_000), 0);
+  assert.equal(mls(105_000), 0);
+  // ATO example (Tom): taxable income 90,000 plus reportable fringe benefits 27,000 = 1,170.
+  assert.equal(calcMLS(117_000, 'resident', false), 1_170);
 });
 
 test('tax cuts: resident scale matches the ATO base amounts for 2025-26 and 2026-27', async () => {

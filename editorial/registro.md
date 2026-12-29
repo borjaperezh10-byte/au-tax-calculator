@@ -2,6 +2,7 @@
 
 | Fecha | URL | Tipo | PR | Difusión |
 |---|---|---|---|---|
+| 2026-12-29 | /guides/medicare-levy-and-surcharge, /, /glossary, /working-holiday-maker, /methodology y /guides/tax-on-a-second-job | Actualización (corrección: base del Medicare levy surcharge con salary sacrifice, glosario y qualifying earnings) | #35 | pendiente |
 | 2026-12-23 | 33 guías de /guides | Actualización (enlace a la calculadora al principio y más enlaces a LISTO, autónomos, menores de 18 y redundancy) | #34 | no aplica |
 | 2026-12-23 | /guides/tax-on-overtime | Guía nueva (enlaces desde las guías de bonus, QE, tipo marginal y salario mínimo, y el hub de portada) | #24 | X: hecho 2026-12-24 02:08 Madrid (https://x.com/2105577329778950144/status/2135905301681332245); Pinterest: hecho 2026-12-23 (https://www.pinterest.com/pin/1134344224965640596) |
 | 2026-12-22 | /hourly-to-salary-calculator, /tax-cuts-calculator, /guides, /guides/payday-super e índice lateral en todas las guías | Actualización (segunda fase de la auditoría de UX) | #32 | no aplica |

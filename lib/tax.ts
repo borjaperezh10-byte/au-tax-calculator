@@ -205,17 +205,25 @@ export function calcEtpTax(
 }
 
 // ─── MEDICARE LEVY SURCHARGE ──────────────────────────────────────────────────
-// Source: ATO MLS thresholds 2026-27
-// Applies to residents earning >$105,000 without private hospital cover
+// Source: ATO, Medicare levy surcharge income, thresholds and rates (updated 22 June 2026) and ATO, M2 Medicare
+// levy surcharge 2026 (updated 30 May 2026). Checked 28 December 2026.
+// Two different amounts: income for MLS purposes (which adds reportable super contributions) picks the tier,
+// but the rate is only charged on taxable income plus reportable fringe benefits.
+/**
+ * @param income     Income for MLS purposes: decides the tier.
+ * @param chargedOn  Taxable income plus reportable fringe benefits: what the rate is charged on. Defaults to
+ *                   `income`, which is right when there are no reportable super contributions.
+ */
 export function calcMLS(
   income: number,
   residency: ResidencyType,
   hasPrivateHealth: boolean,
+  chargedOn: number = income,
 ): number {
   if (residency !== 'resident' || hasPrivateHealth || income <= 105_000) return 0;
-  if (income <= 123_000) return income * 0.01;
-  if (income <= 164_000) return income * 0.0125;
-  return income * 0.015;
+  if (income <= 123_000) return chargedOn * 0.01;
+  if (income <= 164_000) return chargedOn * 0.0125;
+  return chargedOn * 0.015;
 }
 
 // ─── HECS/HELP REPAYMENT ──────────────────────────────────────────────────────
@@ -297,7 +305,8 @@ export function calculate(
   const medicareLevy   = calcMedicareLevy(taxableIncome, res);
   // MLS uses "income for MLS purposes": taxable income plus reportable super
   // contributions (salary sacrifice), so sacrificing never takes anyone out of the surcharge.
-  const mls            = calcMLS(taxableIncome + salarySacrifice, res, privateHealth);
+  // The rate itself is charged on taxable income only (fringe benefits are not modelled here).
+  const mls            = calcMLS(taxableIncome + salarySacrifice, res, privateHealth, taxableIncome);
 
   // HECS is assessed on *repayment income*, not gross salary. Repayment income
   // adds reportable super contributions (salary sacrifice) back onto taxable
