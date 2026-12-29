@@ -11,12 +11,31 @@ export const metadata: Metadata = {
 
 const ENTRIES = [
   {
-    date: '2 January 2027',
+    date: '29 December 2026',
     version: '2.33',
     label: 'Update',
     labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
     changes: [
       'New guide: taxable income vs adjusted taxable income. What repayment income, income for the Medicare levy surcharge, adjusted taxable income and rebate income add back, which one decides each threshold in 2026-27, and three worked examples. Linked from five guides and the home page.',
+    ],
+  },
+  {
+    date: '29 December 2026',
+    version: '2.32',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'Weekly and fortnightly tax tables: type your exact pay to see the tax withheld and net pay, with the same ATO formulas as the table.',
+      'Weekly tax table: new section comparing the tax on $1,500 a week for residents, second jobs, HECS-HELP debts, foreign residents and working holiday makers.',
+    ],
+  },
+  {
+    date: '29 December 2026',
+    version: '2.31',
+    label: 'Update',
+    labelColor: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300',
+    changes: [
+      'DASP guide: new calculator for the tax on a Departing Australia Superannuation Payment, from your fund statement or estimated from your wages, and a table that follows the super from $10,000 to $60,000 of wages through the 15% contributions tax and the DASP tax. Rates checked again with the ATO; they have not changed.',
     ],
   },
   {

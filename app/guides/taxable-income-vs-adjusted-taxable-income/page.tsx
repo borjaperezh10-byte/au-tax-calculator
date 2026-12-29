@@ -46,7 +46,7 @@ export default function Page() {
       description={DESC}
       badge="Guide · The basics"
       subtitle="The ATO uses several versions of your income. Here is what goes into each one and what it decides."
-      updated="January 2027"
+      updated="December 2026"
       quick="Taxable income is your assessable income minus deductions, and it sets your income tax. For HELP repayments, the Medicare levy surcharge and some offsets, the ATO uses a wider figure that adds back salary sacrificed super, reportable fringe benefits and investment losses."
       keyFacts={[
         'Income tax and the 2% Medicare levy: taxable income.',
