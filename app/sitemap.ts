@@ -14,11 +14,11 @@ type Freq = 'weekly' | 'monthly' | 'yearly';
  * The dates were rebuilt from the git history on 17 December 2026.
  */
 const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] = [
-  { path: '/', updated: '2026-12-22', freq: 'monthly', priority: 1.0 },
+  { path: '/', updated: '2026-12-29', freq: 'monthly', priority: 1.0 },
 
   // Calculators and tools
   { path: '/tax-cuts-calculator', updated: '2026-12-22', freq: 'monthly', priority: 0.9 },
-  { path: '/working-holiday-maker', updated: '2026-12-22', freq: 'monthly', priority: 0.9 },
+  { path: '/working-holiday-maker', updated: '2026-12-29', freq: 'monthly', priority: 0.9 },
   { path: '/88-days-calculator', updated: '2026-12-22', freq: 'monthly', priority: 0.9 },
   { path: '/payday-super-calculator', updated: '2026-12-18', freq: 'monthly', priority: 0.9 },
   { path: '/hourly-to-salary-calculator', updated: '2026-12-22', freq: 'monthly', priority: 0.9 },
@@ -31,8 +31,8 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   { path: '/fortnightly-tax-table', updated: '2026-12-31', freq: 'yearly', priority: 0.9 },
   { path: '/weekly-tax-table', updated: '2026-12-31', freq: 'yearly', priority: 0.9 },
   { path: '/salary-table', updated: '2026-11-30', freq: 'yearly', priority: 0.8 },
-  { path: '/glossary', updated: '2026-12-15', freq: 'monthly', priority: 0.8 },
-  { path: '/methodology', updated: '2026-12-22', freq: 'monthly', priority: 0.8 },
+  { path: '/glossary', updated: '2026-12-29', freq: 'monthly', priority: 0.8 },
+  { path: '/methodology', updated: '2026-12-29', freq: 'monthly', priority: 0.8 },
 
   // Guides hub
   { path: '/guides', updated: '2026-12-23', freq: 'weekly', priority: 0.9 },
@@ -41,11 +41,11 @@ const PAGES: { path: string; updated: string; freq: Freq; priority: number }[] =
   { path: '/guides/how-australian-income-tax-works', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
   { path: '/guides/marginal-vs-effective-tax-rate', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
   { path: '/guides/working-australians-tax-offset', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
-  { path: '/guides/medicare-levy-and-surcharge', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/medicare-levy-and-surcharge', updated: '2026-12-29', freq: 'monthly', priority: 0.8 },
   { path: '/guides/how-to-read-your-payslip', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
   { path: '/guides/salary-sacrifice-explained', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
   { path: '/guides/does-salary-sacrifice-reduce-hecs', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
-  { path: '/guides/tax-on-a-second-job', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
+  { path: '/guides/tax-on-a-second-job', updated: '2026-12-29', freq: 'monthly', priority: 0.8 },
   { path: '/guides/tax-on-a-part-time-job-under-18', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
   { path: '/guides/qualifying-earnings-payday-super', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
   { path: '/guides/payday-super', updated: '2026-12-23', freq: 'monthly', priority: 0.8 },
