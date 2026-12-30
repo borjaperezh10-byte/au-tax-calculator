@@ -2,10 +2,10 @@
 
 | Fecha | URL | Tipo | PR | Difusión |
 |---|---|---|---|---|
-| 2026-12-29 | /guides/taxable-income-vs-adjusted-taxable-income | Guía nueva (enlaces desde 5 guías, el índice y el hub de portada) | #38 | pendiente |
-| 2026-12-29 | /weekly-tax-table y /fortnightly-tax-table | Actualización (impuesto de cualquier paga exacta y comparación de $1,500 a la semana) | #37 | pendiente |
-| 2026-12-29 | /guides/departing-australia-super-dasp | Actualización (calculadora DASP y tabla de sueldo a DASP) | #36 | pendiente |
-| 2026-12-29 | /guides/medicare-levy-and-surcharge, /, /glossary, /working-holiday-maker, /methodology y /guides/tax-on-a-second-job | Actualización (corrección: base del Medicare levy surcharge con salary sacrifice, glosario y qualifying earnings) | #35 | pendiente |
+| 2026-12-29 | /guides/taxable-income-vs-adjusted-taxable-income | Guía nueva (enlaces desde 5 guías, el índice y el hub de portada) | #38 | X: programado 2026-12-31 02:07 Madrid (Buffer 6b34d295816c717eb792ea1c); Pinterest: hecho 2026-12-30 (https://www.pinterest.com/pin/1134344224966198636) |
+| 2026-12-29 | /weekly-tax-table y /fortnightly-tax-table | Actualización (impuesto de cualquier paga exacta y comparación de $1,500 a la semana) | #37 | X: programado 2026-12-31 02:21 Madrid, /weekly-tax-table (Buffer 6b34d2af83506ddadd31ec0a); Pinterest: hecho 2026-12-30, /weekly-tax-table (https://www.pinterest.com/pin/1134344224966198661) |
+| 2026-12-29 | /guides/departing-australia-super-dasp | Actualización (calculadora DASP y tabla de sueldo a DASP) | #36 | X: programado 2026-12-31 02:36 Madrid (Buffer 6b34d2b0929979eff7b5b9c0); Pinterest: hecho 2026-12-30 (https://www.pinterest.com/pin/1134344224966198664) |
+| 2026-12-29 | /guides/medicare-levy-and-surcharge, /, /glossary, /working-holiday-maker, /methodology y /guides/tax-on-a-second-job | Actualización (corrección: base del Medicare levy surcharge con salary sacrifice, glosario y qualifying earnings) | #35 | X: programado 2026-12-31 02:49 Madrid, /guides/medicare-levy-and-surcharge (Buffer 6b34d2b0816c717eb79300db); Pinterest: hecho 2026-12-30, /guides/medicare-levy-and-surcharge (https://www.pinterest.com/pin/1134344224966198668) |
 | 2026-12-23 | 33 guías de /guides | Actualización (enlace a la calculadora al principio y más enlaces a LISTO, autónomos, menores de 18 y redundancy) | #34 | no aplica |
 | 2026-12-23 | /guides/tax-on-overtime | Guía nueva (enlaces desde las guías de bonus, QE, tipo marginal y salario mínimo, y el hub de portada) | #24 | X: hecho 2026-12-24 02:08 Madrid (https://x.com/2105577329778950144/status/2135905301681332245); Pinterest: hecho 2026-12-23 (https://www.pinterest.com/pin/1134344224965640596) |
 | 2026-12-22 | /hourly-to-salary-calculator, /tax-cuts-calculator, /guides, /guides/payday-super e índice lateral en todas las guías | Actualización (segunda fase de la auditoría de UX) | #32 | no aplica |
